@@ -34,3 +34,10 @@ DesignX 全面采用 Fluent Design 作为视觉与交互方向，参考 Fluent 2
 ## 状态
 
 项目处于早期设计阶段。视觉规范、组件行为与 API 会随着实际预览和反馈逐步调整。
+
+
+## Fluent component coverage
+
+The Gallery currently previews button variants, text inputs, checkboxes, radio buttons, switches, sliders, combo boxes, date/time inputs, dialogs, menus, navigation tabs, cards, collection views, progress indicators, InfoBars, badges and scrollbars.
+
+Visual and interaction patterns are based on [react-fluent](https://github.com/zhouchentao666/react-fluent), with DesignX's framework-independent implementation and a strict 1px corner-radius rule.

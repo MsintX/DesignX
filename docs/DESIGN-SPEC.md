@@ -62,3 +62,12 @@ DesignX 全面采用 Fluent Design 作为视觉与交互方向，目标是提供
 - 自定义事件的详细契约
 - Shadow DOM 的逐组件采用范围
 - 最终 Design Tokens 数值
+
+
+## 10. Reference Component Coverage
+
+The initial component catalogue follows the component families demonstrated by [react-fluent](https://github.com/zhouchentao666/react-fluent): button variants, text inputs, selection controls, date/time inputs, navigation, menus, dialogs, flyouts, cards, collection views, progress indicators, status messages, badges, tooltips and scrollbars.
+
+DesignX initially mirrors the reference appearance and interaction patterns as closely as practical, while retaining its framework-independent implementation. All corner radii are intentionally overridden to **1px**. Circular indicators (such as radio dots and progress rings) remain circular by shape, not by rounded-corner tokens.
+
+Reference project: `zhouchentao666/react-fluent`, licensed under Apache License 2.0. DesignX's adaptations are independently implemented for its static Web Gallery.
