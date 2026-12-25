@@ -109,7 +109,7 @@
   display: none !important;
 }
 
-/* ContentDialog: enter from beyond the bottom edge; close by reversing the path. */
+/* ContentDialog: contract inward from all four screen edges; reverse on close. */
 .f-dialog-mask--enter,
 .f-dialog-mask--leave {
   animation: none !important;
@@ -122,8 +122,8 @@
   animation: f-dialog-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 @keyframes f-dialog-in {
-  from { transform: translateY(calc(50vh + 50%)); }
-  to { transform: translateY(0); }
+  from { transform: scale(50); }
+  to { transform: scale(1); }
 }
 .f-dialog--leave {
   animation: f-dialog-in 180ms cubic-bezier(0.2, 0, 0, 1) reverse both;
