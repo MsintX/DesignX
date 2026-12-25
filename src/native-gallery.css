@@ -109,7 +109,7 @@
   display: none !important;
 }
 
-/* ContentDialog: contract inward from all four screen edges; reverse on close. */
+/* ContentDialog: match the reference dialog's scale and opacity transition. */
 .f-dialog-mask--enter,
 .f-dialog-mask--leave {
   animation: none !important;
@@ -118,13 +118,21 @@
 .f-dialog__buttons {
   background: #fff;
 }
-.f-dialog--enter {
-  animation: f-dialog-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+.f-dialog {
+  transform: scale(1.08);
+  opacity: 0;
+  transition: transform 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 100ms ease;
+  pointer-events: none;
 }
-@keyframes f-dialog-in {
-  from { transform: scale(50); }
-  to { transform: scale(1); }
+.f-dialog--enter {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
 }
 .f-dialog--leave {
+  transform: scale(1.08);
+  opacity: 0;
+  pointer-events: none;
+}
   animation: f-dialog-in 180ms cubic-bezier(0.2, 0, 0, 1) reverse both;
 }
