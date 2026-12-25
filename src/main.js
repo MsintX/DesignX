@@ -133,6 +133,18 @@ function openMenu(anchor, items, choose) {
   });
   document.body.append(menu);
 }
+function closeDialog(mask) {
+  if (!mask || mask.dataset.closing === 'true') return;
+  mask.dataset.closing = 'true';
+  mask.classList.remove('f-dialog-mask--enter');
+  mask.classList.add('f-dialog-mask--leave');
+  const dialog = mask.querySelector('.f-dialog');
+  if (dialog) {
+    dialog.classList.remove('f-dialog--enter');
+    dialog.classList.add('f-dialog--leave');
+  }
+  setTimeout(() => mask.remove(), 130);
+}
 function openDialog() {
   if (document.querySelector('[data-dialog-mask]')) return;
   const mask = document.createElement('div');
@@ -140,12 +152,7 @@ function openDialog() {
   mask.dataset.dialogMask = 'true';
   mask.innerHTML = '<div class="f-dialog f-dialog--enter" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">Title</div><div class="f-dialog__content">This is a message dialog with a mask overlay.</div></div><div class="f-dialog__buttons"><button class="f-btn" data-close-dialog>Cancel</button><button class="f-btn f-btn--primary" data-close-dialog>OK</button></div></div>';
   mask.addEventListener('click', e => {
-    if (e.target === mask || e.target.closest('[data-close-dialog]')) {
-      const dialog = mask.querySelector('.f-dialog');
-      mask.classList.add('f-dialog-mask--leave');
-      dialog.classList.add('f-dialog--leave');
-      setTimeout(() => mask.remove(), 150);
-    }
+    if (e.target === mask || e.target.closest('[data-close-dialog]')) closeDialog(mask);
   });
   document.body.append(mask);
 }
@@ -463,7 +470,7 @@ app.addEventListener('keydown', event => {
     event.target.click();
   }
   if (event.key === 'Escape') {
-    document.querySelector('[data-dialog-mask]')?.remove();
+    closeDialog(document.querySelector('[data-dialog-mask]'));
     hideFloating();
     document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
   }
