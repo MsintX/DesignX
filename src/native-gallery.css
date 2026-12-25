@@ -79,8 +79,14 @@
 .setcard__color { width: 20px; height: 20px; border: 1px solid #0002; border-radius: 1px; cursor: default; position: relative; }
 .setcard__color[data-selected="true"]::after { content: ""; position: absolute; inset: -4px; border: 1px solid var(--theme-primary); border-radius: 1px; }
 .setcard__color--custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-[data-theme="dark"] .dx-titlebar, [data-theme="dark"] .dx-sidebar { background: var(--f-surface); }
-[data-theme="dark"] .dx-nav-item.is-active { background: var(--f-hover); }
+[data-theme="dark"] .dx-titlebar,
+[data-theme="dark"] .dx-sidebar {
+  background: var(--f-acrylic);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+[data-theme="dark"] .dx-sidebar { border-color: var(--f-border); }
+[data-theme="dark"] .dx-nav-item.is-active { background: rgba(255, 255, 255, 0.075); }
 @media (max-width: 720px) {
   .g-page { padding: 16px 12px; }
   .g-page__title { font-size: 22px; }
