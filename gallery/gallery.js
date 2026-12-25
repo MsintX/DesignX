@@ -1,60 +1,115 @@
 const root = document.documentElement;
-const themeButton = document.querySelector("#theme-toggle");
-const accentPicker = document.querySelector("#accent");
+const sidebar = document.querySelector("#sidebar");
 const menuButton = document.querySelector("#menu-toggle");
-const menuBackdrop = document.querySelector("#menu-backdrop");
-const mobileQuery = window.matchMedia("(max-width: 620px)");
+const themeButton = document.querySelector("#theme-toggle");
+const searchInput = document.querySelector("#gallery-search");
+const mobileQuery = window.matchMedia("(max-width: 700px)");
+const toast = document.querySelector("#toast");
 
-function setMenuOpen(isOpen) {
-  root.dataset.menuOpen = String(isOpen);
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "关闭导航菜单" : "打开导航菜单");
-  menuBackdrop.hidden = !isOpen || !mobileQuery.matches;
+function setMenuOpen(open) {
+  root.dataset.menuOpen = String(open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "收起导航" : "展开导航");
 }
+menuButton.addEventListener("click", () => setMenuOpen(root.dataset.menuOpen !== "true"));
+mobileQuery.addEventListener("change", event => setMenuOpen(!event.matches));
 
-menuButton.addEventListener("click", () => {
-  setMenuOpen(root.dataset.menuOpen !== "true");
-});
-menuBackdrop.addEventListener("click", () => setMenuOpen(false));
-document.querySelectorAll(".nav-item").forEach((item) => {
-  item.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach((link) => link.classList.remove("active"));
-    item.classList.add("active");
-    if (mobileQuery.matches) setMenuOpen(false);
+document.querySelectorAll(".nav-group").forEach(group => {
+  group.addEventListener("click", () => {
+    const expanded = group.getAttribute("aria-expanded") === "true";
+    group.setAttribute("aria-expanded", String(!expanded));
+    group.nextElementSibling.classList.toggle("expanded", !expanded);
   });
 });
-mobileQuery.addEventListener("change", (event) => setMenuOpen(!event.matches));
+
+function showPage(hash) {
+  const id = (hash || "#home").slice(1);
+  const target = document.getElementById(id);
+  if (!target) return;
+  document.querySelectorAll(".home-page, .catalog-page").forEach(page => page.classList.remove("active"));
+  const page = target.matches(".home-page, .catalog-page") ? target : target.closest(".home-page, .catalog-page");
+  if (page) page.classList.add("active");
+  document.querySelectorAll("[data-nav]").forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + id));
+  if (mobileQuery.matches) setMenuOpen(false);
+  if (page) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-nav], .app-brand, .feature-card, .small-card, .text-link, .control-index a, .settings-link").forEach(link => {
+  link.addEventListener("click", event => {
+    const href = link.getAttribute("href");
+    if (href && href.startsWith("#")) {
+      event.preventDefault();
+      history.replaceState(null, "", href);
+      showPage(href);
+    }
+  });
+});
+window.addEventListener("hashchange", () => showPage(location.hash));
+showPage(location.hash || "#home");
+
+document.querySelectorAll("[data-home-tab]").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("[data-home-tab]").forEach(item => {
+      const selected = item === tab;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-selected", String(selected));
+    });
+    document.querySelector("#recent-section").hidden = tab.dataset.homeTab !== "recent";
+    document.querySelector("#favorites-section").hidden = tab.dataset.homeTab !== "favorites";
+  });
+});
 
 function updateThemeButton() {
-  const isDark = root.dataset.theme !== "light";
-  themeButton.textContent = isDark ? "☾" : "☼";
-  themeButton.setAttribute("aria-label", isDark ? "切换到浅色主题" : "切换到深色主题");
+  const light = root.dataset.theme === "light";
+  themeButton.textContent = light ? "☼" : "☾";
+  themeButton.setAttribute("aria-label", light ? "切换到深色主题" : "切换到浅色主题");
 }
-
 themeButton.addEventListener("click", () => {
-  if (root.dataset.theme === "light") {
-    delete root.dataset.theme;
-  } else {
-    root.dataset.theme = "light";
-  }
+  if (root.dataset.theme === "light") delete root.dataset.theme;
+  else root.dataset.theme = "light";
   updateThemeButton();
 });
 
-accentPicker.addEventListener("input", (event) => {
-  root.style.setProperty("--dx-accent", event.target.value);
-});
-
-// The browser window's inactive state disables Acrylic while preserving layout and content.
-function setWindowFocus(isFocused) {
-  root.dataset.windowFocused = String(isFocused);
+function applyAccent(input) {
+  if (input) root.style.setProperty("--dx-accent", input.value);
 }
+document.querySelectorAll('input[type="color"]').forEach(input => input.addEventListener("input", () => applyAccent(input)));
 
+function setWindowFocus(focused) { root.dataset.windowFocused = String(focused); }
 window.addEventListener("focus", () => setWindowFocus(true));
 window.addEventListener("blur", () => setWindowFocus(false));
-document.addEventListener("visibilitychange", () => {
-  setWindowFocus(document.visibilityState === "visible" && document.hasFocus());
+document.addEventListener("visibilitychange", () => setWindowFocus(document.visibilityState === "visible" && document.hasFocus()));
+setWindowFocus(document.visibilityState === "visible" && document.hasFocus());
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  if (!query) {
+    document.querySelectorAll(".nav-item, .nav-group").forEach(item => item.hidden = false);
+    document.querySelectorAll(".nav-children").forEach(item => item.classList.toggle("expanded", item.previousElementSibling.getAttribute("aria-expanded") === "true"));
+    return;
+  }
+  document.querySelectorAll(".nav-item, .nav-group").forEach(item => {
+    item.hidden = !item.textContent.toLocaleLowerCase().includes(query);
+  });
+  document.querySelectorAll(".nav-children").forEach(group => {
+    const matches = [...group.querySelectorAll(".nav-item")].some(item => !item.hidden);
+    group.classList.toggle("expanded", matches);
+    if (matches) group.previousElementSibling.hidden = false;
+  });
+});
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    searchInput.focus();
+  }
+  if (event.key === "Escape" && mobileQuery.matches) setMenuOpen(false);
 });
 
-setWindowFocus(document.visibilityState === "visible" && document.hasFocus());
-setMenuOpen(!mobileQuery.matches);
+function notify(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.setTimeout(() => toast.classList.remove("show"), 2200);
+}
+document.querySelector("#dialog-demo")?.addEventListener("click", () => notify("这是一个 DesignX 提示示例。"));
+document.querySelector("#nav-demo-toggle")?.addEventListener("click", () => setMenuOpen(root.dataset.menuOpen !== "true"));
 updateThemeButton();
+setMenuOpen(!mobileQuery.matches);
