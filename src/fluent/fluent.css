@@ -118,6 +118,17 @@ body {
 .f-btn svg { flex: none; }
 .f-btn:active svg { opacity: 0.63; }
 
+/* PrimaryPushButton：仅将普通按钮的浅色填充替换为主题色，保留原边框与底部阴影 */
+.f-btn--primary {
+  color: white;
+  background: var(--theme-primary);
+}
+.f-btn--primary:hover { background: var(--theme-light-1); }
+.f-btn--primary:active {
+  color: rgba(255, 255, 255, 0.78);
+  background: var(--theme-light-3);
+}
+
 /* ToolButton：padding: 5px 9px 6px 8px */
 .f-btn--tool { padding: 5px 9px 6px 8px; }
 
