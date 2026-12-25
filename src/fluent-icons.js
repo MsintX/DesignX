@@ -1,7 +1,7 @@
 /** Fluent 图标库枚举（取自 qfluentwidgets/common/icon.py FluentIcon._member_map_）
  *  每个 name 对应 public/icons/<Name>_black.svg / <Name>_white.svg 两个资源。
  */
-export const FLUENT_ICON_NAMES = [
+const FLUENT_ICON_NAMES = [
   "Accept", "AcceptMedium", "Add", "AddTo", "Airplane", "Album", "Alignment",
   "Application", "Asterisk", "BackgroundColor", "BackToWindow", "Basketball",
   "Bluetooth", "BookShelf", "Brightness", "Broom", "Brush", "Bus", "Cafe",

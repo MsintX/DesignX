@@ -1,5 +1,3 @@
-import { FLUENT_ICON_NAMES } from './fluent-icons.js';
-
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const codeBlock = (value) => '<details class="f-example__code"><summary>Web 调用代码</summary><pre><code>' + escapeHtml(value) + '</code></pre></details>';
 const example = (title, demo, code) => '<article class="f-example"><div class="f-example__title">' + title + '</div><div class="f-example__frame">' + demo + '</div>' + codeBlock(code) + '</article>';
@@ -150,7 +148,7 @@ function settingsPage(themeColor, theme) {
   );
 }
 
-export function renderPage(key, theme, themeColor) {
+function renderPage(key, theme, themeColor) {
   switch (key) {
     case 'basic': return basicPage();
     case 'text': return textPage();

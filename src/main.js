@@ -1,5 +1,3 @@
-import { renderPage } from './gallery.js';
-
 const navItems = [
   ['basic', 'Basic input', '▦'],
   ['text', 'Text', 'T'],
