@@ -4,22 +4,22 @@
 
 > 属于你的下一代 Web 设计语言。
 
-DesignX 以 Fluent / Windows 11 的设计理念为起点，采用独立的视觉与交互规范，而不是对 WinUI 3 的直接复刻。
+DesignX 全面采用 Fluent Design 作为视觉与交互方向，参考 Fluent 2、Windows 11 与 WinUI Gallery，目标是提供一致、清晰且接近原生 Windows 应用的 Web 体验。
 
 ## 当前方向
 
 - **平台**：Web
-- **视觉关键词**：现代、轻盈、流畅
-- **基础风格**：接近 WinUI 3 的原生控件体验
-- **圆角**：1px
-- **材质**：窗口级 Modern Acrylic，透出窗口后方内容；失焦时退化为不透明表面（网页预览使用背景模拟）
-- **按钮**：无边框色块，轻微凸起，以遮罩表达交互状态
+- **视觉风格**：Fluent Design
+- **参考**：Fluent 2、Windows 11、WinUI Gallery
+- **圆角**：控件约 4px，卡片约 8px，按语义调整
+- **材质**：按场景使用 Acrylic 与不透明层级表面
+- **控件**：标准 Fluent 填充、描边、状态遮罩与焦点反馈
 - **默认主题**：Dark
 - **可选主题**：Light
 - **强调色**：默认 Windows Blue，允许自定义
 - **图标**：Fluent System Icons
-- **字体**：Segoe UI，中文回退到 Microsoft YaHei UI
-- **动效**：Natural Motion，尊重 `prefers-reduced-motion`
+- **字体**：Segoe UI Variable / Segoe UI，中文回退到 Microsoft YaHei UI
+- **动效**：自然、快速、克制，尊重 `prefers-reduced-motion`
 
 ## 项目结构
 
