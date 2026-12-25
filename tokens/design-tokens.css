@@ -42,6 +42,11 @@
   --dx-surface-secondary: rgb(48 54 63 / 58%);
   --dx-surface-acrylic: rgb(38 42 49 / 62%);
   --dx-surface-acrylic-strong: rgb(31 35 42 / 76%);
+  --dx-button-surface: #303640;
+  --dx-button-surface-hover: #3a424e;
+  --dx-button-surface-pressed: #272d35;
+  --dx-button-shadow: 0 1px 3px rgb(0 0 0 / 22%), 0 1px 1px rgb(0 0 0 / 18%);
+  --dx-button-shadow-hover: 0 3px 7px rgb(0 0 0 / 26%), 0 1px 2px rgb(0 0 0 / 18%);
   --dx-text: #f5f5f5;
   --dx-text-secondary: #b9c0ca;
   --dx-border: rgb(255 255 255 / 12%);
@@ -65,6 +70,11 @@
   --dx-surface-secondary: rgb(255 255 255 / 48%);
   --dx-surface-acrylic: rgb(255 255 255 / 58%);
   --dx-surface-acrylic-strong: rgb(255 255 255 / 76%);
+  --dx-button-surface: #f4f6f8;
+  --dx-button-surface-hover: #ffffff;
+  --dx-button-surface-pressed: #e5e9ee;
+  --dx-button-shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 1px 1px rgb(0 0 0 / 8%);
+  --dx-button-shadow-hover: 0 3px 7px rgb(0 0 0 / 16%), 0 1px 2px rgb(0 0 0 / 10%);
   --dx-text: #1a1a1a;
   --dx-text-secondary: #555e68;
   --dx-border: rgb(0 0 0 / 10%);
