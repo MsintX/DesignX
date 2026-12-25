@@ -128,35 +128,21 @@ body {
   background: var(--theme-primary);
   border: 1px solid var(--theme-light-1);
   border-bottom: 1px solid var(--theme-dark-1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 2px 0 rgba(0, 0, 0, 0.2),
-    0 4px 8px rgba(0, 0, 0, 0.18);
-  transition:
-    background-color 120ms var(--ease-outcubic),
-    border-color 120ms var(--ease-outcubic),
-    color 120ms var(--ease-outcubic),
-    box-shadow 120ms var(--ease-outcubic),
-    transform 120ms var(--ease-outcubic);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 .f-btn--primary:hover,
 .f-btn--toggle[data-checked="true"]:hover {
   background: var(--theme-light-1);
   border: 1px solid var(--theme-light-2);
   border-bottom: 1px solid var(--theme-dark-1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 3px 0 rgba(0, 0, 0, 0.2),
-    0 6px 12px rgba(0, 0, 0, 0.22);
-  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
 }
 .f-btn--primary:active,
 .f-btn--toggle[data-checked="true"]:active {
   color: rgba(255, 255, 255, 0.63);
   background: var(--theme-light-3);
   border: 1px solid var(--theme-light-3);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
-  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
 }
 .f-btn--primary:disabled,
 .f-btn--toggle[data-checked="true"]:disabled {
@@ -164,7 +150,6 @@ body {
   background: rgb(205, 205, 205);
   border: 1px solid rgb(205, 205, 205);
   box-shadow: none;
-  transform: none;
 }
 
 /* TransparentPushButton */
