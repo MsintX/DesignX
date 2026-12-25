@@ -24,16 +24,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','
 function shell() {
   app.innerHTML =
     '<div class="f-window">' +
-      '<div class="f-titlebar">' +
-        '<svg class="f-titlebar__icon" viewBox="0 0 18 18"><rect width="18" height="18" rx="1" fill="var(--theme-primary)"/><text x="9" y="13" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">D</text></svg>' +
-        '<span class="f-titlebar__title">DesignX Gallery</span><span class="f-titlebar__spacer"></span>' +
-        '<div class="f-titlebar__btns"><button class="f-titlebar__btn" type="button" aria-label="Minimize">－</button><button class="f-titlebar__btn" type="button" aria-label="Maximize">□</button><button class="f-titlebar__btn f-titlebar__btn--close" type="button" aria-label="Close">×</button></div>' +
-      '</div>' +
       '<div class="f-window__main">' +
         '<button class="f-nav__fab" data-nav-toggle aria-label="Toggle navigation">☰</button>' +
         '<div class="f-nav__scrim" data-nav-scrim hidden></div>' +
         '<nav class="f-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
-          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="Collapse navigation">☰</button>' +
+          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="开始"><span class="f-nav__menu-icon">☰</span><span class="f-nav__menu-text">开始</span></button>' +
           '<div class="f-nav__indicator"></div>' +
           '<div class="dx-nav-top">' + navItems.slice(0, 7).map(item => navButton(item)).join('') + '</div>' +
           '<div class="f-nav__stretch"></div><div class="f-nav__separator"></div>' +

@@ -780,9 +780,9 @@ body {
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
   transform-origin: center;
 }
-.f-dialog--enter { animation: f-dialog-in 200ms var(--ease-insine); }
+.f-dialog--enter { animation: f-dialog-in 240ms cubic-bezier(0, 0, 0.2, 1); }
 @keyframes f-dialog-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(1.12); }
   to   { opacity: 1; transform: scale(1); }
 }
 .f-dialog--leave { animation: f-dialog-out 100ms linear forwards; }
@@ -796,7 +796,7 @@ body {
 .f-dialog__buttons {
   display: flex; gap: 12px;
   padding: 24px;
-  background: rgb(243, 243, 243);          /* #buttonGroup */
+  background: #fff;
   border-top: 1px solid rgb(229, 229, 229);
 }
 .f-dialog__buttons .f-btn { flex: 1; }
@@ -941,9 +941,20 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   border: none; border-radius:  1px; background: transparent;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 4px;
-  transition: background-color 120ms var(--ease-outcubic);
+  transition: width 150ms var(--ease-outquad), background-color 120ms var(--ease-outcubic);
 }
 .f-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
+.f-nav__menu-icon { width: 16px; flex: none; display: flex; align-items: center; justify-content: center; }
+.f-nav__menu-text {
+  max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
+  font: 14px var(--font-families);
+  transition: max-width 150ms var(--ease-outquad), opacity 150ms var(--ease-outquad);
+}
+.f-nav[data-collapsed="false"] .f-nav__menu-btn {
+  width: 100%; justify-content: flex-start; padding-left: 11px; gap: 16px;
+}
+.f-nav[data-collapsed="false"] .f-nav__menu-text { max-width: 220px; opacity: 1; }
+.f-nav[data-collapsed="true"] .f-nav__menu-text { max-width: 0; opacity: 0; }
 
 
 /* 窄屏：侧栏自动完全隐藏，点击浮标以覆盖层形式滑出 */
@@ -1019,11 +1030,11 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 }
 .f-window__stack > .f-window__page {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
-  /* 切换页面：新页面从下方大幅滑入 + 淡入，使用 Fluent 入场贝塞尔曲线（对标 PyQt EntranceTransitionStackedWidget） */
-  animation: f-page-in 320ms var(--ease-scale-b);
+  /* 页面由下向上进入，使用 ease-out：起步迅速，随后平滑减速 */
+  animation: f-page-in 380ms cubic-bezier(0, 0, 0.2, 1);
 }
 @keyframes f-page-in {
-  from { opacity: 0; transform: translateY(56px); }
+  from { opacity: 0; transform: translateY(40px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
