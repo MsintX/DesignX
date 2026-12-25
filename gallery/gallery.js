@@ -113,3 +113,57 @@ document.querySelector("#dialog-demo")?.addEventListener("click", () => notify("
 document.querySelector("#nav-demo-toggle")?.addEventListener("click", () => setMenuOpen(root.dataset.menuOpen !== "true"));
 updateThemeButton();
 setMenuOpen(!mobileQuery.matches);
+
+
+// Component family interactions
+document.querySelectorAll('[data-dropdown]').forEach(trigger => {
+  trigger.addEventListener('click', event => {
+    event.stopPropagation();
+    const id = trigger.dataset.dropdown + '-menu';
+    const menu = document.getElementById(id);
+    if (!menu) return;
+    document.querySelectorAll('.dx-menu').forEach(item => { if (item !== menu) item.hidden = true; });
+    menu.hidden = !menu.hidden;
+  });
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.dx-menu-host, .dx-split')) {
+    document.querySelectorAll('.dx-menu').forEach(menu => menu.hidden = true);
+  }
+});
+document.querySelectorAll('.toggle-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const pressed = button.getAttribute('aria-pressed') === 'true';
+    button.setAttribute('aria-pressed', String(!pressed));
+  });
+});
+document.querySelectorAll('[data-spin]').forEach(button => {
+  button.addEventListener('click', () => {
+    const input = button.parentElement.querySelector('input');
+    input.value = String(Number(input.value || 0) + Number(button.dataset.spin));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+});
+const slider = document.querySelector('#sample-slider');
+slider?.addEventListener('input', () => {
+  const output = document.querySelector('#slider-value');
+  if (output) output.value = slider.value;
+});
+const sampleDialog = document.querySelector('#sample-dialog');
+document.querySelector('#open-dialog')?.addEventListener('click', () => sampleDialog?.showModal());
+document.querySelector('#close-dialog')?.addEventListener('click', () => sampleDialog?.close());
+document.querySelector('#confirm-dialog')?.addEventListener('click', () => {
+  sampleDialog?.close();
+  notify('已确认');
+});
+document.querySelectorAll('.dx-pivot button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.dx-pivot button').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+    const content = document.querySelector('.dx-pivot-content');
+    if (content) content.textContent = button.textContent + '内容区域';
+  });
+});
