@@ -143,7 +143,7 @@ function closeDialog(mask) {
     dialog.classList.remove('f-dialog--enter');
     dialog.classList.add('f-dialog--leave');
   }
-  setTimeout(() => mask.remove(), 150);
+  setTimeout(() => mask.remove(), 180);
 }
 function openDialog() {
   if (document.querySelector('[data-dialog-mask]')) return;
