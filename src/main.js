@@ -143,7 +143,7 @@ function closeDialog(mask) {
     dialog.classList.remove('f-dialog--enter');
     dialog.classList.add('f-dialog--leave');
   }
-  setTimeout(() => mask.remove(), 180);
+  setTimeout(() => mask.remove(), 100);
 }
 function openDialog() {
   if (document.querySelector('[data-dialog-mask]')) return;
@@ -344,7 +344,6 @@ app.addEventListener('click', event => {
   }
 
   if (event.target.closest('[data-open-dialog]')) openDialog();
-  if (event.target.closest('[data-close-dialog]')) event.target.closest('[data-dialog-mask]')?.remove();
   if (event.target.closest('[data-open-flyout]')) openFlyout(event.target.closest('[data-open-flyout]'), false);
   if (event.target.closest('[data-open-tip]')) openFlyout(event.target.closest('[data-open-tip]'), true);
   if (event.target.closest('[data-floating-close], .f-teachingtip__close')) hideFloating();
