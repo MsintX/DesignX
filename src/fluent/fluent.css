@@ -780,15 +780,15 @@ body {
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
   transform-origin: center;
 }
-.f-dialog--enter { animation: f-dialog-in 240ms cubic-bezier(0, 0, 0.2, 1); }
+.f-dialog--enter { animation: f-dialog-in 150ms cubic-bezier(0.2, 0, 0, 1); }
 @keyframes f-dialog-in {
-  from { opacity: 0; transform: scale(1.12); }
+  from { opacity: 0; transform: scale(0.92); }
   to   { opacity: 1; transform: scale(1); }
 }
-.f-dialog--leave { animation: f-dialog-out 100ms linear forwards; }
+.f-dialog--leave { animation: f-dialog-out 150ms cubic-bezier(0.2, 0, 0, 1) forwards; }
 @keyframes f-dialog-out {
   from { opacity: 1; transform: scale(1); }
-  to   { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 0; transform: scale(0.92); }
 }
 .f-dialog__body { padding: 24px; }
 .f-dialog__title { font: 20px var(--font-families); font-weight: 600; margin-bottom: 8px; }
@@ -918,9 +918,14 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   z-index: 2;
 }
 .f-nav__item-icon {
-  position: absolute; left: 11.5px; top: 10px;   /* drawIcon(11.5, 10, 16, 16) */
-  width: 16px; height: 16px;
+  position: absolute; left: 11.5px; top: 10px;
+  width: 16px; height: 16px; flex: none;
   display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.f-nav__item-icon img {
+  display: block; width: 16px; height: 16px; flex: none;
+  object-fit: contain; pointer-events: none;
 }
 .f-nav__item-text {
   margin-left: 44px;
@@ -937,24 +942,25 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-nav__stretch { flex: 1; }
 /* 展开/折叠菜单按钮 40×36 */
 .f-nav__menu-btn {
-  width: 40px; height: 36px; flex: none;
-  border: none; border-radius:  1px; background: transparent;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 4px;
-  transition: width 150ms var(--ease-outquad), background-color 120ms var(--ease-outcubic);
+  position: relative; width: 100%; height: 36px; flex: none;
+  border: none; border-radius: 1px; background: transparent;
+  display: block; margin-bottom: 4px; padding: 0;
+  transition: background-color 120ms var(--ease-outcubic);
 }
 .f-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
-.f-nav__menu-icon { width: 16px; flex: none; display: flex; align-items: center; justify-content: center; }
+.f-nav__menu-icon {
+  position: absolute; left: 11.5px; top: 10px;
+  width: 16px; height: 16px; display: block; pointer-events: none;
+}
+.f-nav__menu-icon img {
+  display: block; width: 16px; height: 16px; object-fit: contain;
+}
 .f-nav__menu-text {
-  max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
-  font: 14px var(--font-families);
-  transition: max-width 150ms var(--ease-outquad), opacity 150ms var(--ease-outquad);
+  position: absolute; left: 44px; top: 0; height: 36px;
+  display: flex; align-items: center; overflow: hidden;
+  white-space: nowrap; font: 14px var(--font-families);
 }
-.f-nav[data-collapsed="false"] .f-nav__menu-btn {
-  width: 100%; justify-content: flex-start; padding-left: 11px; gap: 16px;
-}
-.f-nav[data-collapsed="false"] .f-nav__menu-text { max-width: 220px; opacity: 1; }
-.f-nav[data-collapsed="true"] .f-nav__menu-text { max-width: 0; opacity: 0; }
+.f-nav[data-collapsed="true"] .f-nav__menu-text { display: none; }
 
 
 /* 窄屏：侧栏自动完全隐藏，点击浮标以覆盖层形式滑出 */
@@ -1030,7 +1036,8 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 }
 .f-window__stack > .f-window__page {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
-  /* 页面由下向上进入，使用 ease-out：起步迅速，随后平滑减速 */
+}
+.f-window__page.f-page-enter {
   animation: f-page-in 380ms cubic-bezier(0, 0, 0.2, 1);
 }
 @keyframes f-page-in {

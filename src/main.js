@@ -1,12 +1,12 @@
 const navItems = [
-  ['basic', 'Basic input', '▦'],
-  ['text', 'Text', 'T'],
-  ['status', 'Status & info', '✓'],
-  ['nav', 'Navigation', '◫'],
-  ['view', 'View', '▤'],
-  ['icons', 'Icons', '▧'],
-  ['dialog', 'Dialogs', '▢'],
-  ['settings', 'Settings', '⚙']
+  ['basic', 'Basic input', 'Tiles'],
+  ['text', 'Text', 'Document'],
+  ['status', 'Status & info', 'Info'],
+  ['nav', 'Navigation', 'Layout'],
+  ['view', 'View', 'View'],
+  ['icons', 'Icons', 'Photo'],
+  ['dialog', 'Dialogs', 'Message'],
+  ['settings', 'Settings', 'Setting']
 ];
 
 let currentPage = 'basic';
@@ -28,7 +28,7 @@ function shell() {
         '<button class="f-nav__fab" data-nav-toggle aria-label="Toggle navigation">☰</button>' +
         '<div class="f-nav__scrim" data-nav-scrim hidden></div>' +
         '<nav class="f-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
-          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="开始"><span class="f-nav__menu-icon">☰</span><span class="f-nav__menu-text">开始</span></button>' +
+          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="开始"><span class="f-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="f-nav__menu-text">开始</span></button>' +
           '<div class="f-nav__indicator"></div>' +
           '<div class="dx-nav-top">' + navItems.slice(0, 7).map(item => navButton(item)).join('') + '</div>' +
           '<div class="f-nav__stretch"></div><div class="f-nav__separator"></div>' +
@@ -43,13 +43,16 @@ function shell() {
 
 function navButton(item) {
   return '<button type="button" class="f-nav__item" data-page="' + item[0] + '" data-selected="' + (item[0] === currentPage) + '" aria-label="' + item[1] + '">' +
-    '<span class="f-nav__item-icon">' + item[2] + '</span><span class="f-nav__item-text">' + item[1] + '</span></button>';
+    '<span class="f-nav__item-icon"><img src="' + iconUrl(item[2]) + '" alt="" draggable="false"></span><span class="f-nav__item-text">' + item[1] + '</span></button>';
 }
 
 function renderCurrentPage() {
   const target = document.querySelector('#page-content');
   if (!target) return;
+  target.classList.remove('f-page-enter');
   target.innerHTML = renderPage(currentPage, theme, themeColor);
+  void target.offsetWidth;
+  target.classList.add('f-page-enter');
   document.querySelectorAll('[data-page]').forEach(el => el.dataset.selected = String(el.dataset.page === currentPage));
   positionNavIndicator();
   if (currentPage === 'icons') filterIcons('');
@@ -141,7 +144,7 @@ function openDialog() {
       const dialog = mask.querySelector('.f-dialog');
       mask.classList.add('f-dialog-mask--leave');
       dialog.classList.add('f-dialog--leave');
-      setTimeout(() => mask.remove(), 130);
+      setTimeout(() => mask.remove(), 150);
     }
   });
   document.body.append(mask);
