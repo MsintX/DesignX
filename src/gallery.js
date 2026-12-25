@@ -1,0 +1,165 @@
+import { FLUENT_ICON_NAMES } from './fluent-icons.js';
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const codeBlock = (value) => '<details class="f-example__code"><summary>Web 调用代码</summary><pre><code>' + escapeHtml(value) + '</code></pre></details>';
+const example = (title, demo, code) => '<article class="f-example"><div class="f-example__title">' + title + '</div><div class="f-example__frame">' + demo + '</div>' + codeBlock(code) + '</article>';
+const section = (title, cards) => '<section class="g-section"><div class="g-section-title">' + title + '</div>' + cards.join('') + '</section>';
+const page = (title, caption, body) => '<div class="g-page"><div class="g-page__title">' + title + '</div><div class="g-page__caption">' + caption + '</div><div class="g-page__body f-scroll">' + body + '</div></div>';
+const chevron = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+const button = (cls, label, attrs = '') => '<button type="button" class="f-btn ' + cls + '" ' + attrs + '>' + label + '</button>';
+const searchSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.3"/></svg>';
+const sendSvg = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2 14 8 2 12.8 4.2 8 2 3.2Zm2.2 4.3h5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const checkSvg = '<svg width="13" height="13" viewBox="0 0 13 13"><path d="m2 6.5 3 3 6-6" fill="none" stroke="white" stroke-width="1.5"/></svg>';
+
+function basicPage() {
+  const buttons = section('PushButton', [
+    example('A simple button with text content', button('', 'Standard push button'), '<PushButton>Standard push button</PushButton>'),
+    example('Accent style applied to push button', button('f-btn--primary', 'Accent style button'), '<PrimaryPushButton>Accent style button</PrimaryPushButton>'),
+    example('A transparent push button', button('f-btn--transparent', searchSvg + 'Transparent'), '<TransparentPushButton icon={<SearchIcon />}>Transparent</TransparentPushButton>'),
+    example('A hyperlink button that navigates to a URI', button('f-btn--hyperlink', 'GitHub'), '<HyperlinkButton>GitHub</HyperlinkButton>')
+  ]);
+  const tools = section('ToolButton', [
+    example('A button with graphical content', button('f-btn--tool', searchSvg, 'aria-label="Search"'), '<ToolButton icon={<SearchIcon />} />'),
+    example('Accent style applied to tool button', button('f-btn--tool f-btn--primary', sendSvg, 'aria-label="Send"'), '<PrimaryToolButton icon={<SendIcon />} />'),
+    example('A transparent tool button', button('f-btn--tool f-btn--transparent', searchSvg, 'aria-label="Search"'), '<TransparentToolButton icon={<SearchIcon />} />'),
+    example('A toggle tool button', button('f-btn--tool f-btn--toggle', sendSvg, 'data-toggle aria-pressed="false"'), '<ToggleToolButton icon={<SendIcon />} />')
+  ]);
+  const toggles = section('Toggle / Pill', [
+    example('A simple toggle push button', button('f-btn--toggle', 'Start practicing', 'data-toggle aria-pressed="false"'), '<ToggleButton>Start practicing</ToggleButton>'),
+    example('Pill push button', button('f-btn--pill', 'Tag', 'data-toggle aria-pressed="false"'), '<PillPushButton>Tag</PillPushButton>'),
+    example('Pill tool button', button('f-btn--pill f-btn--tool', searchSvg, 'data-toggle aria-label="Search" aria-pressed="false"'), '<PillToolButton icon={<SearchIcon />} />')
+  ]);
+  const split = section('Drop down / Split', [
+    example('A push button with drop down menu', button('f-btn--dropdown', sendSvg + 'Email<span class="f-btn__chevron">' + chevron + '</span>', 'data-dropdown'), '<DropDownPushButton icon={<SendIcon />}>Email</DropDownPushButton>'),
+    example('A tool button with drop down menu', button('f-btn--tool f-btn--dropdown', sendSvg + '<span class="f-btn__chevron">' + chevron + '</span>', 'data-dropdown aria-label="Send menu"'), '<DropDownToolButton icon={<SendIcon />} />'),
+    example('A split push button with drop down menu', '<div class="f-split"><button class="f-btn f-btn--split-main">Choose your stand</button><button class="f-btn f-btn--split-caret" data-split aria-expanded="false">' + chevron + '</button><div class="f-menu f-menu--split" hidden><button class="f-menu__item">Star Platinum</button><button class="f-menu__item">Crazy Diamond</button></div></div>', '<SplitButton items={["Star Platinum", "Crazy Diamond"]}>Choose your stand</SplitButton>'),
+    example('A split tool button with drop down menu', '<div class="f-split"><button class="f-btn f-btn--tool f-btn--split-main" aria-label="Search">' + searchSvg + '</button><button class="f-btn f-btn--tool f-btn--split-caret" data-split aria-expanded="false">' + chevron + '</button><div class="f-menu f-menu--split" hidden><button class="f-menu__item">Sing</button><button class="f-menu__item">Jump</button><button class="f-menu__item">Rap</button></div></div>', '<SplitToolButton icon={<SearchIcon />} items={["Sing", "Jump", "Rap"]} />')
+  ]);
+  const checks = section('CheckBox', [
+    example('A 2-state CheckBox', '<label class="f-checkbox" data-checked="false" data-checkbox><span class="f-checkbox__box">' + checkSvg + '</span><span>Two-state CheckBox</span></label>', '<CheckBox text="Two-state CheckBox" />'),
+    example('A 3-state CheckBox', '<label class="f-checkbox" data-checked="false" data-tristate data-checkbox><span class="f-checkbox__box"><svg viewBox="0 0 13 13" width="13" height="13"><path d="M2 6.5h9" stroke="white" stroke-width="1.5"/></svg></span><span>Three-state CheckBox</span></label>', '<CheckBox text="Three-state CheckBox" tristate />')
+  ]);
+  const combos = section('ComboBox', [
+    example('A ComboBox with items', '<div class="f-combo" data-combo data-items="shoko 🥰|西宫硝子 😊|硝子酱 😘"><span>shoko 🥰</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["shoko 🥰", "西宫硝子 😊", "硝子酱 😘"]} />'),
+    example('An editable ComboBox', '<div class="f-combo" data-combo data-editable data-items="Star Platinum|Crazy Diamond|Gold Experience"><input class="f-lineedit f-combo__input" placeholder="Choose your stand"><span class="f-combo__chevron">' + chevron + '</span></div>', '<EditableComboBox items={["Star Platinum", "Crazy Diamond", "Gold Experience"]} placeholder="Choose your stand" />')
+  ]);
+  const radios = section('RadioButton', [
+    example('A group of RadioButton controls', '<div class="dx-stack"><label class="f-radio" data-radio data-group="stand" data-checked="true"><span class="f-radio__indicator"></span>Star Platinum</label><label class="f-radio" data-radio data-group="stand" data-checked="false"><span class="f-radio__indicator"></span>Crazy Diamond</label><label class="f-radio" data-radio data-group="stand" data-checked="false"><span class="f-radio__indicator"></span>Soft and Wet</label></div>', '<RadioButton text="Star Platinum" />\\n<RadioButton text="Crazy Diamond" />\\n<RadioButton text="Soft and Wet" />')
+  ]);
+  const slider = section('Slider', [
+    example('A simple horizontal slider', '<div class="f-slider" data-slider><div class="f-slider__groove"></div><div class="f-slider__passed" style="width:30%"></div><div class="f-slider__handle" style="left:30%"></div><input type="range" min="0" max="100" value="30" aria-label="Slider"></div>', '<Slider defaultValue={30} />')
+  ]);
+  const sw = section('SwitchButton', [
+    example('A simple switch button', '<div class="f-switch" data-switch data-checked="true" role="switch" aria-checked="true" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>', '<SwitchButton defaultChecked />')
+  ]);
+  const date = section('DatePicker', [
+    example('A calendar based date picker', '<div class="f-datepicker" data-datepicker data-date="2026-07-30"><button class="f-datepicker__field"><span class="f-datepicker__text">2026-07-30</span><span class="f-combo__chevron">' + chevron + '</span></button></div>', '<DatePicker defaultValue={new Date(2026, 6, 30)} />')
+  ]);
+  return page('Basic input', 'react-fluent — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', buttons + tools + toggles + split + checks + combos + radios + slider + sw + date);
+}
+
+function textPage() {
+  return page('Text', 'react-fluent — 单行 / 密码 / 多行 / 数字 输入',
+    section('LineEdit', [
+      example('A single-line plain text field', '<span class="f-lineedit-wrap"><input class="f-lineedit" value="西宫硝子"></span>', '<LineEdit defaultValue="西宫硝子" />'),
+      example('A control for entering passwords', '<span class="f-lineedit-wrap f-lineedit-wrap--password" data-password><input class="f-lineedit" type="password" placeholder="Enter password"><button type="button" class="f-lineedit__toggle" data-password-toggle aria-label="Show password">◉</button></span>', '<PasswordLineEdit placeholder="Enter password" />')
+    ]) +
+    section('TextEdit', [example('A rich text editing control', '<textarea class="f-textedit" rows="4">React-Fluent\\nA fluent design component library for the web.</textarea>', '<TextEdit defaultValue={"React-Fluent\\nA fluent design component library for the web."} />')]) +
+    section('SpinBox', [example('A text control used for numeric input', '<div class="f-spinbox"><input class="f-lineedit" type="number" value="3" min="-9999" max="9999"><div class="f-spinbox__btns"><button class="f-spinbox__btn" data-spin="1">▲</button><button class="f-spinbox__btn" data-spin="-1">▼</button></div></div>', '<SpinBox defaultValue={3} />')]) +
+    section('HyperlinkLabel', [example('A hyperlink to an external URI', '<a class="f-hyperlink-label" href="https://qfluentwidgets.com" target="_blank" rel="noreferrer">qfluentwidgets.com</a>', '<HyperlinkLabel url="https://qfluentwidgets.com">qfluentwidgets.com</HyperlinkLabel>')])
+  );
+}
+
+function statusPage() {
+  return page('Status & info', 'react-fluent — 进度条 / 进度环 / 提示条 / 徽标 / 工具提示',
+    section('ProgressBar', [
+      example('Shows the progress on a task', '<div class="f-progress" style="width:200px"><div class="f-progress__track"></div><div class="f-progress__bar" style="width:60%"></div></div>', '<ProgressBar value={60} />'),
+      example('An indeterminate progress bar', '<div class="f-progress f-progress--indeterminate" style="width:200px"><div class="f-progress__short"></div><div class="f-progress__long"></div></div>', '<IndeterminateProgressBar />')
+    ]) +
+    section('ProgressRing', [
+      example('A circular progress indicator', '<div class="dx-ring-wrap"><svg width="100" height="100" viewBox="0 0 100 100" style="transform:rotate(-90deg)"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="6"/><circle cx="50" cy="50" r="47" fill="none" stroke="var(--theme-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="207 295"/></svg><span>70%</span></div>', '<ProgressRing value={70} showText />'),
+      example('An indeterminate progress ring', '<svg width="80" height="80" viewBox="0 0 80 80" class="dx-indeterminate-ring"><circle cx="40" cy="40" r="35" fill="none" stroke="var(--theme-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="95 220"/></svg>', '<IndeterminateProgressRing />')
+    ]) +
+    section('InfoBar', [
+      example('An inline message for app-wide status', '<div class="dx-stack dx-full"><div class="f-infobar f-infobar--enter" data-type="info"><span class="f-infobar__icon">ⓘ</span><b class="f-infobar__title">Title</b><span class="f-infobar__content">This is an info bar</span><button class="f-infobar__close" data-infobar-close>×</button></div><div class="f-infobar f-infobar--enter" data-type="success"><span class="f-infobar__icon">✓</span><b class="f-infobar__title">Done</b><span class="f-infobar__content">Operation completed successfully</span><button class="f-infobar__close" data-infobar-close>×</button></div><div class="f-infobar f-infobar--enter" data-type="warning"><span class="f-infobar__icon">!</span><b class="f-infobar__title">Warning</b><span class="f-infobar__content">Something needs your attention</span><button class="f-infobar__close" data-infobar-close>×</button></div><div class="f-infobar f-infobar--enter" data-type="error"><span class="f-infobar__icon">×</span><b class="f-infobar__title">Error</b><span class="f-infobar__content">Operation failed</span><button class="f-infobar__close" data-infobar-close>×</button></div></div>', '<InfoBar type="info" title="Title" content="This is an info bar" duration={-1} />')
+    ]) +
+    section('InfoBadge', [
+      example('A non-intrusive UI to display notifications', '<div class="dx-row"><span class="f-badge">9</span><span class="f-badge" data-level="success">99</span><span class="f-badge f-badge--dot" data-level="error"></span><span class="f-badge f-badge--dot" data-level="warning"></span></div>', '<InfoBadge value={9} />\\n<DotInfoBadge level="error" />')
+    ]) +
+    section('ToolTip', [
+      example('Displays information for an element in a pop-up', '<span class="f-tooltip-anchor"><button class="f-btn">Hover me</button><span class="f-tooltip">This is a tooltip</span></span>', '<ToolTipWrapper tip="This is a tooltip"><PushButton>Hover me</PushButton></ToolTipWrapper>')
+    ])
+  );
+}
+
+function navigationPage() {
+  return page('Navigation', 'react-fluent — 选项卡 / 分段 / 面包屑 / 多页签',
+    section('Pivot', [example('Presents information from different sources in a tabbed view', '<div class="f-pivot" data-pivot><span class="f-pivot__indicator"></span><button class="f-pivot__item" data-selected="true">Song</button><button class="f-pivot__item">Album</button><button class="f-pivot__item">Artist</button></div><div class="dx-current-label" data-pivot-value>Song</div>', '<Pivot items={["Song", "Album", "Artist"]} />')]) +
+    section('Segmented', [example('A segmented control with a sliding indicator', '<div class="f-segmented" data-segmented><span class="f-segmented__pill"></span><button class="f-segmented__item" data-selected="true">Song</button><button class="f-segmented__item">Album</button><button class="f-segmented__item">Artist</button></div>', '<Segmented items={["Song", "Album", "Artist"]} />')]) +
+    section('BreadcrumbBar', [example('Shows the trail of navigation taken to the current location', '<div class="f-breadcrumb" data-breadcrumb><span class="f-breadcrumb__item">Home</span><span class="f-breadcrumb__sep">›</span><span class="f-breadcrumb__item">Library</span><span class="f-breadcrumb__sep">›</span><span class="f-breadcrumb__item" data-last="true">Music</span></div>', '<BreadcrumbBar items={["Home", "Library", "Music"]} />')]) +
+    section('TabView', [example('Presents information from different sources in tabbed pages', '<div class="f-tabview" data-tabview><div class="f-tabview__tabs"><button class="f-tabview__tab" data-active="true">Tab 1</button><button class="f-tabview__tab">Tab 2</button><button class="f-tabview__tab">Tab 3</button></div><div class="f-tabview__body">Content of the first tab.</div></div>', '<TabView tabs={[{ name: "Tab 1", content: "Content 1" }, { name: "Tab 2", content: "Content 2" }]} />')])
+  );
+}
+
+function viewPage() {
+  return page('View', 'react-fluent — 卡片 / 列表 / 表格 / 树 / 翻页 / 图片',
+    section('Card', [
+      example('A clickable card', '<div class="f-card f-card--clickable" style="width:200px" tabindex="0"><div style="padding:16px"><b>Gallery</b><div class="dx-muted">react-fluent.com</div></div></div>', '<Card clickable>...</Card>'),
+      example('An elevated card', '<div class="f-card f-card--elevated" style="width:168px;height:176px"></div>', '<Card elevated style={{ width: 168, height: 176 }} />'),
+      example('A header card', '<div class="f-card" style="width:100%;max-width:600px"><div class="f-card__header">基本信息</div><div class="f-card__body">NeoOCR 是一款高效的 OCR 软件，支持数十种语言的文字识别。</div></div>', '<HeaderCard title="基本信息">...</HeaderCard>')
+    ]) +
+    section('ListView', [example('A control that presents a collection of items in a vertical list', '<div class="f-listview"><div class="f-listview__item"><span class="f-listview__icon">' + searchSvg + '</span><span class="f-listview__text"><b class="f-listview__title">Song 1</b><span class="f-listview__sub">Artist A</span></span></div><div class="f-listview__item"><span class="f-listview__text"><b class="f-listview__title">Song 2</b><span class="f-listview__sub">Artist B</span></span></div><div class="f-listview__item"><span class="f-listview__text"><b class="f-listview__title">Song 3</b><span class="f-listview__sub">Artist C</span></span></div></div>', '<ListView items={[{ title: "Song 1", subtitle: "Artist A" }, ...]} />')]) +
+    section('TableView', [example('Displays a collection of data in rows and columns', '<div class="f-tableview"><table><thead><tr><th>Name</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Alice</td><td>18</td><td>Shanghai</td></tr><tr><td>Bob</td><td>21</td><td>Beijing</td></tr><tr><td>Cindy</td><td>20</td><td>Guangzhou</td></tr></tbody></table></div>', '<TableView columns={["Name", "Age", "City"]} rows={...} />')]) +
+    section('TreeView', [example('A hierarchical list with expanding and collapsing nodes', '<div class="f-tree"><div class="f-tree__item" data-tree-toggle><span class="f-tree__caret" data-open="false">▸</span><span class="f-tree__title">Music</span></div><div class="dx-tree-children" hidden><div class="f-tree__item" style="padding-left:30px"><span class="f-tree__title">Pop</span></div><div class="f-tree__item" style="padding-left:30px"><span class="f-tree__caret" data-open="false">▸</span><span class="f-tree__title">Rock</span></div></div><div class="f-tree__item" data-tree-toggle><span class="f-tree__caret" data-open="false">▸</span><span class="f-tree__title">Video</span></div><div class="dx-tree-children" hidden><div class="f-tree__item" style="padding-left:30px"><span class="f-tree__title">Movie</span></div><div class="f-tree__item" style="padding-left:30px"><span class="f-tree__title">Cartoon</span></div></div><div class="f-tree__item"><span class="f-tree__title">Picture</span></div></div>', '<TreeView data={[{ title: "Music", children: [...] }, ...]} />')]) +
+    section('FlipView', [example('Presents a collection of items that the user can flip through', '<div class="f-flipview" data-flipview style="height:160px"><div class="f-flipview__stage"><div class="dx-flip-panel">1</div></div><button class="f-flipview__nav f-flipview__nav--prev" data-flip="-1">‹</button><button class="f-flipview__nav f-flipview__nav--next" data-flip="1">›</button><div class="f-flipview__dots"><button class="f-flipview__dot" data-flip-to="0" data-active="true"></button><button class="f-flipview__dot" data-flip-to="1"></button><button class="f-flipview__dot" data-flip-to="2"></button></div></div>', '<FlipView items={[...]} />')]) +
+    section('ImageLabel', [example('Displays an image with 1px corners', '<div class="f-imagelabel" style="height:120px"><div class="f-imagelabel__ph">Cover</div></div>', '<ImageLabel text="Cover" height={120} />')])
+  );
+}
+
+function dialogPage() {
+  return page('Dialogs', 'react-fluent — 对话框 / 浮层 / 引导提示',
+    section('MessageBox', [example('A message dialog with mask', '<button class="f-btn" data-open-dialog>Open dialog</button>', '<MessageBox open={open} title="Title" content="This is a message dialog" />')]) +
+    section('Flyout', [example('Shows contextual information and enables user interaction', '<span data-flyout-anchor><button class="f-btn" data-open-flyout>Show flyout</button></span>', '<Flyout open={show} type="dropdown">Flyout content</Flyout>')]) +
+    section('TeachingTip', [example('A content-rich flyout for guiding users', '<span data-tip-anchor><button class="f-btn" data-open-tip>Show teaching tip</button></span>', '<TeachingTip title="Title" content="Helpful guidance message." />')])
+  );
+}
+
+function iconPage(theme) {
+  const suffix = theme === 'dark' ? 'white' : 'black';
+  return '<div class="g-page"><div class="g-page__title">Fluent Icons Library</div><div class="g-page__caption">DesignX — 图标</div><div class="iconview"><div class="iconview__main f-scroll"><div class="iconview__search"><span class="iconview__search-icon">' + searchSvg + '</span><input class="f-lineedit iconview__input" placeholder="Search icons" data-icon-search></div><div class="iconview__grid" data-icon-grid>' +
+    FLUENT_ICON_NAMES.map((name) => '<button class="iconcard" data-icon-name="' + name + '" title="' + name + '"><img class="iconcard__icon" src="https://raw.githubusercontent.com/zhouchentao666/react-fluent/main/public/icons/' + name + '_' + suffix + '.svg" alt="' + name + '" loading="lazy"><span class="iconcard__name">' + name + '</span></button>').join('') +
+    '</div></div><aside class="iconinfo"><div class="iconinfo__name" data-icon-selected>' + FLUENT_ICON_NAMES[0] + '</div><img class="iconinfo__big" data-icon-preview src="https://raw.githubusercontent.com/zhouchentao666/react-fluent/main/public/icons/' + FLUENT_ICON_NAMES[0] + '_' + suffix + '.svg" alt=""><div class="iconinfo__title">Icon name</div><div class="iconinfo__val" data-icon-name-value>' + FLUENT_ICON_NAMES[0] + '</div><div class="iconinfo__title">Enum member</div><div class="iconinfo__val" data-icon-enum>FluentIcon.' + FLUENT_ICON_NAMES[0] + '</div></aside></div></div>';
+}
+
+function settingCard(icon, title, content, control) {
+  return '<div class="setcard"><span class="setcard__icon">' + icon + '</span><div class="setcard__text"><div class="setcard__title">' + title + '</div><div class="setcard__content">' + content + '</div></div><div class="setcard__control">' + control + '</div></div>';
+}
+
+function settingsPage(themeColor, theme) {
+  const colors = ['#009faa','#0078d4','#e7430a','#c42b1c','#8b00d4','#107c10'];
+  const palette = colors.map(c => '<button type="button" class="setcard__color" style="background:' + c + '" data-color="' + c + '" data-selected="' + (c.toLowerCase() === themeColor.toLowerCase()) + '" aria-label="' + c + '"></button>').join('');
+  return page('Settings', 'DesignX Gallery',
+    '<div class="setgroup"><div class="setgroup__title">Personalization</div><div class="setgroup__body">' +
+    settingCard('◩','Mica effect','Apply semi transparent to windows and surfaces','<div class="f-switch" data-switch data-checked="true" role="switch" aria-checked="true" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>') +
+    settingCard('◐','Application theme','Change the appearance of your application','<div class="f-segmented" data-theme-mode><span class="f-segmented__pill"></span><button class="f-segmented__item" data-mode="light" data-selected="' + (theme==='light') + '">Light</button><button class="f-segmented__item" data-mode="dark" data-selected="' + (theme==='dark') + '">Dark</button><button class="f-segmented__item" data-mode="system">System</button></div>') +
+    settingCard('◉','Theme color','Change the theme color of your application','<div class="setcard__colors">' + palette + '<label class="setcard__color setcard__color--custom" style="background:' + themeColor + '"><input type="color" value="' + themeColor + '" data-custom-color aria-label="Custom theme color"></label></div>') +
+    '</div></div><div class="setgroup"><div class="setgroup__title">About</div><div class="setgroup__body">' +
+    settingCard('ⓘ','Help','Discover new features and learn useful tips about DesignX',button('','Open','data-open-url="https://qfluentwidgets.com"')) +
+    settingCard('ⓘ','About','Based on React-Fluent · Apache License 2.0',button('','Open','data-open-url="https://github.com/zhouchentao666/react-fluent"')) +
+    '</div></div>'
+  );
+}
+
+export function renderPage(key, theme, themeColor) {
+  switch (key) {
+    case 'basic': return basicPage();
+    case 'text': return textPage();
+    case 'status': return statusPage();
+    case 'nav': return navigationPage();
+    case 'view': return viewPage();
+    case 'icons': return iconPage(theme);
+    case 'dialog': return dialogPage();
+    case 'settings': return settingsPage(themeColor, theme);
+    default: return basicPage();
+  }
+}
