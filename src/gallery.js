@@ -133,13 +133,12 @@ function settingCard(icon, title, content, control) {
   return '<div class="setcard"><span class="setcard__icon">' + icon + '</span><div class="setcard__text"><div class="setcard__title">' + title + '</div><div class="setcard__content">' + content + '</div></div><div class="setcard__control">' + control + '</div></div>';
 }
 
-function settingsPage(themeColor, theme) {
+function settingsPage(themeColor) {
   const colors = ['#009faa','#0078d4','#e7430a','#c42b1c','#8b00d4','#107c10'];
   const palette = colors.map(c => '<button type="button" class="setcard__color" style="background:' + c + '" data-color="' + c + '" data-selected="' + (c.toLowerCase() === themeColor.toLowerCase()) + '" aria-label="' + c + '"></button>').join('');
   return page('Settings', 'DesignX Gallery',
     '<div class="setgroup"><div class="setgroup__title">Personalization</div><div class="setgroup__body">' +
     settingCard('◩','Mica effect','Apply semi transparent to windows and surfaces','<div class="f-switch" data-switch data-checked="true" role="switch" aria-checked="true" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>') +
-    settingCard('◐','Application theme','Change the appearance of your application','<div class="f-segmented" data-theme-mode><span class="f-segmented__pill"></span><button class="f-segmented__item" data-mode="light" data-selected="' + (theme==='light') + '">Light</button><button class="f-segmented__item" data-mode="dark" data-selected="' + (theme==='dark') + '">Dark</button><button class="f-segmented__item" data-mode="system">System</button></div>') +
     settingCard('◉','Theme color','Change the theme color of your application','<div class="setcard__colors">' + palette + '<label class="setcard__color setcard__color--custom" style="background:' + themeColor + '"><input type="color" value="' + themeColor + '" data-custom-color aria-label="Custom theme color"></label></div>') +
     '</div></div><div class="setgroup"><div class="setgroup__title">About</div><div class="setgroup__body">' +
     settingCard('ⓘ','Help','Discover new features and learn useful tips about DesignX',button('','Open','data-open-url="https://qfluentwidgets.com"')) +
@@ -157,7 +156,7 @@ function renderPage(key, theme, themeColor) {
     case 'view': return viewPage();
     case 'icons': return iconPage(theme);
     case 'dialog': return dialogPage();
-    case 'settings': return settingsPage(themeColor, theme);
+    case 'settings': return settingsPage(themeColor);
     default: return basicPage();
   }
 }

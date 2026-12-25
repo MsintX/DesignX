@@ -121,33 +121,33 @@ body {
 /* ToolButton：padding: 5px 9px 6px 8px */
 .f-btn--tool { padding: 5px 9px 6px 8px; }
 
-/* PrimaryPushButton / ToggleButton:checked */
-.f-btn--primary,
+/* PrimaryPushButton：沿用普通按钮的边框与层次，仅增加主题色背景 */
+.f-btn--primary {
+  color: white;
+  background: var(--theme-primary);
+}
+.f-btn--primary:hover { background: var(--theme-light-1); }
+.f-btn--primary:active {
+  color: rgba(255, 255, 255, 0.78);
+  background: var(--theme-light-3);
+}
+
+/* ToggleButton:checked */
 .f-btn--toggle[data-checked="true"] {
   color: white;
   background: var(--theme-primary);
   border: 1px solid var(--theme-light-1);
   border-bottom: 1px solid var(--theme-dark-1);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
-.f-btn--primary:hover,
 .f-btn--toggle[data-checked="true"]:hover {
   background: var(--theme-light-1);
-  border: 1px solid var(--theme-light-2);
-  border-bottom: 1px solid var(--theme-dark-1);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border-color: var(--theme-light-2);
+  border-bottom-color: var(--theme-dark-1);
 }
-.f-btn--primary:active,
 .f-btn--toggle[data-checked="true"]:active {
   color: rgba(255, 255, 255, 0.63);
   background: var(--theme-light-3);
-  border: 1px solid var(--theme-light-3);
-}
-.f-btn--primary:disabled,
-.f-btn--toggle[data-checked="true"]:disabled {
-  color: rgba(255, 255, 255, 0.9);
-  background: rgb(205, 205, 205);
-  border: 1px solid rgb(205, 205, 205);
+  border-color: var(--theme-light-3);
 }
 
 /* TransparentPushButton */
@@ -1655,14 +1655,14 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 [data-theme="dark"] .f-btn--transparent:hover { background: var(--f-hover); }
 [data-theme="dark"] .f-btn--transparent:active { background: var(--f-press); }
 [data-theme="dark"] .f-btn--hyperlink { color: #69b8f5; }
-[data-theme="dark"] .f-btn--primary,
+[data-theme="dark"] .f-btn--primary { color: #fff; background: var(--theme-primary); }
+[data-theme="dark"] .f-btn--primary:hover { background: var(--theme-light-1); }
+[data-theme="dark"] .f-btn--primary:active { color: rgba(255,255,255,.78); background: var(--theme-light-3); }
 [data-theme="dark"] .f-btn--toggle[data-checked="true"] {
   color: #fff; background: var(--theme-primary);
   border-color: var(--theme-light-1); border-bottom-color: var(--theme-dark-1);
 }
-[data-theme="dark"] .f-btn--primary:hover,
 [data-theme="dark"] .f-btn--toggle[data-checked="true"]:hover { background: var(--theme-light-1); }
-[data-theme="dark"] .f-btn--primary:active,
 [data-theme="dark"] .f-btn--toggle[data-checked="true"]:active {
   color: rgba(255,255,255,.72); background: var(--theme-light-3); border-color: var(--theme-light-3);
 }

@@ -10,7 +10,7 @@ const navItems = [
 ];
 
 let currentPage = 'basic';
-let theme = 'light';
+const theme = 'light';
 let themeColor = '#0078D4';
 let selectedDate = new Date(2026, 6, 30);
 let calendarView = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
@@ -110,12 +110,6 @@ function applyThemeColor(hex) {
   root.setProperty('--theme-dark-1', colors.dark1);
   root.setProperty('--theme-dark-2', colors.dark2);
   root.setProperty('--theme-dark-3', colors.dark3);
-}
-function setTheme(mode) {
-  theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
-  document.documentElement.dataset.theme = theme;
-  if (currentPage === 'settings') renderCurrentPage();
-  if (currentPage === 'icons') refreshIconTheme();
 }
 
 function hideFloating() {
@@ -432,9 +426,6 @@ app.addEventListener('click', event => {
     applyThemeColor(color.dataset.color);
     app.querySelectorAll('[data-color]').forEach(x => x.dataset.selected = String(x === color));
   }
-
-  const mode = event.target.closest('[data-mode]');
-  if (mode) setTheme(mode.dataset.mode);
 
   const iconCard = event.target.closest('[data-icon-name]');
   if (iconCard) {
