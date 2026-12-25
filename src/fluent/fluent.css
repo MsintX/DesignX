@@ -121,17 +121,6 @@ body {
 /* ToolButton：padding: 5px 9px 6px 8px */
 .f-btn--tool { padding: 5px 9px 6px 8px; }
 
-/* PrimaryPushButton：沿用普通按钮的边框与层次，仅增加主题色背景 */
-.f-btn--primary {
-  color: white;
-  background: var(--theme-primary);
-}
-.f-btn--primary:hover { background: var(--theme-light-1); }
-.f-btn--primary:active {
-  color: rgba(255, 255, 255, 0.78);
-  background: var(--theme-light-3);
-}
-
 /* ToggleButton:checked */
 .f-btn--toggle[data-checked="true"] {
   color: white;
@@ -1655,9 +1644,6 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 [data-theme="dark"] .f-btn--transparent:hover { background: var(--f-hover); }
 [data-theme="dark"] .f-btn--transparent:active { background: var(--f-press); }
 [data-theme="dark"] .f-btn--hyperlink { color: #69b8f5; }
-[data-theme="dark"] .f-btn--primary { color: #fff; background: var(--theme-primary); }
-[data-theme="dark"] .f-btn--primary:hover { background: var(--theme-light-1); }
-[data-theme="dark"] .f-btn--primary:active { color: rgba(255,255,255,.78); background: var(--theme-light-3); }
 [data-theme="dark"] .f-btn--toggle[data-checked="true"] {
   color: #fff; background: var(--theme-primary);
   border-color: var(--theme-light-1); border-bottom-color: var(--theme-dark-1);
