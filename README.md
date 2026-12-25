@@ -11,7 +11,7 @@ DesignX 全面采用 Fluent Design 作为视觉与交互方向，参考 Fluent 2
 - **平台**：Web
 - **视觉风格**：Fluent Design
 - **参考**：Fluent 2、Windows 11、WinUI Gallery
-- **圆角**：控件约 4px，卡片约 8px，按语义调整
+- **圆角**：所有界面元素统一 1px
 - **材质**：按场景使用 Acrylic 与不透明层级表面
 - **控件**：标准 Fluent 填充、描边、状态遮罩与焦点反馈
 - **默认主题**：Dark
