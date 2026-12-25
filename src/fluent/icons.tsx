@@ -46,7 +46,7 @@ export const MinimizeGlyph = () => (
   <svg width={10} height={10} viewBox="0 0 10 10"><rect y="4.5" width="10" height="1" fill="currentColor"/></svg>
 )
 export const MaximizeGlyph = () => (
-  <svg width={10} height={10} viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor"/></svg>
+  <svg width={10} height={10} viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1" fill="none" stroke="currentColor"/></svg>
 )
 
 /** InfoBar 四种状态图标（_rc/images/info_bar/*.svg 同形） */
@@ -99,13 +99,13 @@ export const RingIcon = ({ size = 16, color = 'currentColor' }: IconProps) => (
 )
 export const TabIcon = ({ size = 16, color = 'currentColor' }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 16 16" fill="none">
-    <rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke={color} strokeWidth="1.1"/>
+    <rect x="1.5" y="2.5" width="13" height="11" rx="1" stroke={color} strokeWidth="1.1"/>
     <path d="M1.5 6h13M6 2.5V6" stroke={color} strokeWidth="1.1"/>
   </svg>
 )
 export const CardIcon = ({ size = 16, color = 'currentColor' }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 16 16" fill="none">
-    <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke={color} strokeWidth="1.1"/>
+    <rect x="1.5" y="3.5" width="13" height="9" rx="1" stroke={color} strokeWidth="1.1"/>
     <path d="M1.5 6.5h13" stroke={color} strokeWidth="1.1"/>
   </svg>
 )
@@ -147,8 +147,8 @@ export const TilesIcon = ({ size = 16, color = 'currentColor' }: IconProps) => (
 /** Mica 效果（透明/亚克力，重叠窗格） */
 export const TransparentIcon = ({ size = 22, color = 'currentColor' }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 16 16" fill="none">
-    <rect x="2.5" y="3" width="8" height="8" rx="1.5" stroke={color} strokeWidth="1.1" />
-    <rect x="5.5" y="5" width="8" height="8" rx="1.5" stroke={color} strokeWidth="1.1" />
+    <rect x="2.5" y="3" width="8" height="8" rx="1" stroke={color} strokeWidth="1.1" />
+    <rect x="5.5" y="5" width="8" height="8" rx="1" stroke={color} strokeWidth="1.1" />
   </svg>
 )
 

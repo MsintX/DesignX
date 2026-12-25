@@ -19,7 +19,7 @@ export const TitleBar = ({ title }: { title: string }) => (
   <div className="f-titlebar">
     {/* 窗口图标 18×18 */}
     <svg className="f-titlebar__icon" viewBox="0 0 18 18">
-      <rect width="18" height="18" rx="4" fill="var(--theme-primary)" />
+      <rect width="18" height="18" rx="1" fill="var(--theme-primary)" />
       <text x="9" y="13" textAnchor="middle" fontSize="10" fill="#fff" fontWeight="600">F</text>
     </svg>
     <span className="f-titlebar__title">{title}</span>
