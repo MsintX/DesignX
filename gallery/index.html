@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f7">
+  <meta name="theme-color" content="#17191d">
   <title>DesignX Gallery</title>
   <link rel="stylesheet" href="../tokens/design-tokens.css">
   <link rel="stylesheet" href="gallery.css">
@@ -28,16 +28,16 @@
         <div class="breadcrumb">DesignX <span>/</span> Gallery</div>
         <div class="topbar-actions">
           <label class="accent-picker" title="自定义强调色"><span>强调色</span><input id="accent" type="color" value="#0078d4"></label>
-          <button class="icon-button" id="theme-toggle" aria-label="切换主题" title="切换主题">☼</button>
+          <button class="icon-button" id="theme-toggle" aria-label="切换到浅色主题" title="切换主题">☾</button>
         </div>
       </header>
 
       <section class="page-section hero" id="overview">
-        <div class="eyebrow">DESIGN LANGUAGE · 0.1</div>
+        <div class="eyebrow">DESIGN LANGUAGE · 0.2</div>
         <h1>Delicate Design X</h1>
         <p class="hero-copy">属于你的下一代 Web 设计语言。</p>
         <p class="muted">以 Fluent 为起点，探索更轻盈、清晰且一致的 Web 交互体验。</p>
-        <div class="hero-meta"><span class="status-dot"></span> 早期视觉预览 <span class="meta-divider">·</span> Light / Dark</div>
+        <div class="hero-meta"><span class="status-dot"></span> 早期视觉预览 <span class="meta-divider">·</span> 默认深色 · 全局 Acrylic</div>
       </section>
 
       <section class="page-section" id="buttons">
@@ -49,7 +49,7 @@
             <button class="dx-button subtle">低强调按钮</button>
             <button class="dx-button" disabled>禁用按钮</button>
           </div>
-          <div class="demo-caption">标准尺寸 · 1px 圆角 · 独立状态遮罩</div>
+          <div class="demo-caption">标准尺寸 · 1px 圆角 · Acrylic 表面</div>
         </div>
       </section>
 
@@ -74,7 +74,7 @@
           <div class="demo-panel">
             <label class="check-row"><input type="checkbox" role="switch" checked> <span>开关</span></label>
             <label class="check-row"><input type="checkbox" role="switch"> <span>关闭状态</span></label>
-            <div class="demo-caption">Toggle · 初始实验样式</div>
+            <div class="demo-caption">Toggle · Acrylic 表面</div>
           </div>
         </div>
       </section>
@@ -82,9 +82,9 @@
       <section class="page-section" id="surfaces">
         <div class="section-heading"><div><div class="eyebrow">MATERIALS</div><h2>表面与材质</h2></div><span class="section-note">Surfaces</span></div>
         <div class="surface-grid">
-          <article class="surface-card"><div class="surface-swatch solid"></div><h3>普通表面</h3><p>页面主体与常规内容容器使用清晰、稳定的表面色。</p></article>
-          <article class="surface-card"><div class="surface-swatch secondary"></div><h3>次级表面</h3><p>用于分组区域、输入控件等需要轻微层级区分的位置。</p></article>
-          <article class="surface-card"><div class="surface-swatch acrylic"><span>局部 Acrylic</span></div><h3>Modern Acrylic</h3><p>仅用于浮层与临时界面，避免整页铺满亚克力。</p></article>
+          <article class="surface-card"><div class="surface-swatch solid"></div><h3>全局 Acrylic</h3><p>页面背景、导航、卡片与控件统一采用半透明亚克力。</p></article>
+          <article class="surface-card"><div class="surface-swatch secondary"></div><h3>层级 Acrylic</h3><p>通过透明度与模糊强度区分不同表面层级。</p></article>
+          <article class="surface-card"><div class="surface-swatch acrylic"><span>Modern Acrylic</span></div><h3>失焦回退</h3><p>窗口失去焦点时关闭模糊并切换为不透明表面。</p></article>
         </div>
       </section>
 
@@ -97,7 +97,7 @@
             <button class="dx-button state-focus">Focus</button>
             <button class="dx-button" disabled>Disabled</button>
           </div>
-          <div class="demo-caption">可将鼠标悬停在按钮上，或使用 Tab 键查看焦点状态。</div>
+          <div class="demo-caption">可将鼠标悬停在按钮上，或使用 Tab 键查看焦点状态。切换到其他窗口可查看失焦回退。</div>
         </div>
       </section>
 

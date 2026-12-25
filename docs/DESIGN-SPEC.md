@@ -17,14 +17,16 @@ DesignX 参考 Fluent / Windows 11，但不以复刻 WinUI 3 为目标。控件�
 - 圆角基准为 **1px**，不使用大圆角胶囊式控件。
 - 边框细且低对比度；Hover 时提高边框对比度。
 - Focus 使用当前强调色形成清晰焦点指示。
-- 普通页面、卡片、输入框和按钮使用常规表面。
-- Modern Acrylic 仅用于导航浮层、Context Menu、Dialog、Popover 等局部悬浮层。
+- **Modern Acrylic 是全局材质**：应用背景、导航区域、卡片、按钮、输入框、选择器及其他控件均使用亚克力表面。
+- 亚克力应由半透明表面、背景模糊和细微边框共同构成；不同层级可使用不同透明度与模糊强度。
+- 当浏览器窗口或标签页失去焦点时，所有亚克力表面退化为不透明表面，避免非活动状态继续消耗模糊效果。
+- 不再将亚克力限制为导航浮层、Context Menu、Dialog、Popover 等悬浮界面。
 
-## 3. Color
+## 3. Color and Theme
 
+- **默认主题：Dark**。Light 作为可选主题。
 - 默认强调色：Windows Blue（#0078D4）。
 - 支持通过 CSS Custom Properties 覆盖强调色。
-- 提供 Light / Dark 两套语义颜色。
 - 组件状态通过独立 Overlay 表达，不直接破坏基础表面色。
 
 初始状态遮罩建议值：
@@ -56,7 +58,7 @@ DesignX 参考 Fluent / Windows 11，但不以复刻 WinUI 3 为目标。控件�
 
 ## 8. Interaction States
 
-所有可交互控件应定义 Default、Hover、Pressed、Focus、Disabled 状态。Hover / Pressed 使用独立遮罩层叠加，避免改变控件原始背景色导致状态逻辑不一致。
+所有可交互控件应定义 Default、Hover、Pressed、Focus、Disabled 状态。Hover / Pressed 使用独立遮罩层叠加，避免改变控件原始背景色导致状态逻辑不一致。失焦时仅关闭 Acrylic 材质效果，不应移除内容、边框或可访问性状态。
 
 ## 9. Open Decisions
 

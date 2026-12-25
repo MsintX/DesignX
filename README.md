@@ -12,8 +12,9 @@ DesignX 以 Fluent / Windows 11 的设计理念为起点，采用独立的视觉
 - **视觉关键词**：现代、轻盈、流畅
 - **基础风格**：接近 WinUI 3 的原生控件体验
 - **圆角**：1px
-- **材质**：局部使用 Modern Acrylic
-- **主题**：Light / Dark
+- **材质**：全局 Modern Acrylic，窗口失去焦点时退化为不透明表面
+- **默认主题**：Dark
+- **可选主题**：Light
 - **强调色**：默认 Windows Blue，允许自定义
 - **图标**：Fluent System Icons
 - **字体**：Segoe UI，中文回退到 Microsoft YaHei UI
