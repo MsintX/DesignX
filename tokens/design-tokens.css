@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+
+  /* Accent */
+  --dx-accent: #0078d4;
+  --dx-accent-hover: #106ebe;
+  --dx-accent-pressed: #005a9e;
+  --dx-accent-foreground: #ffffff;
+
+  /* Typography */
+  --dx-font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --dx-font-size-xs: 12px;
+  --dx-font-size-sm: 13px;
+  --dx-font-size-md: 14px;
+  --dx-font-size-lg: 20px;
+  --dx-font-size-title: 28px;
+
+  /* Dimensions */
+  --dx-radius: 1px;
+  --dx-control-height: 32px;
+  --dx-control-height-large: 40px;
+  --dx-spacing-1: 4px;
+  --dx-spacing-2: 8px;
+  --dx-spacing-3: 12px;
+  --dx-spacing-4: 16px;
+  --dx-spacing-5: 24px;
+  --dx-spacing-6: 32px;
+
+  /* Motion */
+  --dx-motion-easing: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --dx-duration-fast: 100ms;
+  --dx-duration-normal: 180ms;
+  --dx-duration-slow: 260ms;
+
+  /* Light surfaces */
+  --dx-background: #f7f7f7;
+  --dx-surface: #ffffff;
+  --dx-surface-secondary: #f3f3f3;
+  --dx-surface-acrylic: rgb(250 250 250 / 78%);
+  --dx-text: #1a1a1a;
+  --dx-text-secondary: #606060;
+  --dx-border: rgb(0 0 0 / 9%);
+  --dx-border-strong: rgb(0 0 0 / 18%);
+  --dx-overlay-hover: rgb(0 0 0 / 4%);
+  --dx-overlay-pressed: rgb(0 0 0 / 8%);
+  --dx-focus-ring: var(--dx-accent);
+  --dx-shadow-flyout: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --dx-background: #202020;
+  --dx-surface: #2b2b2b;
+  --dx-surface-secondary: #323232;
+  --dx-surface-acrylic: rgb(43 43 43 / 82%);
+  --dx-text: #ffffff;
+  --dx-text-secondary: #c5c5c5;
+  --dx-border: rgb(255 255 255 / 9%);
+  --dx-border-strong: rgb(255 255 255 / 18%);
+  --dx-overlay-hover: rgb(255 255 255 / 5%);
+  --dx-overlay-pressed: rgb(255 255 255 / 9%);
+  --dx-shadow-flyout: 0 8px 24px rgb(0 0 0 / 35%);
+}
