@@ -148,3 +148,34 @@
   opacity: 0;
   pointer-events: none;
 }
+
+
+/* Source-code dialog content and lightweight syntax highlighting. */
+.f-example__source {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.dx-code-view {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(58vh, 520px);
+  margin: 0;
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--f-border);
+  background: #f6f6f6;
+  color: #242424;
+  font: 12px/1.65 Consolas, "Cascadia Code", monospace;
+  text-align: left;
+  white-space: pre;
+  tab-size: 2;
+}
+.dx-code-view code {
+  font: inherit;
+}
+.dx-code-token--keyword { color: #af00db; }
+.dx-code-token--string { color: #a31515; }
+.dx-code-token--tag { color: #800000; }
+.dx-code-token--number { color: #098658; }
+.dx-code-token--comment { color: #008000; }
