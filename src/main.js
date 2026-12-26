@@ -115,16 +115,23 @@ function hideFloating() {
   if (flyoutNode) { flyoutNode.remove(); flyoutNode = null; }
   if (tipNode) { tipNode.remove(); tipNode = null; }
 }
-function openMenu(anchor, items, choose) {
+function openMenu(anchor, items, choose, options = {}) {
   hideFloating();
   const r = anchor.getBoundingClientRect();
   const menu = document.createElement('div');
-  menu.className = 'f-menu dx-floating-menu';
+  const isCombo = options.alignSelected === true;
+  menu.className = 'f-menu dx-floating-menu' + (isCombo ? ' dx-combo-menu' : '');
   menu.style.position = 'fixed';
-  menu.style.left = Math.max(4, Math.min(r.left, innerWidth - 190)) + 'px';
-  menu.style.top = Math.max(4, Math.min(r.bottom + 4, innerHeight - Math.min(items.length * 32 + 12, 280) - 4)) + 'px';
+  menu.style.left = Math.max(4, Math.min(r.left, innerWidth - Math.max(r.width, 190))) + 'px';
   menu.style.minWidth = Math.max(r.width, 160) + 'px';
-  menu.innerHTML = items.map((item, i) => '<button type="button" class="f-menu__item" data-menu-choice="' + i + '">' + esc(item) + '</button>').join('');
+  if (isCombo) {
+    menu.style.maxWidth = 'calc(100vw - 8px)';
+    menu.style.overflowX = 'hidden';
+    menu.style.transformOrigin = 'center ' + (options.selectedIndex || 0) * 32 + 'px';
+  } else {
+    menu.style.top = Math.max(4, Math.min(r.bottom + 4, innerHeight - Math.min(items.length * 32 + 12, 280) - 4)) + 'px';
+  }
+  menu.innerHTML = items.map((item, i) => '<button type="button" class="f-menu__item' + (isCombo && i === (options.selectedIndex || 0) ? ' dx-combo-menu__selected' : '') + '" data-menu-choice="' + i + '">' + esc(item) + '</button>').join('');
   menu.addEventListener('click', e => {
     const choice = e.target.closest('[data-menu-choice]');
     if (!choice) return;
@@ -132,6 +139,22 @@ function openMenu(anchor, items, choose) {
     menu.remove();
   });
   document.body.append(menu);
+  if (isCombo) {
+    const menuRect = menu.getBoundingClientRect();
+    const selected = menu.querySelector('.dx-combo-menu__selected') || menu.querySelector('.f-menu__item');
+    const selectedRect = selected?.getBoundingClientRect();
+    const selectedCenter = selectedRect ? selectedRect.top + selectedRect.height / 2 : menuRect.top;
+    const menuTop = r.top + r.height / 2 - (selectedCenter - menuRect.top);
+    const maxTop = Math.max(4, innerHeight - menuRect.height - 4);
+    menu.style.top = Math.max(4, Math.min(menuTop, maxTop)) + 'px';
+    const originY = selectedRect ? selectedRect.top + selectedRect.height / 2 - menuRect.top : menuRect.height / 2;
+    menu.style.transformOrigin = 'center ' + originY + 'px';
+    menu.style.animation = 'none';
+    menu.style.transform = 'scaleY(0)';
+    requestAnimationFrame(() => {
+      if (menu.isConnected) menu.style.transform = 'scaleY(1)';
+    });
+  }
 }
 function closeDialog(mask) {
   if (!mask || mask.dataset.closing === 'true') return;
@@ -376,12 +399,14 @@ app.addEventListener('click', event => {
   const combo = event.target.closest('[data-combo]');
   if (combo && !event.target.closest('input')) {
     const items = (combo.dataset.items || '').split('|');
+    const input = combo.querySelector('input');
+    const currentValue = input ? input.value : combo.querySelector('span:not(.f-combo__chevron)')?.textContent || '';
+    const selectedIndex = Math.max(0, items.indexOf(currentValue));
     openMenu(combo, items, (index, value) => {
-      const input = combo.querySelector('input');
       if (input) input.value = value;
       else combo.querySelector('span:not(.f-combo__chevron)').textContent = value;
       combo.dataset.selectedIndex = index;
-    });
+    }, { alignSelected: true, selectedIndex });
   }
 
   const dropdown = event.target.closest('[data-dropdown]');
