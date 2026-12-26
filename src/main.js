@@ -150,11 +150,17 @@ function openDialog() {
   const mask = document.createElement('div');
   mask.className = 'f-dialog-mask f-dialog-mask--enter';
   mask.dataset.dialogMask = 'true';
-  mask.innerHTML = '<div class="f-dialog f-dialog--enter" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">Title</div><div class="f-dialog__content">This is a message dialog with a mask overlay.</div></div><div class="f-dialog__buttons"><button class="f-btn" data-close-dialog>Cancel</button><button class="f-btn f-btn--primary" data-close-dialog>OK</button></div></div>';
+  mask.innerHTML = '<div class="f-dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">Title</div><div class="f-dialog__content">This is a message dialog with a mask overlay.</div></div><div class="f-dialog__buttons"><button class="f-btn" data-close-dialog>Cancel</button><button class="f-btn f-btn--primary" data-close-dialog>OK</button></div></div>';
   mask.addEventListener('click', e => {
     if (e.target === mask || e.target.closest('[data-close-dialog]')) closeDialog(mask);
   });
   document.body.append(mask);
+  const dialog = mask.querySelector('.f-dialog');
+  requestAnimationFrame(() => {
+    if (dialog && mask.isConnected && mask.dataset.closing !== 'true') {
+      dialog.classList.add('f-dialog--enter');
+    }
+  });
 }
 function openFlyout(anchor, isTip) {
   hideFloating();
