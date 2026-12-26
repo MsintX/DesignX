@@ -179,3 +179,21 @@
 .dx-code-token--tag { color: #800000; }
 .dx-code-token--number { color: #098658; }
 .dx-code-token--comment { color: #008000; }
+
+
+/* ComboBox popup: align the current option to the control and expand symmetrically. */
+.dx-combo-menu {
+  box-sizing: border-box;
+  overflow-x: hidden !important;
+  overflow-y: auto;
+  max-width: calc(100vw - 8px) !important;
+  white-space: nowrap;
+  animation: none !important;
+  transition: transform 180ms cubic-bezier(0, 0, 0.2, 1);
+  will-change: transform;
+}
+.dx-combo-menu .f-menu__item {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
