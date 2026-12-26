@@ -145,12 +145,34 @@ function closeDialog(mask) {
   }
   setTimeout(() => mask.remove(), 100);
 }
-function openDialog() {
+function highlightSource(source) {
+  const tokenPattern = /(\/\/[^\\n]*|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|`(?:\\\\.|[^`\\\\])*`|<\\/?[A-Za-z][\\w.-]*|\\b(?:true|false|null|undefined|new|const|let|var|return|async|await|function|class|import|from|export|default)\\b|\\b\\d+(?:\\.\\d+)?\\b|\\/?>)/g;
+  let result = '';
+  let lastIndex = 0;
+  for (const match of source.matchAll(tokenPattern)) {
+    result += esc(source.slice(lastIndex, match.index));
+    const token = match[0];
+    let type = 'plain';
+    if (token.startsWith('//')) type = 'comment';
+    else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) type = 'string';
+    else if (token.startsWith('<') || token === '/>' || token === '>') type = 'tag';
+    else if (/^(true|false|null|undefined|new|const|let|var|return|async|await|function|class|import|from|export|default)$/.test(token)) type = 'keyword';
+    else if (/^\\d/.test(token)) type = 'number';
+    result += '<span class="dx-code-token dx-code-token--' + type + '">' + esc(token) + '</span>';
+    lastIndex = match.index + token.length;
+  }
+  return result + esc(source.slice(lastIndex));
+}
+function openDialog(options = {}) {
   if (document.querySelector('[data-dialog-mask]')) return;
+  const title = options.title || 'Title';
+  const content = options.content || 'This is a message dialog with a mask overlay.';
+  const buttons = options.buttons || '<button class="f-btn" data-close-dialog>Cancel</button><button class="f-btn f-btn--primary" data-close-dialog>OK</button>';
   const mask = document.createElement('div');
   mask.className = 'f-dialog-mask';
   mask.dataset.dialogMask = 'true';
-  mask.innerHTML = '<div class="f-dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">Title</div><div class="f-dialog__content">This is a message dialog with a mask overlay.</div></div><div class="f-dialog__buttons"><button class="f-btn" data-close-dialog>Cancel</button><button class="f-btn f-btn--primary" data-close-dialog>OK</button></div></div>';
+  if (options.source !== undefined) mask.dataset.sourceCode = options.source;
+  mask.innerHTML = '<div class="f-dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">' + esc(title) + '</div><div class="f-dialog__content">' + content + '</div></div><div class="f-dialog__buttons">' + buttons + '</div></div>';
   mask.addEventListener('click', e => {
     if (e.target === mask || e.target.closest('[data-close-dialog]')) closeDialog(mask);
   });
@@ -162,6 +184,30 @@ function openDialog() {
       if (dialog) dialog.classList.add('f-dialog--enter');
     }
   });
+}
+function openSourceDialog(title, source) {
+  openDialog({
+    title: title + ' 源代码',
+    content: '<pre class="dx-code-view"><code>' + highlightSource(source) + '</code></pre>',
+    source,
+    buttons: '<button class="f-btn f-btn--primary" data-copy-source>复制源代码</button><button class="f-btn" data-close-dialog>关闭</button>'
+  });
+}
+async function copySource(source, button) {
+  try {
+    await navigator.clipboard.writeText(source);
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = source;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    try { document.execCommand('copy'); } finally { field.remove(); }
+  }
+  const previous = button.textContent;
+  button.textContent = '已复制';
+  setTimeout(() => { if (button.isConnected) button.textContent = previous; }, 1200);
 }
 function openFlyout(anchor, isTip) {
   hideFloating();
@@ -350,6 +396,17 @@ app.addEventListener('click', event => {
     delete wrapper.dataset.datepickerOpen;
   }
 
+  const sourceButton = event.target.closest('[data-source-code]');
+  if (sourceButton) {
+    openSourceDialog(sourceButton.dataset.sourceTitle || '', sourceButton.dataset.sourceCode || '');
+    return;
+  }
+  const copyButton = event.target.closest('[data-copy-source]');
+  if (copyButton) {
+    const mask = copyButton.closest('[data-dialog-mask]');
+    copySource(mask?.dataset.sourceCode || '', copyButton);
+    return;
+  }
   if (event.target.closest('[data-open-dialog]')) openDialog();
   if (event.target.closest('[data-open-flyout]')) openFlyout(event.target.closest('[data-open-flyout]'), false);
   if (event.target.closest('[data-open-tip]')) openFlyout(event.target.closest('[data-open-tip]'), true);
