@@ -181,19 +181,31 @@
 .dx-code-token--comment { color: #008000; }
 
 
-/* ComboBox popup: align the current option to the control and expand symmetrically. */
+
+
+/* ComboBox popup: constrain the menu and expand from the selected row. */
 .dx-combo-menu {
   box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 8px) !important;
+  max-height: 280px;
   overflow-x: hidden !important;
   overflow-y: auto;
-  max-width: calc(100vw - 8px) !important;
   white-space: nowrap;
   animation: none !important;
-  transition: transform 180ms cubic-bezier(0, 0, 0.2, 1);
-  will-change: transform;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  scrollbar-width: none;
+}
+.dx-combo-menu::-webkit-scrollbar {
+  display: none;
 }
 .dx-combo-menu .f-menu__item {
+  box-sizing: border-box;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.dx-combo-menu__selected {
+  background: rgba(0, 120, 212, 0.10) !important;
 }
