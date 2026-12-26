@@ -146,7 +146,7 @@ function closeDialog(mask) {
   setTimeout(() => mask.remove(), 100);
 }
 function highlightSource(source) {
-  const tokenPattern = /(\/\/[^\\n]*|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|`(?:\\\\.|[^`\\\\])*`|<\\/?[A-Za-z][\\w.-]*|\\b(?:true|false|null|undefined|new|const|let|var|return|async|await|function|class|import|from|export|default)\\b|\\b\\d+(?:\\.\\d+)?\\b|\\/?>)/g;
+  const tokenPattern = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\`(?:\\.|[^\`\\])*\`|<\/?[A-Za-z][\w.-]*|\b(?:true|false|null|undefined|new|const|let|var|return|async|await|function|class|import|from|export|default)\b|\b\d+(?:\.\d+)?\b|\/?>)/g;
   let result = '';
   let lastIndex = 0;
   for (const match of source.matchAll(tokenPattern)) {
@@ -157,7 +157,7 @@ function highlightSource(source) {
     else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) type = 'string';
     else if (token.startsWith('<') || token === '/>' || token === '>') type = 'tag';
     else if (/^(true|false|null|undefined|new|const|let|var|return|async|await|function|class|import|from|export|default)$/.test(token)) type = 'keyword';
-    else if (/^\\d/.test(token)) type = 'number';
+    else if (/^\d/.test(token)) type = 'number';
     result += '<span class="dx-code-token dx-code-token--' + type + '">' + esc(token) + '</span>';
     lastIndex = match.index + token.length;
   }
@@ -174,6 +174,11 @@ function openDialog(options = {}) {
   if (options.source !== undefined) mask.dataset.sourceCode = options.source;
   mask.innerHTML = '<div class="f-dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">' + esc(title) + '</div><div class="f-dialog__content">' + content + '</div></div><div class="f-dialog__buttons">' + buttons + '</div></div>';
   mask.addEventListener('click', e => {
+    const copyButton = e.target.closest('[data-copy-source]');
+    if (copyButton) {
+      copySource(mask.dataset.sourceCode || '', copyButton);
+      return;
+    }
     if (e.target === mask || e.target.closest('[data-close-dialog]')) closeDialog(mask);
   });
   document.body.append(mask);
