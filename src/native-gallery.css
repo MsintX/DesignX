@@ -400,3 +400,29 @@
   background: var(--theme-primary);
   pointer-events: none;
 }
+
+
+/* Final ComboBox selected-item treatment: no selection wash, only a centered accent bar. */
+.dx-combo-menu .f-menu__item[data-selected="true"],
+.dx-combo-menu .f-menu__item[data-selected="true"]:hover,
+.dx-combo-menu .f-menu__item[data-selected="true"]:active,
+.dx-combo-menu .f-menu__item.dx-combo-menu__selected,
+.dx-combo-menu .f-menu__item.dx-combo-menu__selected:hover,
+.dx-combo-menu .f-menu__item.dx-combo-menu__selected:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+.dx-combo-menu .f-menu__item[data-selected="true"]::before,
+.dx-combo-menu .f-menu__item.dx-combo-menu__selected::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 3px;
+  height: 20px;
+  border-radius: 1px;
+  background: var(--theme-primary);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
