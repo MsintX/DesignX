@@ -133,18 +133,35 @@ function settingCard(icon, title, content, control) {
   return '<div class="setcard"><span class="setcard__icon">' + icon + '</span><div class="setcard__text"><div class="setcard__title">' + title + '</div><div class="setcard__content">' + content + '</div></div><div class="setcard__control">' + control + '</div></div>';
 }
 
-function settingsPage(themeColor) {
+function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
+  const isEnglish = language === 'en-US';
   const colors = ['#009faa','#0078d4','#e7430a','#c42b1c','#8b00d4','#107c10'];
-  const colorNames = ['青绿色','蓝色','橙色','红色','紫色','绿色'];
+  const colorNames = isEnglish
+    ? ['Teal','Blue','Orange','Red','Purple','Green']
+    : ['青绿色','蓝色','橙色','红色','紫色','绿色'];
   const selectedIndex = Math.max(0, colors.findIndex(color => color.toLowerCase() === themeColor.toLowerCase()));
-  const combo = '<div class="f-combo" data-combo data-theme-color data-items="' + colorNames.join('|') + '" data-colors="' + colors.join('|') + '" data-selected-index="' + selectedIndex + '"><span>' + colorNames[selectedIndex] + '</span><span class="f-combo__chevron">' + chevron + '</span></div>';
-  return page('Settings', 'DesignX Gallery',
-    '<div class="setgroup"><div class="setgroup__title">Personalization</div><div class="setgroup__body">' +
-    settingCard('◩','Mica effect','Apply semi transparent to windows and surfaces','<div class="f-switch" data-switch data-checked="true" role="switch" aria-checked="true" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>') +
-    settingCard('◉','Theme color','Change the theme color of your application',combo) +
-    '</div></div><div class="setgroup"><div class="setgroup__title">About</div><div class="setgroup__body">' +
-    settingCard('ⓘ','Help','Discover new features and learn useful tips about DesignX',button('','Open','data-open-url="https://qfluentwidgets.com"')) +
-    settingCard('ⓘ','About','Based on React-Fluent · Apache License 2.0',button('','Open','data-open-url="https://github.com/zhouchentao666/react-fluent"')) +
+  const colorCombo = '<div class="f-combo" data-combo data-theme-color data-items="' + colorNames.join('|') + '" data-colors="' + colors.join('|') + '" data-selected-index="' + selectedIndex + '"><span>' + colorNames[selectedIndex] + '</span><span class="f-combo__chevron">' + chevron + '</span></div>';
+  const languageItems = ['简体中文', 'English(US)'];
+  const languageValue = isEnglish ? 'English(US)' : '简体中文';
+  const languageCombo = '<div class="f-combo" data-combo data-language data-items="' + languageItems.join('|') + '" data-selected-index="' + (isEnglish ? 1 : 0) + '"><span>' + languageValue + '</span><span class="f-combo__chevron">' + chevron + '</span></div>';
+  const labels = isEnglish ? {
+    title:'Settings', group:'Personalization', mica:'Mica effect', micaDesc:'Apply a translucent effect to windows and surfaces',
+    color:'Theme color', colorDesc:'Change the application accent color', language:'Language', languageDesc:'Choose the display language',
+    about:'About', help:'Help', helpDesc:'Discover features and learn useful tips about DesignX', aboutDesc:'Based on React-Fluent · Apache License 2.0', open:'Open'
+  } : {
+    title:'设置', group:'个性化', mica:'云母效果', micaDesc:'为窗口和界面应用半透明效果',
+    color:'主题颜色', colorDesc:'更改应用程序的主题颜色', language:'语言', languageDesc:'选择应用程序的显示语言',
+    about:'关于', help:'帮助', helpDesc:'了解 DesignX 的新功能和使用技巧', aboutDesc:'基于 React-Fluent · Apache License 2.0', open:'打开'
+  };
+  const micaSwitch = '<div class="f-switch" data-switch data-setting="mica" data-checked="' + micaEnabled + '" role="switch" aria-checked="' + micaEnabled + '" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>';
+  return page(labels.title, 'DesignX Gallery',
+    '<div class="setgroup"><div class="setgroup__title">' + labels.group + '</div><div class="setgroup__body">' +
+    settingCard('◩',labels.mica,labels.micaDesc,micaSwitch) +
+    settingCard('◉',labels.color,labels.colorDesc,colorCombo) +
+    settingCard('文',labels.language,labels.languageDesc,languageCombo) +
+    '</div></div><div class="setgroup"><div class="setgroup__title">' + labels.about + '</div><div class="setgroup__body">' +
+    settingCard('ⓘ',labels.help,labels.helpDesc,button('',labels.open,'data-open-url="https://qfluentwidgets.com"')) +
+    settingCard('ⓘ',labels.about,labels.aboutDesc,button('',labels.open,'data-open-url="https://github.com/zhouchentao666/react-fluent"')) +
     '</div></div>'
   );
 }
