@@ -229,3 +229,9 @@ html[data-mica="false"] .f-window__stack {
 
 /* ComboBox menu items should not show a persistent native button border. */
 .dx-combo-menu .f-menu__item { border: 0; outline: 0; box-shadow: none; }
+
+/* Local Fluent glyphs are stored in their black variant and inverted for dark surfaces. */
+[data-theme="dark"] .f-nav__item-icon img,
+[data-theme="dark"] .f-nav__menu-icon img,
+[data-theme="dark"] .iconcard__icon,
+[data-theme="dark"] .iconinfo__big { filter: invert(1); }
