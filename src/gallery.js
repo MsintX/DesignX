@@ -166,7 +166,7 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
   );
 }
 
-function renderPage(key, theme, themeColor) {
+function renderPage(key, theme, themeColor, language, micaEnabled) {
   switch (key) {
     case 'basic': return basicPage();
     case 'text': return textPage();
@@ -175,7 +175,7 @@ function renderPage(key, theme, themeColor) {
     case 'view': return viewPage();
     case 'icons': return iconPage(theme);
     case 'dialog': return dialogPage();
-    case 'settings': return settingsPage(themeColor);
+    case 'settings': return settingsPage(themeColor, language, micaEnabled);
     default: return basicPage();
   }
 }
