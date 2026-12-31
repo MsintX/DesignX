@@ -448,18 +448,6 @@ app.addEventListener('click', event => {
     sw.setAttribute('aria-checked', String(checked));
   }
 
-  const split = event.target.closest('[data-split]');
-  if (split) {
-    const menu = split.parentElement.querySelector('.f-menu--split');
-    const opening = menu.hidden;
-    document.querySelectorAll('.f-menu--split').forEach(m => m.hidden = true);
-    menu.hidden = !opening;
-    split.setAttribute('aria-expanded', String(opening));
-  }
-
-  const menuItem = event.target.closest('.f-menu--split .f-menu__item');
-  if (menuItem) menuItem.closest('.f-menu--split').hidden = true;
-
   const combo = event.target.closest('[data-combo]');
   if (combo && !event.target.closest('input')) {
     const items = (combo.dataset.items || '').split('|');
@@ -475,12 +463,6 @@ app.addEventListener('click', event => {
         if (colors[index]) applyThemeColor(colors[index]);
       }
     }, { alignSelected: true, selectedIndex });
-  }
-
-  const dropdown = event.target.closest('[data-dropdown]');
-  if (dropdown) {
-    const items = ['Open', 'Save', 'Share'];
-    openMenu(dropdown, items, (_, value) => { dropdown.dataset.lastAction = value; });
   }
 
   const dateOpen = event.target.closest('.f-datepicker__field');
@@ -642,13 +624,9 @@ app.addEventListener('keydown', event => {
 });
 
 document.addEventListener('click', event => {
-  if (!event.target.closest('[data-combo], .dx-floating-menu, [data-dropdown], [data-datepicker]')) {
+  if (!event.target.closest('[data-combo], .dx-floating-menu, [data-datepicker]')) {
     closeCalendarPopup();
     document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
-  }
-  if (!event.target.closest('.f-split')) {
-    document.querySelectorAll('.f-menu--split').forEach(menu => menu.hidden = true);
-    document.querySelectorAll('[data-split]').forEach(button => button.setAttribute('aria-expanded', 'false'));
   }
 });
 window.addEventListener('resize', () => {
