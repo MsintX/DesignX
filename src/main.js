@@ -421,7 +421,7 @@ function refreshIconTheme() {
   });
 }
 function iconUrl(name, suffix = theme === 'dark' ? 'white' : 'black') {
-  return 'https://raw.githubusercontent.com/zhouchentao666/react-fluent/main/public/icons/' + name + '_' + suffix + '.svg';
+  return './src/icons/' + name + '_' + suffix + '.svg';
 }
 
 app.addEventListener('click', event => {
