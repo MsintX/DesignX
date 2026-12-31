@@ -84,7 +84,7 @@ function textPage() {
     ]) +
     section('TextEdit', [example('A rich text editing control', '<textarea class="f-textedit" rows="4">TextLine1\\nTextLine2\\nTextLine3</textarea>', '<TextEdit defaultValue={"React-Fluent\\nA fluent design component library for the web."} />')]) +
     section('SpinBox', [example('A text control used for numeric input', '<div class="f-spinbox"><input class="f-lineedit" type="number" value="3" min="-9999" max="9999"><div class="f-spinbox__btns"><button class="f-spinbox__btn" data-spin="1">▲</button><button class="f-spinbox__btn" data-spin="-1">▼</button></div></div>', '<SpinBox defaultValue={3} />')]) +
-    section('HyperlinkLabel', [example('A hyperlink to an external URI', '<a class="f-hyperlink-label" href="https://github.com/MsintX" target="_blank" rel="noreferrer">MsintX&#39;s Github</a>', '<HyperlinkLabel url="https://github.com/MsintX">MsintX's Github</HyperlinkLabel>')])
+    section('HyperlinkLabel', [example('A hyperlink to an external URI', '<a class="f-hyperlink-label" href="https://github.com/MsintX" target="_blank" rel="noreferrer">MsintX&#39;s Github</a>', '<HyperlinkLabel url="https://github.com/MsintX">MsintX&apos;s Github</HyperlinkLabel>')])
   );
 }
 
