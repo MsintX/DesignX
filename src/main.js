@@ -284,6 +284,17 @@ function openFlyout(anchor, isTip) {
 function formatDate(date) {
   return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
 }
+function closeCalendarPopup() {
+  const popup = document.querySelector('[data-calendar-popup]');
+  if (!popup) return;
+  if (popup._reposition) {
+    window.removeEventListener('resize', popup._reposition);
+    window.removeEventListener('scroll', popup._reposition, true);
+  }
+  if (popup._anchor) popup._anchor.dataset.open = 'false';
+  popup.remove();
+}
+
 function renderCalendar(anchor) {
   const wrapper = anchor?.closest('[data-datepicker]');
   if (!wrapper) return;
@@ -301,7 +312,7 @@ function renderCalendar(anchor) {
   let total = firstDay + daysInMonth;
   while (total % 7 !== 0) { cells += '<button type="button" class="f-datepicker__day" data-empty="true" disabled></button>'; total++; }
 
-  document.querySelectorAll('[data-calendar-popup]').forEach(node => node.remove());
+  closeCalendarPopup();
   const popup = document.createElement('div');
   popup.className = 'f-datepicker__popup dx-floating-menu';
   popup.dataset.calendarPopup = 'true';
@@ -343,18 +354,14 @@ function renderCalendar(anchor) {
       wrapper.dataset.date = formatDate(selectedDate);
       const label = anchor.querySelector('.f-datepicker__text');
       if (label) label.textContent = formatDate(selectedDate);
-      anchor.dataset.open = 'false';
-      popup.remove();
+      closeCalendarPopup();
     }
   });
   const reposition = () => { if (popup.isConnected) place(); };
   popup._reposition = reposition;
+  popup._anchor = anchor;
   window.addEventListener('resize', reposition);
   window.addEventListener('scroll', reposition, true);
-  popup.addEventListener('remove', () => {
-    window.removeEventListener('resize', reposition);
-    window.removeEventListener('scroll', reposition, true);
-  }, { once: true });
 }
 function filterIcons(query) {
   const grid = document.querySelector('[data-icon-grid]');
@@ -638,6 +645,7 @@ app.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('[data-combo], .dx-floating-menu, [data-dropdown], [data-datepicker]')) {
     document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
+    closeCalendarPopup();
   }
   if (!event.target.closest('.f-split')) {
     document.querySelectorAll('.f-menu--split').forEach(menu => menu.hidden = true);
