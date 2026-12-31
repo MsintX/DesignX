@@ -11,7 +11,11 @@ const navItems = [
 
 let currentPage = 'basic';
 const theme = 'light';
-let themeColor = '#0078D4';
+let savedSettings = {};
+try { savedSettings = JSON.parse(localStorage.getItem('designx.settings') || '{}') || {}; } catch { savedSettings = {}; }
+let themeColor = /^#[0-9a-f]{6}$/i.test(savedSettings.themeColor || '') ? savedSettings.themeColor : '#0078D4';
+let language = savedSettings.language === 'en-US' ? 'en-US' : 'zh-CN';
+let micaEnabled = savedSettings.micaEnabled !== false;
 let selectedDate = new Date(2026, 6, 30);
 let calendarView = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
 let flipIndex = 0;
@@ -21,6 +25,36 @@ let tipNode = null;
 const app = document.querySelector('#app');
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+function saveSettings() {
+  try {
+    localStorage.setItem('designx.settings', JSON.stringify({ themeColor, language, micaEnabled }));
+  } catch {}
+}
+function applyMica() {
+  document.documentElement.dataset.mica = String(micaEnabled);
+}
+function navLabel(item) {
+  if (language !== 'en-US') return item[1];
+  return ({
+    basic: 'Basic input', text: 'Text', status: 'Status & info', nav: 'Navigation',
+    view: 'View', icons: 'Icons', dialog: 'Dialogs', settings: 'Settings'
+  })[item[0]] || item[1];
+}
+function updateNavigationLabels() {
+  document.querySelectorAll('.f-nav__item[data-page]').forEach(button => {
+    const item = navItems.find(entry => entry[0] === button.dataset.page);
+    if (!item) return;
+    const label = navLabel(item);
+    button.setAttribute('aria-label', label);
+    const text = button.querySelector('.f-nav__item-text');
+    if (text) text.textContent = label;
+  });
+  const menuText = document.querySelector('.f-nav__menu-text');
+  if (menuText) menuText.textContent = language === 'en-US' ? 'Menu' : '开始';
+  const menuButton = document.querySelector('.f-nav__menu-btn');
+  if (menuButton) menuButton.setAttribute('aria-label', language === 'en-US' ? 'Menu' : '开始');
+}
+
 function shell() {
   app.innerHTML =
     '<div class="f-window">' +
@@ -28,7 +62,7 @@ function shell() {
         '<button class="f-nav__fab" data-nav-toggle aria-label="Toggle navigation">☰</button>' +
         '<div class="f-nav__scrim" data-nav-scrim hidden></div>' +
         '<nav class="f-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
-          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="开始"><span class="f-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="f-nav__menu-text">开始</span></button>' +
+          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="' + (language === 'en-US' ? 'Menu' : '开始') + '"><span class="f-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="f-nav__menu-text">' + (language === 'en-US' ? 'Menu' : '开始') + '</span></button>' +
           '<div class="f-nav__indicator"></div>' +
           '<div class="dx-nav-top">' + navItems.slice(0, 7).map(item => navButton(item)).join('') + '</div>' +
           '<div class="f-nav__stretch"></div><div class="f-nav__separator"></div>' +
@@ -38,22 +72,25 @@ function shell() {
       '</div>' +
     '</div>';
   document.documentElement.dataset.narrowWindow = window.innerWidth < 640 ? 'true' : 'false';
+  applyMica();
   renderCurrentPage();
 }
 
 function navButton(item) {
-  return '<button type="button" class="f-nav__item" data-page="' + item[0] + '" data-selected="' + (item[0] === currentPage) + '" aria-label="' + item[1] + '">' +
-    '<span class="f-nav__item-icon"><img src="' + iconUrl(item[2]) + '" alt="" draggable="false"></span><span class="f-nav__item-text">' + item[1] + '</span></button>';
+  const label = navLabel(item);
+  return '<button type="button" class="f-nav__item" data-page="' + item[0] + '" data-selected="' + (item[0] === currentPage) + '" aria-label="' + label + '">' +
+    '<span class="f-nav__item-icon"><img src="' + iconUrl(item[2]) + '" alt="" draggable="false"></span><span class="f-nav__item-text">' + label + '</span></button>';
 }
 
 function renderCurrentPage() {
   const target = document.querySelector('#page-content');
   if (!target) return;
   target.classList.remove('f-page-enter');
-  target.innerHTML = renderPage(currentPage, theme, themeColor);
+  target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);
   void target.offsetWidth;
   target.classList.add('f-page-enter');
   document.querySelectorAll('[data-page]').forEach(el => el.dataset.selected = String(el.dataset.page === currentPage));
+  updateNavigationLabels();
   positionNavIndicator();
   positionPivotIndicator();
   if (currentPage === 'icons') filterIcons('');
@@ -119,6 +156,7 @@ function applyThemeColor(hex) {
   root.setProperty('--theme-dark-1', colors.dark1);
   root.setProperty('--theme-dark-2', colors.dark2);
   root.setProperty('--theme-dark-3', colors.dark3);
+  saveSettings();
 }
 
 function hideFloating() {
@@ -447,6 +485,11 @@ app.addEventListener('click', event => {
     const checked = sw.dataset.checked !== 'true';
     sw.dataset.checked = String(checked);
     sw.setAttribute('aria-checked', String(checked));
+    if (sw.dataset.setting === 'mica') {
+      micaEnabled = checked;
+      applyMica();
+      saveSettings();
+    }
   }
 
   const combo = event.target.closest('[data-combo]');
@@ -462,6 +505,11 @@ app.addEventListener('click', event => {
       if (combo.hasAttribute('data-theme-color')) {
         const colors = (combo.dataset.colors || '').split('|');
         if (colors[index]) applyThemeColor(colors[index]);
+      }
+      if (combo.hasAttribute('data-language')) {
+        language = value === 'English(US)' ? 'en-US' : 'zh-CN';
+        saveSettings();
+        renderCurrentPage();
       }
     }, { alignSelected: true, selectedIndex });
   }
@@ -641,4 +689,5 @@ window.addEventListener('resize', () => {
 window.addEventListener('scroll', positionNavIndicator, true);
 
 applyThemeColor(themeColor);
+applyMica();
 shell();
