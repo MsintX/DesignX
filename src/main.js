@@ -131,7 +131,7 @@ function openMenu(anchor, items, choose, options = {}) {
     menu.style.overflowX = 'hidden';
     menu.style.animation = 'none';
   }
-  menu.innerHTML = items.map((item, i) => '<button type="button" class="f-menu__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-menu-choice="' + i + '">' + esc(item) + '</button>').join('');
+  menu.innerHTML = items.map((item, i) => '<button type="button" class="f-menu__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-selected="' + (isCombo && i === selectedIndex) + '" data-menu-choice="' + i + '">' + esc(item) + '</button>').join('');
   menu.addEventListener('click', e => {
     const choice = e.target.closest('[data-menu-choice]');
     if (!choice) return;
@@ -419,6 +419,10 @@ app.addEventListener('click', event => {
       if (input) input.value = value;
       else combo.querySelector('span:not(.f-combo__chevron)').textContent = value;
       combo.dataset.selectedIndex = index;
+      if (combo.hasAttribute('data-theme-color')) {
+        const colors = (combo.dataset.colors || '').split('|');
+        if (colors[index]) applyThemeColor(colors[index]);
+      }
     }, { alignSelected: true, selectedIndex });
   }
 
