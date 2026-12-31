@@ -135,11 +135,13 @@ function settingCard(icon, title, content, control) {
 
 function settingsPage(themeColor) {
   const colors = ['#009faa','#0078d4','#e7430a','#c42b1c','#8b00d4','#107c10'];
-  const palette = colors.map(c => '<button type="button" class="setcard__color" style="background:' + c + '" data-color="' + c + '" data-selected="' + (c.toLowerCase() === themeColor.toLowerCase()) + '" aria-label="' + c + '"></button>').join('');
+  const colorNames = ['青绿色','蓝色','橙色','红色','紫色','绿色'];
+  const selectedIndex = Math.max(0, colors.findIndex(color => color.toLowerCase() === themeColor.toLowerCase()));
+  const combo = '<div class="f-combo" data-combo data-theme-color data-items="' + colorNames.join('|') + '" data-colors="' + colors.join('|') + '" data-selected-index="' + selectedIndex + '"><span>' + colorNames[selectedIndex] + '</span><span class="f-combo__chevron">' + chevron + '</span></div>';
   return page('Settings', 'DesignX Gallery',
     '<div class="setgroup"><div class="setgroup__title">Personalization</div><div class="setgroup__body">' +
     settingCard('◩','Mica effect','Apply semi transparent to windows and surfaces','<div class="f-switch" data-switch data-checked="true" role="switch" aria-checked="true" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>') +
-    settingCard('◉','Theme color','Change the theme color of your application','<div class="setcard__colors">' + palette + '<label class="setcard__color setcard__color--custom" style="background:' + themeColor + '"><input type="color" value="' + themeColor + '" data-custom-color aria-label="Custom theme color"></label></div>') +
+    settingCard('◉','Theme color','Change the theme color of your application',combo) +
     '</div></div><div class="setgroup"><div class="setgroup__title">About</div><div class="setgroup__body">' +
     settingCard('ⓘ','Help','Discover new features and learn useful tips about DesignX',button('','Open','data-open-url="https://qfluentwidgets.com"')) +
     settingCard('ⓘ','About','Based on React-Fluent · Apache License 2.0',button('','Open','data-open-url="https://github.com/zhouchentao666/react-fluent"')) +
