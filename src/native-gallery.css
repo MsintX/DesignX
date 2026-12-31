@@ -426,3 +426,21 @@
   transform: translateY(-50%);
   pointer-events: none;
 }
+
+
+/* Re-trigger the page entrance animation whenever the active navigation item changes. */
+.f-window__stack > .f-window__page.f-page-enter {
+  animation: f-page-in 320ms var(--ease-scale-b);
+}
+
+/* The Mica setting controls the acrylic surface treatment. */
+html[data-mica="true"] .f-window__stack {
+  background: rgba(255, 255, 255, 0.48);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+html[data-mica="false"] .f-window__stack {
+  background: #f3f3f3;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
