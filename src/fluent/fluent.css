@@ -768,20 +768,20 @@ body {
   width: 360px;
   background: white;
   border: 1px solid rgb(229, 229, 229);
-  border-radius:  1px;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
   transform-origin: center;
 }
-.f-dialog--enter { animation: f-dialog-in 150ms cubic-bezier(0.2, 0, 0, 1); }
+.f-dialog--enter { animation: f-dialog-in 200ms var(--ease-insine); }
 @keyframes f-dialog-in {
-  from { opacity: 0; transform: scale(0.92); }
+  from { opacity: 0; transform: scale(0.95); }
   to   { opacity: 1; transform: scale(1); }
 }
-.f-dialog--leave { animation: f-dialog-out 150ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+.f-dialog--leave { animation: f-dialog-out 100ms linear forwards; }
 @keyframes f-dialog-out {
   from { opacity: 1; transform: scale(1); }
-  to   { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 0; transform: scale(0.95); }
 }
 .f-dialog__body { padding: 24px; }
 .f-dialog__title { font: 20px var(--font-families); font-weight: 600; margin-bottom: 8px; }
@@ -789,7 +789,7 @@ body {
 .f-dialog__buttons {
   display: flex; gap: 12px;
   padding: 24px;
-  background: #fff;
+  background: rgb(243, 243, 243);          /* #buttonGroup */
   border-top: 1px solid rgb(229, 229, 229);
 }
 .f-dialog__buttons .f-btn { flex: 1; }
@@ -1012,7 +1012,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 }
 .f-window__stack > .f-window__page {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
-  /* 页面入场动画由 .f-page-enter 控制，供每次导航切换重新触发。 */
+  /* Navigation entrance animation is triggered by .f-page-enter. */
 }
 @keyframes f-page-in {
   from { opacity: 0; transform: translateY(56px); }
