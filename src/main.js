@@ -34,11 +34,10 @@ function applyMica() {
   document.documentElement.dataset.mica = String(micaEnabled);
 }
 function navLabel(item) {
-  if (language !== 'en-US') return item[1];
-  return ({
-    basic: 'Basic input', text: 'Text', status: 'Status & info', nav: 'Navigation',
-    view: 'View', icons: 'Icons', dialog: 'Dialogs', settings: 'Settings'
-  })[item[0]] || item[1];
+  const labels = language === 'en-US'
+    ? { basic: 'Basic input', text: 'Text', status: 'Status & info', nav: 'Navigation', view: 'View', icons: 'Icons', dialog: 'Dialogs', settings: 'Settings' }
+    : { basic: '基本输入', text: '文本', status: '状态与信息', nav: '导航', view: '视图', icons: '图标', dialog: '对话框', settings: '设置' };
+  return labels[item[0]] || item[1];
 }
 function updateNavigationLabels() {
   document.querySelectorAll('.f-nav__item[data-page]').forEach(button => {
