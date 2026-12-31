@@ -3,6 +3,7 @@ function localizePage(html, language) {
   const translations = [
     ['源代码', 'Source code'],
     ['西宫硝子 😊', 'Shoko Nishimiya 😊'],
+    ['西宫硝子', 'Shoko Nishimiya'],
     ['硝子酱 😘', 'Shoko-chan 😘'],
     ['react-fluent — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', 'react-fluent — Buttons / CheckBoxes / ComboBoxes / Sliders / Switches'],
     ['react-fluent — 单行 / 密码 / 多行 / 数字 输入', 'react-fluent — Single-line / Password / Multi-line / Number Inputs'],
