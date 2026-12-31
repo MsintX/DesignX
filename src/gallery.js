@@ -1,3 +1,22 @@
+function localizePage(html, language) {
+  if (language !== 'en-US') return html;
+  const translations = [
+    ['源代码', 'Source code'],
+    ['西宫硝子 😊', 'Shoko Nishimiya 😊'],
+    ['硝子酱 😘', 'Shoko-chan 😘'],
+    ['react-fluent — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', 'react-fluent — Buttons / CheckBoxes / ComboBoxes / Sliders / Switches'],
+    ['react-fluent — 单行 / 密码 / 多行 / 数字 输入', 'react-fluent — Single-line / Password / Multi-line / Number Inputs'],
+    ['react-fluent — 进度条 / 进度环 / 提示条 / 徽标 / 工具提示', 'react-fluent — Progress Bars / Progress Rings / Info Bars / Badges / ToolTips'],
+    ['react-fluent — 选项卡 / 分段 / 面包屑 / 多页签', 'react-fluent — Tabs / Segmented Controls / Breadcrumbs / Pivot'],
+    ['react-fluent — 卡片 / 列表 / 表格 / 树 / 翻页 / 图片', 'react-fluent — Cards / Lists / Tables / Trees / FlipView / Images'],
+    ['基本信息', 'Basic information'],
+    ['NeoOCR 是一款高效的 OCR 软件，支持数十种语言的文字识别。', 'NeoOCR is an efficient OCR tool that recognizes text in dozens of languages.'],
+    ['react-fluent — 对话框 / 浮层 / 引导提示', 'react-fluent — Dialogs / Flyouts / Teaching Tips'],
+    ['DesignX — 图标', 'DesignX — Icons']
+  ];
+  return translations.reduce((result, pair) => result.replaceAll(pair[0], pair[1]), html);
+}
+
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const codeBlock = (title, value) => '<div class="f-example__source">' + '<button type="button" class="f-btn" data-source-code="' + escapeHtml(value) + '" data-source-title="' + escapeHtml(title) + '">源代码</button>' + '</div>';
 const example = (title, demo, code) => '<article class="f-example"><div class="f-example__title">' + title + '</div><div class="f-example__frame">' + demo + '</div>' + codeBlock(title, code) + '</article>';
@@ -167,15 +186,17 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
 }
 
 function renderPage(key, theme, themeColor, language, micaEnabled) {
+  let html;
   switch (key) {
-    case 'basic': return basicPage();
-    case 'text': return textPage();
-    case 'status': return statusPage();
-    case 'nav': return navigationPage();
-    case 'view': return viewPage();
-    case 'icons': return iconPage(theme);
-    case 'dialog': return dialogPage();
-    case 'settings': return settingsPage(themeColor, language, micaEnabled);
-    default: return basicPage();
+    case 'basic': html = basicPage(); break;
+    case 'text': html = textPage(); break;
+    case 'status': html = statusPage(); break;
+    case 'nav': html = navigationPage(); break;
+    case 'view': html = viewPage(); break;
+    case 'icons': html = iconPage(theme); break;
+    case 'dialog': html = dialogPage(); break;
+    case 'settings': html = settingsPage(themeColor, language, micaEnabled); break;
+    default: html = basicPage(); break;
   }
+  return localizePage(html, language);
 }
