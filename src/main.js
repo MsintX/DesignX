@@ -55,9 +55,20 @@ function renderCurrentPage() {
   target.classList.add('f-page-enter');
   document.querySelectorAll('[data-page]').forEach(el => el.dataset.selected = String(el.dataset.page === currentPage));
   positionNavIndicator();
+  positionPivotIndicator();
   if (currentPage === 'icons') filterIcons('');
 }
 
+function positionPivotIndicator() {
+  document.querySelectorAll('.f-pivot').forEach(parent => {
+    const active = parent.querySelector('.f-pivot__item[data-selected="true"]') || parent.querySelector('.f-pivot__item');
+    const indicator = parent.querySelector('.f-pivot__indicator');
+    if (active && indicator) {
+      indicator.style.transform = 'translateX(' + (active.offsetLeft + active.offsetWidth / 2 - 8) + 'px)';
+      indicator.style.width = '16px';
+    }
+  });
+}
 function positionNavIndicator() {
   const nav = document.querySelector('.f-nav');
   const indicator = document.querySelector('.f-nav__indicator');
@@ -273,44 +284,77 @@ function openFlyout(anchor, isTip) {
 function formatDate(date) {
   return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
 }
-function renderCalendar() {
-  const y = calendarView.getFullYear(), m = calendarView.getMonth(), first = new Date(y, m, 1).getDay(), count = new Date(y, m + 1, 0).getDate();
+function renderCalendar(anchor) {
+  const wrapper = anchor?.closest('[data-datepicker]');
+  if (!wrapper) return;
+  const y = calendarView.getFullYear(), m = calendarView.getMonth();
+  const firstDay = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const today = new Date();
   let cells = '';
-  for (let i = 0; i < first; i++) cells += '<button class="f-datepicker__day" disabled data-empty="true"></button>';
-  for (let d = 1; d <= count; d++) {
+  for (let i = 0; i < firstDay; i++) cells += '<button type="button" class="f-datepicker__day" data-empty="true" disabled></button>';
+  for (let d = 1; d <= daysInMonth; d++) {
     const chosen = selectedDate.getFullYear() === y && selectedDate.getMonth() === m && selectedDate.getDate() === d;
-    const today = new Date();
     const isToday = today.getFullYear() === y && today.getMonth() === m && today.getDate() === d;
     cells += '<button type="button" class="f-datepicker__day" data-date-day="' + d + '" data-selected="' + chosen + '" data-today="' + isToday + '">' + d + '</button>';
   }
-  let totalCells = first + count;
-  while (totalCells % 7 !== 0) { cells += '<button class="f-datepicker__day" disabled data-empty="true"></button>'; totalCells++; }
+  let total = firstDay + daysInMonth;
+  while (total % 7 !== 0) { cells += '<button type="button" class="f-datepicker__day" data-empty="true" disabled></button>'; total++; }
+
+  document.querySelectorAll('[data-calendar-popup]').forEach(node => node.remove());
   const popup = document.createElement('div');
   popup.className = 'f-datepicker__popup dx-floating-menu';
   popup.dataset.calendarPopup = 'true';
-  popup.style.position = 'fixed';
-  popup.innerHTML = '<div class="f-datepicker__header"><div><button class="f-datepicker__nav" data-cal-nav="-12">«</button><button class="f-datepicker__nav" data-cal-nav="-1">‹</button></div><span class="f-datepicker__title">' + y + ' 年 ' + (m + 1) + ' 月</span><div><button class="f-datepicker__nav" data-cal-nav="1">›</button><button class="f-datepicker__nav" data-cal-nav="12">»</button></div></div><div class="f-datepicker__week">' + ['日','一','二','三','四','五','六'].map(x => '<span>' + x + '</span>').join('') + '</div><div class="f-datepicker__grid">' + cells + '</div>';
-  const anchor = document.querySelector('[data-datepicker-open]');
-  if (!anchor) return;
-  const r = anchor.getBoundingClientRect();
-  popup.style.left = Math.max(4, Math.min(r.left, innerWidth - 280)) + 'px';
-  popup.style.top = (r.bottom + 4 + 280 > innerHeight && r.top > 284 ? r.top - 284 : r.bottom + 4) + 'px';
-  popup.addEventListener('click', e => {
-    const nav = e.target.closest('[data-cal-nav]');
+  popup.innerHTML =
+    '<div class="f-datepicker__header">' +
+      '<div style="display:flex;gap:2px">' +
+        '<button type="button" class="f-datepicker__nav" title="上一年" data-cal-nav="-12">«</button>' +
+        '<button type="button" class="f-datepicker__nav" title="上一月" data-cal-nav="-1">‹</button>' +
+      '</div>' +
+      '<span class="f-datepicker__title">' + y + ' 年 ' + (m + 1) + ' 月</span>' +
+      '<div style="display:flex;gap:2px">' +
+        '<button type="button" class="f-datepicker__nav" title="下一月" data-cal-nav="1">›</button>' +
+        '<button type="button" class="f-datepicker__nav" title="下一年" data-cal-nav="12">»</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="f-datepicker__week">' + ['日','一','二','三','四','五','六'].map(x => '<span>' + x + '</span>').join('') + '</div>' +
+    '<div class="f-datepicker__grid">' + cells + '</div>';
+  document.body.append(popup);
+
+  const place = () => {
+    const r = wrapper.getBoundingClientRect();
+    const h = popup.offsetHeight || 280;
+    const above = r.bottom + h > innerHeight && r.top > h;
+    popup.dataset.above = String(above);
+    popup.style.left = Math.max(4, Math.min(r.left, innerWidth - popup.offsetWidth - 4)) + 'px';
+    popup.style.top = (above ? Math.max(4, r.top - h - 4) : Math.min(r.bottom + 4, innerHeight - h - 4)) + 'px';
+  };
+  place();
+  popup.addEventListener('click', event => {
+    const nav = event.target.closest('[data-cal-nav]');
     if (nav) {
       calendarView.setMonth(calendarView.getMonth() + Number(nav.dataset.calNav));
-      popup.remove();
-      renderCalendar();
+      renderCalendar(anchor);
       return;
     }
-    const day = e.target.closest('[data-date-day]');
+    const day = event.target.closest('[data-date-day]');
     if (day) {
       selectedDate = new Date(calendarView.getFullYear(), calendarView.getMonth(), Number(day.dataset.dateDay));
-      anchor.querySelector('.f-datepicker__text').textContent = formatDate(selectedDate);
+      wrapper.dataset.date = formatDate(selectedDate);
+      const label = anchor.querySelector('.f-datepicker__text');
+      if (label) label.textContent = formatDate(selectedDate);
+      anchor.dataset.open = 'false';
       popup.remove();
     }
   });
-  document.body.append(popup);
+  const reposition = () => { if (popup.isConnected) place(); };
+  popup._reposition = reposition;
+  window.addEventListener('resize', reposition);
+  window.addEventListener('scroll', reposition, true);
+  popup.addEventListener('remove', () => {
+    window.removeEventListener('resize', reposition);
+    window.removeEventListener('scroll', reposition, true);
+  }, { once: true });
 }
 function filterIcons(query) {
   const grid = document.querySelector('[data-icon-grid]');
@@ -434,13 +478,17 @@ app.addEventListener('click', event => {
 
   const dateOpen = event.target.closest('.f-datepicker__field');
   if (dateOpen) {
-    document.querySelectorAll('[data-calendar-popup]').forEach(x => x.remove());
+    const existing = document.querySelector('[data-calendar-popup]');
+    if (existing) {
+      existing.remove();
+      dateOpen.dataset.open = 'false';
+      return;
+    }
     const wrapper = dateOpen.closest('[data-datepicker]');
-    wrapper.dataset.datepickerOpen = 'true';
     selectedDate = wrapper.dataset.date ? new Date(wrapper.dataset.date + 'T00:00:00') : selectedDate;
     calendarView = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
-    renderCalendar();
-    delete wrapper.dataset.datepickerOpen;
+    dateOpen.dataset.open = 'true';
+    renderCalendar(dateOpen);
   }
 
   const sourceButton = event.target.closest('[data-source-code]');
@@ -485,6 +533,7 @@ app.addEventListener('click', event => {
     parent.querySelectorAll('.f-pivot__item').forEach(x => x.dataset.selected = String(x === pivotItem));
     const indicator = parent.querySelector('.f-pivot__indicator');
     indicator.style.transform = 'translateX(' + (pivotItem.offsetLeft + pivotItem.offsetWidth / 2 - 8) + 'px)';
+    indicator.style.width = '16px';
     const value = document.querySelector('[data-pivot-value]');
     if (value) value.textContent = pivotItem.textContent;
   }
@@ -587,7 +636,7 @@ app.addEventListener('keydown', event => {
 });
 
 document.addEventListener('click', event => {
-  if (!event.target.closest('[data-combo], .dx-floating-menu, [data-dropdown]')) {
+  if (!event.target.closest('[data-combo], .dx-floating-menu, [data-dropdown], [data-datepicker]')) {
     document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
   }
   if (!event.target.closest('.f-split')) {
@@ -601,6 +650,7 @@ window.addEventListener('resize', () => {
   const nav = document.querySelector('.f-nav');
   if (nav) { nav.dataset.narrow = String(narrow); if (!narrow) { nav.dataset.open = 'false'; document.querySelector('[data-nav-scrim]').hidden = true; } }
   positionNavIndicator();
+  positionPivotIndicator();
 });
 window.addEventListener('scroll', positionNavIndicator, true);
 
