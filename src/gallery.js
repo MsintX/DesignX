@@ -27,11 +27,11 @@ function basicPage() {
     example('Pill push button', button('f-btn--pill', 'Tag', 'data-toggle aria-pressed="false"'), '<PillPushButton>Tag</PillPushButton>'),
     example('Pill tool button', button('f-btn--pill f-btn--tool', searchSvg, 'data-toggle aria-label="Search" aria-pressed="false"'), '<PillToolButton icon={<SearchIcon />} />')
   ]);
-  const split = section('Drop down / Split', [
-    example('A push button with drop down menu', button('f-btn--dropdown', sendSvg + 'Email<span class="f-btn__chevron">' + chevron + '</span>', 'data-dropdown'), '<DropDownPushButton icon={<SendIcon />}>Email</DropDownPushButton>'),
-    example('A tool button with drop down menu', button('f-btn--tool f-btn--dropdown', sendSvg + '<span class="f-btn__chevron">' + chevron + '</span>', 'data-dropdown aria-label="Send menu"'), '<DropDownToolButton icon={<SendIcon />} />'),
-    example('A split push button with drop down menu', '<div class="f-split"><button class="f-btn f-btn--split-main">Choose your stand</button><button class="f-btn f-btn--split-caret" data-split aria-expanded="false">' + chevron + '</button><div class="f-menu f-menu--split" hidden><button class="f-menu__item">Star Platinum</button><button class="f-menu__item">Crazy Diamond</button></div></div>', '<SplitButton items={["Star Platinum", "Crazy Diamond"]}>Choose your stand</SplitButton>'),
-    example('A split tool button with drop down menu', '<div class="f-split"><button class="f-btn f-btn--tool f-btn--split-main" aria-label="Search">' + searchSvg + '</button><button class="f-btn f-btn--tool f-btn--split-caret" data-split aria-expanded="false">' + chevron + '</button><div class="f-menu f-menu--split" hidden><button class="f-menu__item">Sing</button><button class="f-menu__item">Jump</button><button class="f-menu__item">Rap</button></div></div>', '<SplitToolButton icon={<SearchIcon />} items={["Sing", "Jump", "Rap"]} />')
+  const split = section('ComboBox', [
+    example('A ComboBox for common actions', '<div class="f-combo" data-combo data-items="Open|Save|Share"><span>Open</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Open", "Save", "Share"]} />'),
+    example('A ComboBox for sending options', '<div class="f-combo" data-combo data-items="Send now|Schedule|Save as draft"><span>Send now</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Send now", "Schedule", "Save as draft"]} />'),
+    example('A ComboBox for character selection', '<div class="f-combo" data-combo data-items="Star Platinum|Crazy Diamond"><span>Star Platinum</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Star Platinum", "Crazy Diamond"]} />'),
+    example('A ComboBox for performance modes', '<div class="f-combo" data-combo data-items="Sing|Jump|Rap"><span>Sing</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Sing", "Jump", "Rap"]} />')
   ]);
   const checks = section('CheckBox', [
     example('A 2-state CheckBox', '<label class="f-checkbox" data-checked="false" data-checkbox><span class="f-checkbox__box">' + checkSvg + '</span><span>Two-state CheckBox</span></label>', '<CheckBox text="Two-state CheckBox" />'),
@@ -51,7 +51,7 @@ function basicPage() {
     example('A simple switch button', '<div class="f-switch" data-switch data-checked="true" role="switch" aria-checked="true" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>', '<SwitchButton defaultChecked />')
   ]);
   const date = section('DatePicker', [
-    example('A calendar based date picker', '<div class="f-datepicker" data-datepicker data-date="2026-07-30"><button class="f-datepicker__field"><span class="f-datepicker__text">2026-07-30</span><span class="f-combo__chevron">' + chevron + '</span></button></div>', '<DatePicker defaultValue={new Date(2026, 6, 30)} />')
+    example('A calendar based date picker', '<div class="f-datepicker" data-datepicker data-date="2026-07-30"><button type="button" class="f-datepicker__field" data-open="false"><span class="f-datepicker__text">2026-07-30</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 6.5h11M5.5 2v2M10.5 2v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div>', '<DatePicker defaultValue={new Date(2026, 6, 30)} />')
   ]);
   return page('Basic input', 'react-fluent — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', buttons + tools + toggles + split + checks + combos + radios + slider + sw + date);
 }
