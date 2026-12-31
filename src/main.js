@@ -276,10 +276,10 @@ function openDialog(options = {}) {
 }
 function openSourceDialog(title, source) {
   openDialog({
-    title: title + ' 源代码',
+    title: title + (language === 'en-US' ? ' Source code' : ' 源代码'),
     content: '<pre class="dx-code-view"><code>' + highlightSource(source) + '</code></pre>',
     source,
-    buttons: '<button class="f-btn f-btn--primary" data-copy-source>复制源代码</button><button class="f-btn" data-close-dialog>关闭</button>'
+    buttons: '<button class="f-btn f-btn--primary" data-copy-source>' + (language === 'en-US' ? 'Copy source code' : '复制源代码') + '</button><button class="f-btn" data-close-dialog>' + (language === 'en-US' ? 'Close' : '关闭') + '</button>'
   });
 }
 async function copySource(source, button) {
@@ -295,7 +295,7 @@ async function copySource(source, button) {
     try { document.execCommand('copy'); } finally { field.remove(); }
   }
   const previous = button.textContent;
-  button.textContent = '已复制';
+  button.textContent = language === 'en-US' ? 'Copied' : '已复制';
   setTimeout(() => { if (button.isConnected) button.textContent = previous; }, 1200);
 }
 function openFlyout(anchor, isTip) {
@@ -357,16 +357,16 @@ function renderCalendar(anchor) {
   popup.innerHTML =
     '<div class="f-datepicker__header">' +
       '<div style="display:flex;gap:2px">' +
-        '<button type="button" class="f-datepicker__nav" title="上一年" data-cal-nav="-12">«</button>' +
-        '<button type="button" class="f-datepicker__nav" title="上一月" data-cal-nav="-1">‹</button>' +
+        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Previous year' : '上一年') + '" data-cal-nav="-12">«</button>' +
+        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Previous month' : '上一月') + '" data-cal-nav="-1">‹</button>' +
       '</div>' +
-      '<span class="f-datepicker__title">' + y + ' 年 ' + (m + 1) + ' 月</span>' +
+      '<span class="f-datepicker__title">' + (language === 'en-US' ? ['January','February','March','April','May','June','July','August','September','October','November','December'][m] + ' ' + y : y + ' 年 ' + (m + 1) + ' 月') + '</span>' +
       '<div style="display:flex;gap:2px">' +
-        '<button type="button" class="f-datepicker__nav" title="下一月" data-cal-nav="1">›</button>' +
-        '<button type="button" class="f-datepicker__nav" title="下一年" data-cal-nav="12">»</button>' +
+        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Next month' : '下一月') + '" data-cal-nav="1">›</button>' +
+        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Next year' : '下一年') + '" data-cal-nav="12">»</button>' +
       '</div>' +
     '</div>' +
-    '<div class="f-datepicker__week">' + ['日','一','二','三','四','五','六'].map(x => '<span>' + x + '</span>').join('') + '</div>' +
+    '<div class="f-datepicker__week">' + (language === 'en-US' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['日','一','二','三','四','五','六']).map(x => '<span>' + x + '</span>').join('') + '</div>' +
     '<div class="f-datepicker__grid">' + cells + '</div>';
   document.body.append(popup);
 
