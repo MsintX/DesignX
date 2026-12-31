@@ -226,3 +226,6 @@ html[data-mica="false"] .f-window__stack {
 }
 .f-dialog--enter { transform: scale(1); opacity: 1; pointer-events: auto; }
 .f-dialog--leave { transform: scale(1.08); opacity: 0; pointer-events: none; }
+
+/* ComboBox menu items should not show a persistent native button border. */
+.dx-combo-menu .f-menu__item { border: 0; outline: 0; box-shadow: none; }
