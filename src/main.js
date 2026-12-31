@@ -313,6 +313,7 @@ function renderCalendar(anchor) {
   while (total % 7 !== 0) { cells += '<button type="button" class="f-datepicker__day" data-empty="true" disabled></button>'; total++; }
 
   closeCalendarPopup();
+  anchor.dataset.open = 'true';
   const popup = document.createElement('div');
   popup.className = 'f-datepicker__popup dx-floating-menu';
   popup.dataset.calendarPopup = 'true';
