@@ -22,7 +22,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&a
 const codeBlock = (title, value) => '<div class="f-example__source">' + '<button type="button" class="f-btn" data-source-code="' + escapeHtml(value) + '" data-source-title="' + escapeHtml(title) + '">源代码</button>' + '</div>';
 const example = (title, demo, code) => '<article class="f-example"><div class="f-example__title">' + title + '</div><div class="f-example__frame">' + demo + '</div>' + codeBlock(title, code) + '</article>';
 const section = (title, cards) => '<section class="g-section"><div class="g-section-title">' + title + '</div>' + cards.join('') + '</section>';
-const page = (title, caption, body) => '<div class="g-page"><div class="g-page__title">' + title + '</div><div class="g-page__caption">' + caption + '</div><div class="g-page__body f-scroll">' + body + '</div></div>';
+const page = (title, caption, body) => '<div class="g-page"><div class="g-page__title">' + title + '</div><div class="g-page__body f-scroll">' + body + '</div></div>';
 const chevron = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const button = (cls, label, attrs = '') => '<button type="button" class="f-btn ' + cls + '" ' + attrs + '>' + label + '</button>';
 const searchSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.3"/></svg>';
@@ -48,18 +48,18 @@ function basicPage() {
     example('Pill tool button', button('f-btn--pill f-btn--tool', searchSvg, 'data-toggle aria-label="Search" aria-pressed="false"'), '<PillToolButton icon={<SearchIcon />} />')
   ]);
   const split = section('ComboBox', [
-    example('A ComboBox for common actions', '<div class="f-combo" data-combo data-items="Open|Save|Share"><span>Open</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Open", "Save", "Share"]} />'),
-    example('A ComboBox for sending options', '<div class="f-combo" data-combo data-items="Send now|Schedule|Save as draft"><span>Send now</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Send now", "Schedule", "Save as draft"]} />'),
-    example('A ComboBox for character selection', '<div class="f-combo" data-combo data-items="Star Platinum|Crazy Diamond"><span>Star Platinum</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Star Platinum", "Crazy Diamond"]} />'),
-    example('A ComboBox for performance modes', '<div class="f-combo" data-combo data-items="Sing|Jump|Rap"><span>Sing</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Sing", "Jump", "Rap"]} />')
+    example('A ComboBox for common actions', '<div class="f-combo" data-combo data-items="Item1|Item2"><span>Item1</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Item1", "Item2"]} />'),
+    example('A ComboBox for sending options', '<div class="f-combo" data-combo data-items="Item1|Item2"><span>Item1</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Item1", "Item2"]} />'),
+    example('A ComboBox for character selection', '<div class="f-combo" data-combo data-items="Item1|Item2"><span>Item1</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Item1", "Item2"]} />'),
+    example('A ComboBox for performance modes', '<div class="f-combo" data-combo data-items="Item1|Item2"><span>Item1</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Item1", "Item2"]} />')
   ]);
   const checks = section('CheckBox', [
     example('A 2-state CheckBox', '<label class="f-checkbox" data-checked="false" data-checkbox><span class="f-checkbox__box">' + checkSvg + '</span><span>Two-state CheckBox</span></label>', '<CheckBox text="Two-state CheckBox" />'),
     example('A 3-state CheckBox', '<label class="f-checkbox" data-checked="false" data-tristate data-checkbox><span class="f-checkbox__box"><svg viewBox="0 0 13 13" width="13" height="13"><path d="M2 6.5h9" stroke="white" stroke-width="1.5"/></svg></span><span>Three-state CheckBox</span></label>', '<CheckBox text="Three-state CheckBox" tristate />')
   ]);
   const combos = section('ComboBox', [
-    example('A ComboBox with items', '<div class="f-combo" data-combo data-items="shoko 🥰|西宫硝子 😊|硝子酱 😘"><span>shoko 🥰</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["shoko 🥰", "西宫硝子 😊", "硝子酱 😘"]} />'),
-    example('An editable ComboBox', '<div class="f-combo" data-combo data-editable data-items="Star Platinum|Crazy Diamond|Gold Experience"><input class="f-lineedit f-combo__input" placeholder="Choose your stand"><span class="f-combo__chevron">' + chevron + '</span></div>', '<EditableComboBox items={["Star Platinum", "Crazy Diamond", "Gold Experience"]} placeholder="Choose your stand" />')
+    example('A ComboBox with items', '<div class="f-combo" data-combo data-items="Item1|Item2"><span>Item1</span><span class="f-combo__chevron">' + chevron + '</span></div>', '<ComboBox items={["Item1", "Item2"]} />'),
+    example('An editable ComboBox', '<div class="f-combo" data-combo data-editable data-items="Item1|Item2"><input class="f-lineedit f-combo__input" placeholder="Choose your stand"><span class="f-combo__chevron">' + chevron + '</span></div>', '<EditableComboBox items={["Item1", "Item2"]} placeholder="Choose your stand" />')
   ]);
   const radios = section('RadioButton', [
     example('A group of RadioButton controls', '<div class="dx-stack"><label class="f-radio" data-radio data-group="stand" data-checked="true"><span class="f-radio__indicator"></span>Star Platinum</label><label class="f-radio" data-radio data-group="stand" data-checked="false"><span class="f-radio__indicator"></span>Crazy Diamond</label><label class="f-radio" data-radio data-group="stand" data-checked="false"><span class="f-radio__indicator"></span>Soft and Wet</label></div>', '<RadioButton text="Star Platinum" />\\n<RadioButton text="Crazy Diamond" />\\n<RadioButton text="Soft and Wet" />')
@@ -79,12 +79,12 @@ function basicPage() {
 function textPage() {
   return page('Text', 'react-fluent — 单行 / 密码 / 多行 / 数字 输入',
     section('LineEdit', [
-      example('A single-line plain text field', '<span class="f-lineedit-wrap"><input class="f-lineedit" value="西宫硝子"></span>', '<LineEdit defaultValue="西宫硝子" />'),
+      example('A single-line plain text field', '<span class="f-lineedit-wrap"><input class="f-lineedit" placeholder="PlaceHolder"></span>', '<LineEdit placeholder="PlaceHolder" />'),
       example('A control for entering passwords', '<span class="f-lineedit-wrap f-lineedit-wrap--password" data-password><input class="f-lineedit" type="password" placeholder="Enter password"><button type="button" class="f-lineedit__toggle" data-password-toggle aria-label="Show password">◉</button></span>', '<PasswordLineEdit placeholder="Enter password" />')
     ]) +
     section('TextEdit', [example('A rich text editing control', '<textarea class="f-textedit" rows="4">React-Fluent\\nA fluent design component library for the web.</textarea>', '<TextEdit defaultValue={"React-Fluent\\nA fluent design component library for the web."} />')]) +
     section('SpinBox', [example('A text control used for numeric input', '<div class="f-spinbox"><input class="f-lineedit" type="number" value="3" min="-9999" max="9999"><div class="f-spinbox__btns"><button class="f-spinbox__btn" data-spin="1">▲</button><button class="f-spinbox__btn" data-spin="-1">▼</button></div></div>', '<SpinBox defaultValue={3} />')]) +
-    section('HyperlinkLabel', [example('A hyperlink to an external URI', '<a class="f-hyperlink-label" href="https://qfluentwidgets.com" target="_blank" rel="noreferrer">qfluentwidgets.com</a>', '<HyperlinkLabel url="https://qfluentwidgets.com">qfluentwidgets.com</HyperlinkLabel>')])
+    section('HyperlinkLabel', [example('A hyperlink to an external URI', '<a class="f-hyperlink-label" href="https://github.com/MsintX" target="_blank" rel="noreferrer">MsintX&#39;s Github</a>', '<HyperlinkLabel url="https://github.com/MsintX">MsintX's Github</HyperlinkLabel>')])
   );
 }
 
@@ -144,9 +144,9 @@ function dialogPage() {
 
 function iconPage(theme) {
   const suffix = theme === 'dark' ? 'white' : 'black';
-  return '<div class="g-page"><div class="g-page__title">Fluent Icons Library</div><div class="g-page__caption">DesignX — 图标</div><div class="iconview"><div class="iconview__main f-scroll"><div class="iconview__search"><span class="iconview__search-icon">' + searchSvg + '</span><input class="f-lineedit iconview__input" placeholder="Search icons" data-icon-search></div><div class="iconview__grid" data-icon-grid>' +
-    FLUENT_ICON_NAMES.map((name) => '<button class="iconcard" data-icon-name="' + name + '" title="' + name + '"><img class="iconcard__icon" src="https://raw.githubusercontent.com/zhouchentao666/react-fluent/main/public/icons/' + name + '_' + suffix + '.svg" alt="' + name + '" loading="lazy"><span class="iconcard__name">' + name + '</span></button>').join('') +
-    '</div></div><aside class="iconinfo"><div class="iconinfo__name" data-icon-selected>' + FLUENT_ICON_NAMES[0] + '</div><img class="iconinfo__big" data-icon-preview src="https://raw.githubusercontent.com/zhouchentao666/react-fluent/main/public/icons/' + FLUENT_ICON_NAMES[0] + '_' + suffix + '.svg" alt=""><div class="iconinfo__title">Icon name</div><div class="iconinfo__val" data-icon-name-value>' + FLUENT_ICON_NAMES[0] + '</div><div class="iconinfo__title">Enum member</div><div class="iconinfo__val" data-icon-enum>FluentIcon.' + FLUENT_ICON_NAMES[0] + '</div></aside></div></div>';
+  return '<div class="g-page"><div class="g-page__title">Fluent Icons Library</div><div class="iconview"><div class="iconview__main f-scroll"><div class="iconview__search"><span class="iconview__search-icon">' + searchSvg + '</span><input class="f-lineedit iconview__input" placeholder="Search icons" data-icon-search></div><div class="iconview__grid" data-icon-grid>' +
+    FLUENT_ICON_NAMES.map((name) => '<button class="iconcard" data-icon-name="' + name + '" title="' + name + '"><img class="iconcard__icon" src="./src/icons/' + name + '_' + suffix + '.svg" alt="' + name + '" loading="lazy"><span class="iconcard__name">' + name + '</span></button>').join('') +
+    '</div></div><aside class="iconinfo"><div class="iconinfo__name" data-icon-selected>' + FLUENT_ICON_NAMES[0] + '</div><img class="iconinfo__big" data-icon-preview src="./src/icons/' + FLUENT_ICON_NAMES[0] + '_' + suffix + '.svg" alt=""><div class="iconinfo__title">Icon name</div><div class="iconinfo__val" data-icon-name-value>' + FLUENT_ICON_NAMES[0] + '</div><div class="iconinfo__title">Enum member</div><div class="iconinfo__val" data-icon-enum>FluentIcon.' + FLUENT_ICON_NAMES[0] + '</div></aside></div></div>';
 }
 
 function settingCard(icon, title, content, control) {
