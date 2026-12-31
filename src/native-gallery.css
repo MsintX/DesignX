@@ -1,4 +1,4 @@
-/* Native Gallery shell and interaction helpers. Component visuals remain in fluent.css. */
+/* Native Gallery shell and layout helpers. Fluent control visuals are inherited from react-fluent. */
 #app { height: 100%; min-height: 0; }
 [hidden] { display: none !important; }
 .f-titlebar__icon { flex: none; }
@@ -38,9 +38,6 @@
 .f-spinbox__btn { width: 24px; flex: 1; border: 1px solid var(--f-border); border-left: 0; background: var(--f-surface); color: var(--f-text); font-size: 9px; cursor: default; }
 .f-spinbox__btn:hover { background: var(--f-hover); }
 .f-menu--split { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; min-width: 170px; padding: 4px; background: var(--f-surface-2); border: 1px solid var(--f-border); border-radius: 1px; box-shadow: 0 4px 16px #0002; }
-.f-menu__item { display: block; width: 100%; min-height: 32px; border: 0; border-radius: 1px; padding: 0 10px; background: transparent; color: var(--f-text); text-align: left; font: 13px var(--font-families); cursor: default; }
-.f-menu__item:hover { background: var(--f-hover); }
-.f-datepicker__popup { z-index: 1200; border-radius: 1px; }
 .dx-floating-menu { z-index: 1200; }
 .f-flyout, .f-teachingtip { z-index: 1200; }
 .f-listview__item { cursor: default; }
@@ -142,25 +139,6 @@
 /* Keep the navigation panel's original width transition while its labels stay instant. */
 .f-nav { transition: width 150ms var(--ease-outquad); }
 
-/* ComboBox selected row: visible theme-color indicator inside the row, not clipped outside it. */
-.dx-combo-menu .f-menu__item[data-selected="true"] {
-  position: relative;
-  background: rgba(0, 120, 212, 0.10);
-}
-.dx-combo-menu .f-menu__item[data-selected="true"]::before {
-  content: "";
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 3px;
-  height: 16px;
-  border-radius: 1px;
-  background: var(--theme-primary);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
 /* Navigation text changes instantly; only the navigation panel itself animates. */
 .f-nav .f-nav__item-text,
 .f-nav .f-nav__menu-text,
@@ -173,47 +151,6 @@
 .f-nav[data-collapsed="true"] .f-nav__menu-text {
   display: none !important;
 }
-
-/* ContentDialog: scale and opacity animate with a synchronized white backdrop. */
-.f-dialog-mask {
-  background-color: transparent;
-  transition: background-color 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.f-dialog-mask--enter,
-.f-dialog-mask--leave,
-.f-dialog--enter,
-.f-dialog--leave {
-  animation: none !important;
-}
-.f-dialog-mask--enter {
-  background-color: rgba(255, 255, 255, 0.35);
-}
-.f-dialog-mask--leave {
-  background-color: transparent;
-}
-.f-dialog,
-.f-dialog__buttons {
-  background: #fff;
-}
-.f-dialog {
-  transform: scale(1.08);
-  opacity: 0;
-  transition:
-    transform 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    opacity 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  pointer-events: none;
-}
-.f-dialog--enter {
-  transform: scale(1);
-  opacity: 1;
-  pointer-events: auto;
-}
-.f-dialog--leave {
-  transform: scale(1.08);
-  opacity: 0;
-  pointer-events: none;
-}
-
 
 /* Source-code dialog content and lightweight syntax highlighting. */
 .f-example__source {
@@ -248,186 +185,6 @@
 
 
 
-/* ComboBox popup: constrain the menu and expand from the selected row. */
-.dx-combo-menu {
-  box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100vw - 8px) !important;
-  max-height: 280px;
-  overflow-x: hidden !important;
-  overflow-y: auto;
-  white-space: nowrap;
-  animation: none !important;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  scrollbar-width: none;
-}
-.dx-combo-menu::-webkit-scrollbar {
-  display: none;
-}
-.dx-combo-menu .f-menu__item {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.dx-combo-menu__selected {
-  background: rgba(0, 120, 212, 0.10) !important;
-}
-
-
-/* React-Fluent Pivot and DatePicker styles (ported without React). */
-.f-pivot { display: flex; position: relative; }
-.f-pivot__item {
-  padding: 10px 12px;                      /* QSS: padding: 10px 12px */
-  font: 18px var(--font-families);         /* pivot.py setFont(18) */
-  font-weight: 600;
-  color: rgba(0, 0, 0, 0.78);
-  background: transparent; border: none;
-  position: relative;
-  transition: color 120ms var(--ease-outcubic);
-}
-.f-pivot__item:hover { color: rgba(0, 0, 0, 0.9); }
-.f-pivot__item[data-selected="true"] { color: var(--f-text); }
-.f-pivot__item[data-selected="true"]:hover  { color: rgba(0, 0, 0, 0.63); }
-.f-pivot__item[data-selected="true"]:active { color: rgba(0, 0, 0, 0.53); }
-.f-pivot__item[data-selected="false"]:active { color: rgba(0, 0, 0, 0.75); }
-/* 底部指示条 16×3 圆角 1.5，滑动元素 .f-pivot__indicator 由 JS 控制 */
-.f-pivot__indicator {
-  position: absolute; bottom: 0; left: 0;
-  width: 16px; height: 3px; border-radius: 1.5px;
-  background: var(--theme-primary);
-  pointer-events: none;
-  transition: transform 200ms var(--ease-outquad), width 200ms var(--ease-outquad);
-}
-
-.f-segmented { position: relative; display: inline-flex;
-  background: rgba(0, 0, 0, 0.0241);
-  border: 1px solid rgba(0, 0, 0, 0.0578);
-  border-radius: 6px;
-}
-.f-segmented__item {
-  padding: 3px 12px;
-  margin: 3px 0;
-  font: 14px var(--font-families);
-  color: var(--f-text);
-  background: transparent; border: none; border-radius: 6px;
-  position: relative;
-  transition: color 120ms var(--ease-outcubic), background-color 120ms var(--ease-outcubic);
-  z-index: 1;
-}
-.f-segmented__item[data-selected="false"]:hover  { background: rgba(0, 0, 0, 0.035); }
-.f-segmented__item[data-selected="false"]:active { background: rgba(0, 0, 0, 0.024); }
-/* 滑动选中块（SegmentedWidget 的 pill 指示） */
-.f-segmented__pill {
-  position: absolute; top: 3px; bottom: 3px; left: 0;
-  background: white;
-  border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  transition: transform 200ms var(--ease-outquad), width 200ms var(--ease-outquad);
-  z-index: 0;
-}
-
-.f-datepicker { position: relative; display: inline-block; }
-.f-datepicker__field {
-  display: flex; align-items: center; gap: 8px;
-  min-width: 168px; height: 32px; padding: 0 10px;
-  background: var(--f-surface); color: var(--f-text);
-  border: 1px solid var(--f-border); border-radius: 5px;
-  font: 13px var(--font-families); cursor: pointer;
-  transition: border-color 120ms var(--ease-outcubic);
-}
-.f-datepicker__field:hover { border-color: var(--theme-primary); }
-.f-datepicker__field[data-open="true"] { border-color: var(--theme-primary); }
-.f-datepicker__text { flex: 1; text-align: left; }
-.f-datepicker__placeholder { flex: 1; text-align: left; color: var(--f-text-2); }
-.f-datepicker__popup {
-  position: fixed; z-index: 1300;
-  width: 252px; padding: 10px;
-  color: var(--f-text);
-  /* 毛玻璃 / 亚克力效果：半透明底色 + 背景模糊 */
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(30px) saturate(1.7);
-  backdrop-filter: blur(30px) saturate(1.7);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 8px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-}
-[data-theme="dark"] .f-datepicker__popup {
-  background: rgba(32, 32, 32, 0.6);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
-}
-.f-datepicker__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.f-datepicker__nav {
-  width: 28px; height: 28px; border: none; background: transparent;
-  border-radius: 5px; color: var(--f-text); cursor: pointer;
-  font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center;
-  transition: background-color 120ms var(--ease-outcubic);
-}
-.f-datepicker__nav:hover { background: rgba(0, 0, 0, 0.06); }
-.f-datepicker__title { font: 13px var(--font-families); font-weight: 600; }
-.f-datepicker__week { display: grid; grid-template-columns: repeat(7, 1fr); }
-.f-datepicker__week span { text-align: center; font-size: 11px; color: var(--f-text-2); padding: 4px 0; }
-.f-datepicker__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.f-datepicker__day {
-  height: 30px; border: none; background: transparent; border-radius: 5px;
-  color: var(--f-text); font: 13px var(--font-families); cursor: pointer;
-  transition: background-color 100ms var(--ease-outcubic);
-}
-.f-datepicker__day:hover { background: rgba(0, 0, 0, 0.06); }
-.f-datepicker__day[data-empty="true"] { visibility: hidden; cursor: default; }
-.f-datepicker__day[data-today="true"] { color: var(--theme-primary); font-weight: 600; }
-.f-datepicker__day[data-selected="true"] { background: var(--theme-primary); color: #fff; }
-[data-theme="dark"] .f-datepicker__nav:hover,
-[data-theme="dark"] .f-datepicker__day:hover { background: rgba(255, 255, 255, 0.08); }
-
-
-/* DesignX ComboBox: selection is indicated only by the left accent bar. */
-.dx-combo-menu .f-menu__item[data-selected="true"],
-.dx-combo-menu .f-menu__item[data-selected="true"]:hover,
-.dx-combo-menu .f-menu__item[data-selected="true"]:active {
-  background: transparent;
-}
-.dx-combo-menu .f-menu__item[data-selected="true"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 3px;
-  height: 16px;
-  border-radius: 1px;
-  background: var(--theme-primary);
-  pointer-events: none;
-}
-
-
-/* Final ComboBox selected-item treatment: no selection wash, only a centered accent bar. */
-.dx-combo-menu .f-menu__item[data-selected="true"],
-.dx-combo-menu .f-menu__item[data-selected="true"]:hover,
-.dx-combo-menu .f-menu__item[data-selected="true"]:active,
-.dx-combo-menu .f-menu__item.dx-combo-menu__selected,
-.dx-combo-menu .f-menu__item.dx-combo-menu__selected:hover,
-.dx-combo-menu .f-menu__item.dx-combo-menu__selected:active {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-.dx-combo-menu .f-menu__item[data-selected="true"]::before,
-.dx-combo-menu .f-menu__item.dx-combo-menu__selected::before {
-  content: "";
-  position: absolute;
-  left: -6px;
-  top: 50%;
-  width: 3px;
-  height: 20px;
-  border-radius: 1px;
-  background: var(--theme-primary);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-
 /* Re-trigger the page entrance animation whenever the active navigation item changes. */
 .f-window__stack > .f-window__page.f-page-enter {
   animation: f-page-in 320ms var(--ease-scale-b);
@@ -444,3 +201,28 @@ html[data-mica="false"] .f-window__stack {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+
+/* ContentDialog motion override. The mask follows the original black overlay color. */
+.f-dialog-mask {
+  background-color: transparent;
+  transition: background-color 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.f-dialog-mask--enter,
+.f-dialog-mask--leave,
+.f-dialog--enter,
+.f-dialog--leave {
+  animation: none !important;
+}
+.f-dialog-mask--enter { background-color: rgba(0, 0, 0, 0.30); }
+.f-dialog-mask--leave { background-color: transparent; }
+.f-dialog {
+  transform: scale(1.08);
+  opacity: 0;
+  transition:
+    transform 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+.f-dialog--enter { transform: scale(1); opacity: 1; pointer-events: auto; }
+.f-dialog--leave { transform: scale(1.08); opacity: 0; pointer-events: none; }
