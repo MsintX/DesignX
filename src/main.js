@@ -487,8 +487,7 @@ app.addEventListener('click', event => {
   if (dateOpen) {
     const existing = document.querySelector('[data-calendar-popup]');
     if (existing) {
-      existing.remove();
-      dateOpen.dataset.open = 'false';
+      closeCalendarPopup();
       return;
     }
     const wrapper = dateOpen.closest('[data-datepicker]');
@@ -644,8 +643,8 @@ app.addEventListener('keydown', event => {
 
 document.addEventListener('click', event => {
   if (!event.target.closest('[data-combo], .dx-floating-menu, [data-dropdown], [data-datepicker]')) {
-    document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
     closeCalendarPopup();
+    document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
   }
   if (!event.target.closest('.f-split')) {
     document.querySelectorAll('.f-menu--split').forEach(menu => menu.hidden = true);
