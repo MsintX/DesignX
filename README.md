@@ -1,25 +1,40 @@
 # DesignX
 
-**Delicate Design X** 是一套以 Fluent Design 为基础的 Web 界面设计语言与控件展示项目。
+**DesignX — Fluent Design for the Web**
 
-当前 Gallery 已迁移为原生 **HTML + CSS + JavaScript**，不使用 React、TypeScript、Vite 或运行时框架。
+DesignX 是一套面向原生 Web 的 Fluent Design 组件与交互展示项目。视觉规范和组件样式以 [zhouchentao666/react-fluent](https://github.com/zhouchentao666/react-fluent) 为上游参考，并将其 React + TypeScript 实现迁移为原生 HTML、CSS 与 JavaScript。
+
+## 定位
+
+- 纯网页实现：不使用 React、TypeScript、JSX、Vite 或运行时 UI 框架。
+- Fluent 视觉：组件样式、颜色、状态、尺寸、阴影和动效以 React-Fluent 为基准。
+- 原生交互：使用 DOM API 实现组件行为与 Gallery 页面。
+- 主题系统：支持 Light / Dark、主题色和 HSV 衍生色。
+- 图标：使用上游 Fluent 图标集合；图标资源当前通过上游 Raw 地址加载，需要网络连接。
 
 ## Gallery
 
-- 按钮：PushButton、Primary、ToolButton、Transparent、Hyperlink、Toggle、Pill、DropDown、SplitButton
-- 基础输入：CheckBox、ComboBox、EditableComboBox、RadioButton、Slider、SwitchButton、DatePicker
-- 文本：LineEdit、PasswordLineEdit、TextEdit、SpinBox、HyperlinkLabel
-- 状态：ProgressBar、ProgressRing、InfoBar、InfoBadge、DotInfoBadge、ToolTip
-- 导航：Pivot、Segmented、BreadcrumbBar、TabView
-- 集合：Card、HeaderCard、ListView、TableView、TreeView、FlipView、ImageLabel
-- 对话框：MessageBox、Flyout、TeachingTip
+- 按钮：PushButton、PrimaryPushButton、ToolButton、PrimaryToolButton、Transparent、Hyperlink、Toggle、Pill、DropDown、SplitButton
+- 输入：LineEdit、CheckBox、RadioButton、SwitchButton、Slider、ComboBox、DatePicker、SpinBox
+- 导航：Nav、Pivot、Menu、Flyout、TabView、Segmented、BreadcrumbBar
+- 信息展示：Card、Label、InfoBar、Progress、ProgressRing、InfoBadge、ToolTip
+- 集合视图：CollectionView、ListView、TableView、TreeView、FlipView、ImageLabel
+- 对话框：ContentDialog、MessageBox、Flyout、TeachingTip
 - 设置：浅色/深色主题、主题色与自定义强调色
+- 图标：Fluent Icons 图标库
 
-所有矩形控件、卡片、菜单和弹出层的 CSS 圆角均为 **1px**。原 Fluent 控件状态、颜色、层级、尺寸和动效样式由 `src/fluent/fluent.css` 提供；原生页面结构与交互分别位于 `src/gallery.js` 和 `src/main.js`。
+## ContentDialog 动画例外
+
+ContentDialog 的动画继续沿用 DesignX 原有实现，不随上游 Dialog 动画迁移：
+- 遮罩使用原有的白色半透明过渡。
+- 对话框保留原有的缩放与透明度过渡。
+- 打开和关闭方向、时长、缓动曲线均保持原样。
+
+相关动画由 `src/native-gallery.css` 覆盖，迁移上游 `fluent.css` 时保留 DesignX 原有 Dialog 样式段。
 
 ## 本地预览
 
-无需安装依赖。使用任意静态 HTTP 服务器打开仓库根目录即可，例如：
+无需安装依赖。使用任意静态 HTTP 服务器打开仓库根目录：
 
 ```bash
 python -m http.server 8080
@@ -29,6 +44,4 @@ python -m http.server 8080
 
 ## 上游来源与许可
 
-Fluent 控件视觉样式、图标集合及组件设计参考 [zhouchentao666/react-fluent](https://github.com/zhouchentao666/react-fluent)。原项目采用 Apache License 2.0；本仓库保留其许可证及归属说明。
-
-图标图库中的 SVG 目前从上游仓库的 Raw 内容地址加载，因此浏览图标需要网络连接。
+DesignX 的 Fluent 组件样式、组件设计和图标集合参考 [zhouchentao666/react-fluent](https://github.com/zhouchentao666/react-fluent)。上游采用 Apache License 2.0。仓库保留 LICENSE 与 NOTICE 归属文件。DesignX 的原生 JavaScript 迁移实现及 ContentDialog 动画例外由本仓库维护。
