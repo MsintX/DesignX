@@ -74,7 +74,7 @@ body {
 .f-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
 .f-scroll::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.35);   /* ScrollBar handle 灰色胶囊 */
-  border-radius:  1px;
+  border-radius: 2px;
 }
 .f-scroll::-webkit-scrollbar-track { background: transparent; }
 
@@ -93,7 +93,7 @@ body {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.073);
   border-bottom: 1px solid rgba(0, 0, 0, 0.183);  /* Fluent 下边加深 */
-  border-radius:  1px;
+  border-radius: 5px;
   padding: 5px 12px 6px 12px;              /* QSS: padding: 5px 12px 6px 12px */
   outline: none;
   cursor: default;                         /* Qt 按钮无手型光标 */
@@ -118,41 +118,34 @@ body {
 .f-btn svg { flex: none; }
 .f-btn:active svg { opacity: 0.63; }
 
-/* PrimaryPushButton：仅将普通按钮的浅色填充替换为主题色，保留原边框与底部阴影 */
-.f-btn--primary {
-  color: white;
-  background: var(--theme-primary);
-  border-bottom-color: rgba(0, 0, 0, 0.28);
-}
-.f-btn--primary:hover {
-  background: var(--theme-light-1);
-  border-bottom-color: rgba(0, 0, 0, 0.28);
-}
-.f-btn--primary:active {
-  color: rgba(255, 255, 255, 0.78);
-  background: var(--theme-light-3);
-  border-bottom-color: rgba(0, 0, 0, 0.14);
-}
-
 /* ToolButton：padding: 5px 9px 6px 8px */
 .f-btn--tool { padding: 5px 9px 6px 8px; }
 
-/* ToggleButton:checked */
+/* PrimaryPushButton / ToggleButton:checked */
+.f-btn--primary,
 .f-btn--toggle[data-checked="true"] {
   color: white;
   background: var(--theme-primary);
   border: 1px solid var(--theme-light-1);
   border-bottom: 1px solid var(--theme-dark-1);
 }
+.f-btn--primary:hover,
 .f-btn--toggle[data-checked="true"]:hover {
   background: var(--theme-light-1);
-  border-color: var(--theme-light-2);
-  border-bottom-color: var(--theme-dark-1);
+  border: 1px solid var(--theme-light-2);
+  border-bottom: 1px solid var(--theme-dark-1);
 }
+.f-btn--primary:active,
 .f-btn--toggle[data-checked="true"]:active {
   color: rgba(255, 255, 255, 0.63);
   background: var(--theme-light-3);
-  border-color: var(--theme-light-3);
+  border: 1px solid var(--theme-light-3);
+}
+.f-btn--primary:disabled,
+.f-btn--toggle[data-checked="true"]:disabled {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgb(205, 205, 205);
+  border: 1px solid rgb(205, 205, 205);
 }
 
 /* TransparentPushButton */
@@ -166,7 +159,7 @@ body {
   padding: 6px 12px;
   color: var(--theme-primary);
   border: none;
-  border-radius:  1px;
+  border-radius: 6px;
   background: transparent;
 }
 .f-btn--hyperlink:hover  { color: var(--theme-primary); background: rgba(0, 0, 0, 0.039); border: none; }
@@ -174,7 +167,7 @@ body {
 .f-btn--hyperlink:disabled { color: rgba(0, 0, 0, 0.43); background: transparent; border: none; }
 
 /* PillPushButton（button.py：胶囊，radius = height/2） */
-.f-btn--pill { border-radius:  1px; }
+.f-btn--pill { border-radius: 16.5px; }
 .f-btn--pill[data-checked="true"] {
   color: white;
   background: var(--theme-primary);
@@ -215,7 +208,7 @@ body {
 .f-checkbox__box {
   width: 18px; height: 18px;
   flex: none;
-  border-radius:  1px;                    /* py: drawRoundedRect(rect, 4.5, 4.5) */
+  border-radius: 4.5px;                    /* py: drawRoundedRect(rect, 4.5, 4.5) */
   border: 1px solid rgba(0, 0, 0, 0.478);  /* NORMAL 边框 rgba(0,0,0,122/255) */
   background: rgba(0, 0, 0, 0.024);        /* NORMAL 背景 rgba(0,0,0,6/255) */
   display: inline-flex; align-items: center; justify-content: center;
@@ -259,7 +252,7 @@ body {
   width: 22px; height: 22px;               /* 18 + 2px 边框 */
   flex: none;
   margin-right: 8px;                       /* indicator margin-right 4 + Qt 内建间距 ≈ 8 */
-  border-radius:  1px;
+  border-radius: 11px;
   border: 2px solid #999999;
   background: rgba(0, 0, 0, 0.02);
   position: relative;
@@ -277,7 +270,7 @@ body {
   position: absolute; left: 50%; top: 50%;
   transform: translate(-50%, -50%);
   width: 0; height: 0;
-  border-radius:  1px;
+  border-radius: 50%;
   background: white;
   transition: width 100ms var(--ease-outcubic), height 100ms var(--ease-outcubic);
 }
@@ -299,7 +292,7 @@ body {
 .f-switch[data-drag-on="true"] .f-switch__slider { background: white; }
 .f-switch__indicator {
   width: 42px; height: 22px; flex: none; position: relative;
-  border-radius:  1px;
+  border-radius: 11px;
   border: 1px solid rgba(0, 0, 0, 0.52);   /* 未选中边框 rgba(0,0,0,133/255) */
   background: transparent;
   transition: background-color 120ms var(--ease-outcubic), border-color 120ms var(--ease-outcubic);
@@ -309,7 +302,7 @@ body {
 .f-switch__slider {
   position: absolute; top: 4px; left: 4px;  /* py 内 (5,5) 是相对 42×22 外框，减 1px 边框 = 4 */
   width: 12px; height: 12px;
-  border-radius:  1px;
+  border-radius: 6px;
   background: rgba(0, 0, 0, 0.61);          /* 滑点 rgba(0,0,0,156/255) */
   /* 动画：slideAni 120ms 默认 OutCubic（左移 x:5→25） */
   transition: left 120ms var(--ease-outcubic), background-color 120ms var(--ease-outcubic);
@@ -336,19 +329,19 @@ body {
 .f-slider__groove {
   position: absolute; left: 0; right: 0; top: 10px; height: 4px;
   background: rgba(0, 0, 0, 0.392);        /* rgba(0,0,0,100/255) */
-  border-radius:  1px;
+  border-radius: 2px;
 }
 .f-slider__passed {
   position: absolute; left: 0; top: 10px; height: 4px;
   background: var(--theme-primary);
-  border-radius:  1px;
+  border-radius: 2px;
   transition: width 100ms var(--ease-outcubic);   /* 拖动跟随，轻微缓动 */
 }
 .f-slider__handle {
   position: absolute; top: 1px;
   width: 22px; height: 22px;
   margin-left: -11px;
-  border-radius:  1px;
+  border-radius: 11px;
   background: white;
   border: 1px solid rgb(222, 222, 222);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
@@ -358,7 +351,7 @@ body {
 .f-slider__handle::after {
   content: "";
   width: 11px; height: 11px;               /* radial stop0.48 → 内点 ≈11px */
-  border-radius:  1px;
+  border-radius: 50%;
   background: var(--theme-primary);
   /* radiusAni 100ms 默认 OutCubic（5→6.5→4 用尺寸近似） */
   transition: width 100ms var(--ease-outcubic), height 100ms var(--ease-outcubic);
@@ -382,7 +375,7 @@ body {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.051);          /* rgba(0,0,0,13/255) */
   border-bottom: 1px solid rgba(0, 0, 0, 0.392);   /* rgba(0,0,0,100/255) */
-  border-radius:  1px;
+  border-radius: 5px;
   padding: 0 10px;
   outline: none;
   user-select: text;
@@ -405,7 +398,7 @@ body {
 .f-lineedit-wrap::after {
   content: "";
   position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px;
-  border-radius:  1px;
+  border-radius: 1px 1px 0 0;
   background: var(--theme-primary);
   transform: scaleX(0);
   transition: transform 150ms var(--ease-outcubic);
@@ -419,7 +412,7 @@ body {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.051);
   border-bottom: 1px solid rgba(0, 0, 0, 0.392);
-  border-radius:  1px;
+  border-radius: 5px;
   padding: 2px 3px 2px 8px;                /* QSS: TextEdit padding */
   outline: none;
   resize: none;
@@ -434,7 +427,7 @@ body {
 .f-textedit::-webkit-scrollbar-track { background: transparent; }
 .f-textedit::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.35);
-  border-radius:  1px; border: 3px solid transparent; background-clip: padding-box;
+  border-radius: 5px; border: 3px solid transparent; background-clip: padding-box;
 }
 
 /* ============================================================
@@ -445,7 +438,7 @@ body {
 .f-spinbox__btns { position: absolute; right: 4px; top: 4px; display: flex; gap: 0; }
 .f-spinbox__btn {
   width: 31px; height: 25px;
-  border: none; border-radius:  1px;
+  border: none; border-radius: 4px;
   background: transparent;
   display: flex; align-items: center; justify-content: center;
   color: rgba(0, 0, 0, 0.6);
@@ -466,7 +459,7 @@ body {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.073);
   border-bottom: 1px solid rgba(0, 0, 0, 0.183);
-  border-radius:  1px;
+  border-radius: 5px;
   padding: 5px 31px 6px 11px;              /* QSS: 5px 31px 6px 11px */
   min-width: 120px;
   transition: background-color 120ms var(--ease-outcubic), border-color 120ms var(--ease-outcubic), color 120ms var(--ease-outcubic);
@@ -499,7 +492,7 @@ body {
   overflow-y: auto;
   background: rgb(249, 249, 249);
   border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius:  1px;
+  border-radius: 9px;
   padding: 4px 0;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);   /* menu.py 阴影 blur30 */
   transform-origin: top center;
@@ -527,7 +520,7 @@ body {
   height: 28px;                            /* menu.py _itemHeight = 28 */
   margin: 0 6px 4px 6px;                   /* item margin-left/right 6px */
   padding: 0 10px;
-  border-radius:  1px;
+  border-radius: 5px;
   display: flex; align-items: center;
   font: 14px var(--font-families);
   color: var(--f-text);
@@ -542,7 +535,7 @@ body {
   content: "";
   position: absolute; left: -2px; top: 6px;
   width: 3px; height: 16px;
-  border-radius:  1px;
+  border-radius: 1.5px;
   background: var(--theme-primary);
 }
 
@@ -557,7 +550,7 @@ body {
 }
 .f-progress__bar {
   position: absolute; left: 0; top: 0; height: 4px;
-  border-radius:  1px;
+  border-radius: 2px;
   background: var(--theme-primary);
   transition: width 150ms var(--ease-outcubic);   /* ani duration 150ms OutCubic */
 }
@@ -566,9 +559,9 @@ body {
 
 /* IndeterminateProgressBar：短条 0.4w / 长条 0.6w
    short 833ms linear；long 1167ms OutQuad，且延迟 785ms 启动（对应 longBarAniGroup.addPause(785)） */
-.f-progress--indeterminate { overflow: hidden; border-radius:  1px; }
+.f-progress--indeterminate { overflow: hidden; border-radius: 2px; }
 .f-progress__short, .f-progress__long {
-  position: absolute; top: 0; height: 4px; border-radius:  1px;
+  position: absolute; top: 0; height: 4px; border-radius: 2px;
   background: var(--theme-primary);
 }
 .f-progress__short { width: 40%; animation: f-ind-short 833ms linear infinite; }
@@ -596,7 +589,7 @@ body {
   display: flex; align-items: center;
   min-height: 36px;
   border: 1px solid rgb(229, 229, 229);
-  border-radius:  1px;
+  border-radius: 6px;
   background: rgb(244, 244, 244);
   padding: 8px 6px 8px 16px;
 }
@@ -609,7 +602,7 @@ body {
 .f-infobar__content { font: 14px var(--font-families); flex: 1; min-width: 0; }
 .f-infobar__close {
   flex: none; width: 36px; height: 36px;
-  border: none; border-radius:  1px; background: transparent;
+  border: none; border-radius: 5px; background: transparent;
   display: flex; align-items: center; justify-content: center;
   transition: background-color 120ms var(--ease-outcubic);
 }
@@ -631,7 +624,7 @@ body {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 16px; height: 16px;
   padding: 0 5px;
-  border-radius:  1px;
+  border-radius: 8px;
   font: 11px var(--font-families);
   color: white;
   background: var(--theme-primary);        /* attention = themeColor */
@@ -645,7 +638,7 @@ body {
 .f-badge[data-level="success"] { background: rgb(15, 123, 15); }
 .f-badge[data-level="warning"] { background: rgb(157, 93, 0); }
 .f-badge[data-level="error"]   { background: rgb(196, 43, 28); }
-.f-badge--dot { min-width: 4px; width: 4px; height: 4px; padding: 0; border-radius:  1px; }
+.f-badge--dot { min-width: 4px; width: 4px; height: 4px; padding: 0; border-radius: 2px; }
 
 /* ============================================================
  * ToolTip（tool_tip.qss）：延迟显示由 JS 控制，淡入 150ms OutCubic
@@ -656,7 +649,7 @@ body {
   transform: translateX(-50%);
   background: rgb(249, 249, 249);
   border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius:  1px;
+  border-radius: 4px;
   padding: 5px 10px;
   font: 12px var(--font-families);
   color: var(--f-text);
@@ -683,7 +676,7 @@ body {
   background: rgba(255, 255, 255, 0.667);  /* QColor(255,255,255,170) */
   border: 1px solid rgba(0, 0, 0, 0.078);  /* topBorderColor QColor(0,0,0,20) */
   border-bottom: 1px solid rgba(0, 0, 0, 0.106);  /* bottomBorderColor QColor(0,0,0,27) */
-  border-radius:  1px;                      /* _borderRadius = 5 */
+  border-radius: 5px;                      /* _borderRadius = 5 */
   transition: background-color 120ms var(--ease-outcubic), border-color 120ms var(--ease-outcubic);
 }
 .f-card--clickable:hover  { background: rgba(255, 255, 255, 0.25); }  /* hover QColor(255,255,255,64) */
@@ -724,7 +717,7 @@ body {
 /* 底部指示条 16×3 圆角 1.5，滑动元素 .f-pivot__indicator 由 JS 控制 */
 .f-pivot__indicator {
   position: absolute; bottom: 0; left: 0;
-  width: 16px; height: 3px; border-radius:  1px;
+  width: 16px; height: 3px; border-radius: 1.5px;
   background: var(--theme-primary);
   pointer-events: none;
   transition: transform 200ms var(--ease-outquad), width 200ms var(--ease-outquad);
@@ -733,14 +726,14 @@ body {
 .f-segmented { position: relative; display: inline-flex;
   background: rgba(0, 0, 0, 0.0241);
   border: 1px solid rgba(0, 0, 0, 0.0578);
-  border-radius:  1px;
+  border-radius: 6px;
 }
 .f-segmented__item {
   padding: 3px 12px;
   margin: 3px 0;
   font: 14px var(--font-families);
   color: var(--f-text);
-  background: transparent; border: none; border-radius:  1px;
+  background: transparent; border: none; border-radius: 6px;
   position: relative;
   transition: color 120ms var(--ease-outcubic), background-color 120ms var(--ease-outcubic);
   z-index: 1;
@@ -751,7 +744,7 @@ body {
 .f-segmented__pill {
   position: absolute; top: 3px; bottom: 3px; left: 0;
   background: white;
-  border-radius:  1px;
+  border-radius: 6px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   transition: transform 200ms var(--ease-outquad), width 200ms var(--ease-outquad);
   z-index: 0;
@@ -892,7 +885,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-nav[data-collapsed="true"] { width: 48px; }   /* compact 48px */
 .f-nav__item {
   width: 100%; height: 36px; flex: none;   /* NavigationWidget 36 高 */
-  border: none; border-radius:  1px;
+  border: none; border-radius: 5px;
   background: transparent;
   display: flex; align-items: center;
   position: relative;
@@ -909,7 +902,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 /* 选中指示条（小蓝条）：单一滑动元素，沿导航项左缘，随选中项滑动 */
 .f-nav__indicator {
   position: absolute; left: 4px; top: 0;          /* 贴近左侧边缘（比原图标内条更靠左） */
-  width: 3px; height: 16px; border-radius:  1px;
+  width: 3px; height: 16px; border-radius: 1.5px;
   background: var(--theme-primary);
   pointer-events: none;
   transform: translateY(10px);
@@ -918,14 +911,9 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   z-index: 2;
 }
 .f-nav__item-icon {
-  position: absolute; left: 11.5px; top: 10px;
-  width: 16px; height: 16px; flex: none;
+  position: absolute; left: 11.5px; top: 10px;   /* drawIcon(11.5, 10, 16, 16) */
+  width: 16px; height: 16px;
   display: flex; align-items: center; justify-content: center;
-  pointer-events: none;
-}
-.f-nav__item-icon img {
-  display: block; width: 16px; height: 16px; flex: none;
-  object-fit: contain; pointer-events: none;
 }
 .f-nav__item-text {
   margin-left: 44px;
@@ -942,25 +930,13 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-nav__stretch { flex: 1; }
 /* 展开/折叠菜单按钮 40×36 */
 .f-nav__menu-btn {
-  position: relative; width: 100%; height: 36px; flex: none;
-  border: none; border-radius: 1px; background: transparent;
-  display: block; margin-bottom: 4px; padding: 0;
+  width: 40px; height: 36px; flex: none;
+  border: none; border-radius: 5px; background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 4px;
   transition: background-color 120ms var(--ease-outcubic);
 }
 .f-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
-.f-nav__menu-icon {
-  position: absolute; left: 11.5px; top: 10px;
-  width: 16px; height: 16px; display: block; pointer-events: none;
-}
-.f-nav__menu-icon img {
-  display: block; width: 16px; height: 16px; object-fit: contain;
-}
-.f-nav__menu-text {
-  position: absolute; left: 44px; top: 0; height: 36px;
-  display: flex; align-items: center; overflow: hidden;
-  white-space: nowrap; font: 14px var(--font-families);
-}
-.f-nav[data-collapsed="true"] .f-nav__menu-text { display: none; }
 
 
 /* 窄屏：侧栏自动完全隐藏，点击浮标以覆盖层形式滑出 */
@@ -985,7 +961,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   -webkit-backdrop-filter: blur(30px) saturate(1.6);
   backdrop-filter: blur(30px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius:  1px; padding: 6px 11px;
+  border-radius: 6px; padding: 6px 11px;
   font: 13px var(--font-families); white-space: nowrap;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   pointer-events: none;
@@ -1028,7 +1004,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   background: rgba(255, 255, 255, 0.5);    /* StackedWidget 半透明白 */
   border: 1px solid rgba(0, 0, 0, 0.068);
   border-right: none; border-bottom: none;
-  border-top-left-radius:  1px;
+  border-top-left-radius: 10px;
   overflow: hidden;
   display: flex; flex-direction: column;
   /* 页面切换淡入（StackedWidget OpacityAniStackedWidget 近似） */
@@ -1036,12 +1012,11 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 }
 .f-window__stack > .f-window__page {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
-}
-.f-window__page.f-page-enter {
-  animation: f-page-in 380ms cubic-bezier(0, 0, 0.2, 1);
+  /* 切换页面：新页面从下方大幅滑入 + 淡入，使用 Fluent 入场贝塞尔曲线（对标 PyQt EntranceTransitionStackedWidget） */
+  animation: f-page-in 320ms var(--ease-scale-b);
 }
 @keyframes f-page-in {
-  from { opacity: 0; transform: translateY(40px); }
+  from { opacity: 0; transform: translateY(56px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -1053,7 +1028,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   display: flex; align-items: center; gap: 8px;
   min-width: 168px; height: 32px; padding: 0 10px;
   background: var(--f-surface); color: var(--f-text);
-  border: 1px solid var(--f-border); border-radius:  1px;
+  border: 1px solid var(--f-border); border-radius: 5px;
   font: 13px var(--font-families); cursor: pointer;
   transition: border-color 120ms var(--ease-outcubic);
 }
@@ -1070,7 +1045,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   -webkit-backdrop-filter: blur(30px) saturate(1.7);
   backdrop-filter: blur(30px) saturate(1.7);
   border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius:  1px;
+  border-radius: 8px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
 }
 [data-theme="dark"] .f-datepicker__popup {
@@ -1081,7 +1056,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-datepicker__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .f-datepicker__nav {
   width: 28px; height: 28px; border: none; background: transparent;
-  border-radius:  1px; color: var(--f-text); cursor: pointer;
+  border-radius: 5px; color: var(--f-text); cursor: pointer;
   font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center;
   transition: background-color 120ms var(--ease-outcubic);
 }
@@ -1091,7 +1066,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-datepicker__week span { text-align: center; font-size: 11px; color: var(--f-text-2); padding: 4px 0; }
 .f-datepicker__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .f-datepicker__day {
-  height: 30px; border: none; background: transparent; border-radius:  1px;
+  height: 30px; border: none; background: transparent; border-radius: 5px;
   color: var(--f-text); font: 13px var(--font-families); cursor: pointer;
   transition: background-color 100ms var(--ease-outcubic);
 }
@@ -1117,11 +1092,11 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 }
 .f-scrollbar[data-show="true"] { opacity: 1; pointer-events: auto; }
 .f-scrollbar__groove {
-  width: 12px; border-radius:  1px;
+  width: 12px; border-radius: 6px;
   background: rgb(252, 252, 252);   /* lightBackgroundColor rgba(252,252,252,217) */
 }
 .f-scrollbar__handle {
-  position: absolute; right: 1.5px; width: 3px; border-radius:  1px;
+  position: absolute; right: 1.5px; width: 3px; border-radius: 1.5px;
   background: rgba(0, 0, 0, 0.45);
   min-height: 24px;
   transition: opacity 150ms var(--ease-outcubic), background-color 120ms var(--ease-outcubic);
@@ -1136,7 +1111,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   max-width: 280px;
   background: white;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius:  1px;
+  border-radius: 8px;
   padding: 16px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   font: 14px var(--font-families); color: var(--f-text);
@@ -1146,7 +1121,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-teachingtip[data-show="true"] { opacity: 1; }
 .f-teachingtip__close {
   position: absolute; top: 8px; right: 8px;
-  width: 28px; height: 28px; border: none; border-radius:  1px;
+  width: 28px; height: 28px; border: none; border-radius: 5px;
   background: transparent; display: flex; align-items: center; justify-content: center;
   transition: background-color 120ms var(--ease-outcubic);
 }
@@ -1159,7 +1134,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
   position: fixed; z-index: 1100;
   background: white;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius:  1px;
+  border-radius: 8px;
   padding: 12px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   max-width: 280px;
@@ -1200,7 +1175,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .g-example {
   background: rgba(255, 255, 255, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.095);
-  border-radius:  1px;
+  border-radius: 10px;
   padding: 24px;
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
 }
@@ -1224,7 +1199,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .iconcard {
   width: 96px; height: 96px; flex: none;
   display: flex; flex-direction: column; align-items: center;
-  border: 1px solid transparent; border-radius:  1px;
+  border: 1px solid transparent; border-radius: 5px;
   background: transparent; cursor: default;
   padding: 0; padding-top: 20px;
   transition: background-color 120ms var(--ease-outcubic), box-shadow 120ms var(--ease-outcubic);
@@ -1253,7 +1228,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .setgroup { margin-bottom: 28px; }
 .setgroup__title { font: 20px var(--font-families); font-weight: 600; color: var(--f-text); margin-bottom: 12px; }
 .setgroup__body {
-  border-radius:  1px; overflow: hidden;
+  border-radius: 8px; overflow: hidden;
   background: rgba(255, 255, 255, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -1274,10 +1249,10 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .setcard__control { flex: none; display: flex; align-items: center; }
 .setcard__options {
   display: inline-flex; background: rgba(0, 0, 0, 0.024);
-  border: 1px solid rgba(0, 0, 0, 0.06); border-radius:  1px; padding: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 6px; padding: 2px;
 }
 .setcard__option {
-  border: none; background: transparent; border-radius:  1px;
+  border: none; background: transparent; border-radius: 4px;
   padding: 4px 12px; font: 14px var(--font-families); color: rgba(0, 0, 0, 0.78);
   transition: background-color 120ms var(--ease-outcubic), color 120ms var(--ease-outcubic);
 }
@@ -1285,7 +1260,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .setcard__option[data-selected="true"] { background: white; color: var(--f-text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
 .setcard__colors { display: flex; align-items: center; gap: 8px; }
 .setcard__color {
-  width: 24px; height: 24px; border-radius:  1px; border: 2px solid transparent;
+  width: 24px; height: 24px; border-radius: 12px; border: 2px solid transparent;
   cursor: default; padding: 0; position: relative;
   transition: box-shadow 120ms var(--ease-outcubic);
 }
@@ -1445,7 +1420,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
  * 示例卡片（对标 PyQt gallery ExampleCard：标题 + 演示 + 代码）
  * ============================================================ */
 .g-section { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
-.f-example { border: 1px solid var(--f-border); border-radius:  1px; overflow: hidden; background: var(--f-surface); }
+.f-example { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); }
 .f-example__title { padding: 14px 16px 0; font: 14px var(--font-families); font-weight: 600; color: var(--f-text); }
 .f-example__frame {
   padding: 18px 16px; min-height: 56px;
@@ -1469,8 +1444,8 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
  * SplitButton（主按钮 + 下拉箭头）
  * ============================================================ */
 .f-split { display: inline-flex; position: relative; }
-.f-btn--split-main { border-top-right-radius:  1px; border-bottom-right-radius:  1px; }
-.f-btn--split-caret { border-top-left-radius:  1px; border-bottom-left-radius:  1px; margin-left: -1px; }
+.f-btn--split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.f-btn--split-caret { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
 .f-menu--split { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; z-index: 60; }
 
 /* ============================================================
@@ -1481,7 +1456,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-lineedit__toggle {
   position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
   border: none; background: transparent; color: var(--f-text-2);
-  padding: 4px; display: flex; cursor: pointer; border-radius:  1px;
+  padding: 4px; display: flex; cursor: pointer; border-radius: 4px;
 }
 .f-lineedit__toggle:hover { background: rgba(0, 0, 0, 0.06); }
 
@@ -1497,19 +1472,19 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 /* ============================================================
  * CheckBox 三态（短横）
  * ============================================================ */
-.f-checkbox__dash { width: 10px; height: 2px; background: white; border-radius:  1px; }
+.f-checkbox__dash { width: 10px; height: 2px; background: white; border-radius: 1px; }
 .f-checkbox[data-partial="true"] .f-checkbox__box { border-color: var(--theme-primary); background: var(--theme-primary); }
 
 /* ============================================================
  * BreadcrumbBar / TabView
  * ============================================================ */
 .f-breadcrumb { display: inline-flex; align-items: center; flex-wrap: wrap; font: 14px var(--font-families); }
-.f-breadcrumb__item { color: var(--theme-primary); cursor: pointer; padding: 2px 4px; border-radius:  1px; }
+.f-breadcrumb__item { color: var(--theme-primary); cursor: pointer; padding: 2px 4px; border-radius: 4px; }
 .f-breadcrumb__item[data-last="true"] { color: var(--f-text); cursor: default; }
 .f-breadcrumb__item:not([data-last="true"]):hover { background: rgba(0, 0, 0, 0.05); }
 .f-breadcrumb__sep { color: var(--f-text-3); margin: 0 2px; }
 
-.f-tabview { border: 1px solid var(--f-border); border-radius:  1px; overflow: hidden; background: var(--f-surface-2); }
+.f-tabview { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface-2); }
 .f-tabview__tabs { display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid var(--f-border); }
 .f-tabview__tab {
   border: none; background: transparent; padding: 8px 14px; margin-bottom: -1px;
@@ -1522,7 +1497,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 /* ============================================================
  * ListView / TreeView
  * ============================================================ */
-.f-listview { border: 1px solid var(--f-border); border-radius:  1px; overflow: hidden; background: var(--f-surface); min-width: 240px; }
+.f-listview { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); min-width: 240px; }
 .f-listview__item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--f-border); }
 .f-listview__item:last-child { border-bottom: none; }
 .f-listview__item:hover { background: rgba(0, 0, 0, 0.03); }
@@ -1531,7 +1506,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 .f-listview__title { font: 14px var(--font-families); color: var(--f-text); }
 .f-listview__sub { font: 12px var(--font-families); color: var(--f-text-3); }
 
-.f-tree { border: 1px solid var(--f-border); border-radius:  1px; overflow: hidden; background: var(--f-surface); min-width: 240px; padding: 6px 0; }
+.f-tree { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); min-width: 240px; padding: 6px 0; }
 .f-tree__item { display: flex; align-items: center; gap: 6px; padding: 6px 12px; cursor: pointer; font: 14px var(--font-families); color: var(--f-text); }
 .f-tree__item:hover { background: rgba(0, 0, 0, 0.03); }
 .f-tree__caret { width: 14px; flex: none; color: var(--f-text-3); font-size: 12px; }
@@ -1540,7 +1515,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 /* ============================================================
  * TableView
  * ============================================================ */
-.f-tableview { border: 1px solid var(--f-border); border-radius:  1px; overflow: hidden; background: var(--f-surface); }
+.f-tableview { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); }
 .f-tableview table { width: 100%; border-collapse: collapse; font: 14px var(--font-families); }
 .f-tableview th { text-align: left; padding: 10px 14px; background: var(--f-surface-2); color: var(--f-text-2); font-weight: 600; border-bottom: 1px solid var(--f-border); }
 .f-tableview td { padding: 9px 14px; border-bottom: 1px solid var(--f-border); color: var(--f-text); }
@@ -1550,20 +1525,20 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 /* ============================================================
  * FlipView / ImageLabel
  * ============================================================ */
-.f-flipview { position: relative; border-radius:  1px; overflow: hidden; background: var(--f-surface-2); border: 1px solid var(--f-border); }
+.f-flipview { position: relative; border-radius: 8px; overflow: hidden; background: var(--f-surface-2); border: 1px solid var(--f-border); }
 .f-flipview__stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 .f-flipview__nav {
   position: absolute; top: 50%; transform: translateY(-50%);
-  width: 32px; height: 32px; border: none; border-radius:  1px;
+  width: 32px; height: 32px; border: none; border-radius: 50%;
   background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 18px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
 .f-flipview__nav--prev { left: 8px; } .f-flipview__nav--next { right: 8px; }
 .f-flipview__dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
-.f-flipview__dot { width: 8px; height: 8px; border-radius:  1px; background: rgba(0, 0, 0, 0.3); cursor: pointer; }
+.f-flipview__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, 0.3); cursor: pointer; }
 .f-flipview__dot[data-active="true"] { background: var(--theme-primary); }
 
-.f-imagelabel { width: 100%; border-radius:  1px; overflow: hidden; background: var(--f-surface-2); display: flex; align-items: center; justify-content: center; }
+.f-imagelabel { width: 100%; border-radius: 8px; overflow: hidden; background: var(--f-surface-2); display: flex; align-items: center; justify-content: center; }
 .f-imagelabel img { width: 100%; height: 100%; object-fit: cover; }
 .f-imagelabel__ph { color: var(--f-text-3); font: 14px var(--font-families); }
 
@@ -1572,7 +1547,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
  * ============================================================ */
 .f-teachingtip {
   position: fixed; z-index: 1000; width: 280px;
-  background: var(--f-surface); border: 1px solid var(--f-border); border-radius:  1px;
+  background: var(--f-surface); border: 1px solid var(--f-border); border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); padding: 14px 16px;
   opacity: 0; transform: translateY(-6px);
   transition: opacity 150ms var(--ease-outcubic), transform 150ms var(--ease-outcubic);
@@ -1611,183 +1586,3 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 [data-theme="dark"] .f-teachingtip__close { color: var(--f-text-2); }
 [data-theme="dark"] .f-breadcrumb__sep { color: var(--f-text-3); }
 [data-theme="dark"] .f-breadcrumb__item:not([data-last="true"]):hover { background: rgba(255, 255, 255, 0.08); }
-
-
-/* ============================================================
- * Dark theme refinement: neutral surfaces and restrained Acrylic
- * ============================================================ */
-[data-theme="dark"] {
-  color-scheme: dark;
-  --f-bg: #17191c;
-  --f-text: #f5f6f7;
-  --f-text-2: rgba(245, 246, 247, 0.76);
-  --f-text-3: rgba(245, 246, 247, 0.5);
-  --f-surface: #22262b;
-  --f-surface-2: #1c2024;
-  --f-surface-raised: #292e34;
-  --f-acrylic: rgba(34, 38, 43, 0.88);
-  --f-border: rgba(255, 255, 255, 0.075);
-  --f-hover: rgba(255, 255, 255, 0.055);
-  --f-press: rgba(255, 255, 255, 0.035);
-}
-[data-theme="dark"] body,
-[data-theme="dark"] .f-window { background: var(--f-bg); color: var(--f-text); }
-[data-theme="dark"] .f-window__stack {
-  background: var(--f-acrylic);
-  border-color: var(--f-border);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  backdrop-filter: blur(18px) saturate(125%);
-}
-[data-theme="dark"] .f-titlebar__title,
-[data-theme="dark"] .f-titlebar__btn,
-[data-theme="dark"] .f-nav__item,
-[data-theme="dark"] .f-nav__menu-btn { color: var(--f-text); }
-[data-theme="dark"] .f-titlebar__btn:hover,
-[data-theme="dark"] .f-nav__item:hover,
-[data-theme="dark"] .f-nav__menu-btn:hover { background: var(--f-hover); }
-[data-theme="dark"] .f-titlebar__btn:active,
-[data-theme="dark"] .f-nav__item:active,
-[data-theme="dark"] .f-nav__menu-btn:active { background: var(--f-press); }
-[data-theme="dark"] .f-nav__item[data-selected="true"] { background: rgba(255,255,255,.075); }
-[data-theme="dark"] .f-nav__separator { background: var(--f-border); }
-[data-theme="dark"] .g-page__title,
-[data-theme="dark"] .g-section-title { color: var(--f-text); }
-[data-theme="dark"] .g-page__caption { color: var(--f-text-3); }
-
-[data-theme="dark"] .g-example,
-[data-theme="dark"] .f-card,
-[data-theme="dark"] .setgroup__body,
-[data-theme="dark"] .f-example,
-[data-theme="dark"] .f-tabview,
-[data-theme="dark"] .f-listview,
-[data-theme="dark"] .f-tree,
-[data-theme="dark"] .f-tableview,
-[data-theme="dark"] .f-imagelabel { background: var(--f-surface); border-color: var(--f-border); }
-[data-theme="dark"] .f-card--clickable:hover { background: var(--f-surface-raised); }
-
-[data-theme="dark"] .f-btn {
-  color: var(--f-text);
-  background: var(--f-surface-raised);
-  border-color: var(--f-border);
-  border-bottom-color: rgba(255,255,255,.13);
-}
-[data-theme="dark"] .f-btn:hover { background: #30363d; }
-[data-theme="dark"] .f-btn:active { color: var(--f-text-2); background: var(--f-surface-2); }
-[data-theme="dark"] .f-btn:disabled { color: var(--f-text-3); background: var(--f-surface-2); border-color: var(--f-border); }
-[data-theme="dark"] .f-btn--transparent { background: transparent; border-color: transparent; }
-[data-theme="dark"] .f-btn--transparent:hover { background: var(--f-hover); }
-[data-theme="dark"] .f-btn--transparent:active { background: var(--f-press); }
-[data-theme="dark"] .f-btn--hyperlink { color: #69b8f5; }
-[data-theme="dark"] .f-btn--toggle[data-checked="true"] {
-  color: #fff; background: var(--theme-primary);
-  border-color: var(--theme-light-1); border-bottom-color: var(--theme-dark-1);
-}
-[data-theme="dark"] .f-btn--toggle[data-checked="true"]:hover { background: var(--theme-light-1); }
-[data-theme="dark"] .f-btn--toggle[data-checked="true"]:active {
-  color: rgba(255,255,255,.72); background: var(--theme-light-3); border-color: var(--theme-light-3);
-}
-
-[data-theme="dark"] .f-lineedit,
-[data-theme="dark"] .f-textedit,
-[data-theme="dark"] .f-combo {
-  color: var(--f-text); background: var(--f-surface-2);
-  border-color: var(--f-border); border-bottom-color: rgba(255,255,255,.16);
-}
-[data-theme="dark"] .f-lineedit::placeholder,
-[data-theme="dark"] .f-combo[data-disabled="true"] { color: var(--f-text-3); }
-[data-theme="dark"] .f-lineedit:hover,
-[data-theme="dark"] .f-textedit:hover,
-[data-theme="dark"] .f-combo:hover { background: var(--f-surface); }
-[data-theme="dark"] .f-lineedit:focus,
-[data-theme="dark"] .f-textedit:focus { background: var(--f-surface-raised); border-bottom-color: var(--theme-primary); }
-[data-theme="dark"] .f-textedit { color: var(--f-text); scrollbar-color: rgba(255,255,255,.25) transparent; }
-[data-theme="dark"] .f-textedit::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,.25); border: 3px solid transparent; background-clip: padding-box;
-}
-
-[data-theme="dark"] .f-menu,
-[data-theme="dark"] .f-infobar,
-[data-theme="dark"] .f-tooltip,
-[data-theme="dark"] .f-dialog,
-[data-theme="dark"] .f-teachingtip {
-  color: var(--f-text); background: var(--f-acrylic); border-color: var(--f-border);
-}
-[data-theme="dark"] .f-menu__item { color: var(--f-text); }
-[data-theme="dark"] .f-menu__item:hover,
-[data-theme="dark"] .f-menu__item:focus-visible,
-[data-theme="dark"] .f-infobar__close:hover { background: var(--f-hover); }
-[data-theme="dark"] .f-menu__item:active { background: var(--f-press); }
-[data-theme="dark"] .f-infobar__title,
-[data-theme="dark"] .f-infobar__content,
-[data-theme="dark"] .f-infobar__close { color: var(--f-text); }
-[data-theme="dark"] .f-pivot__item { color: var(--f-text-2); }
-[data-theme="dark"] .f-pivot__item[data-selected="true"] { color: var(--f-text); }
-[data-theme="dark"] .f-segmented { background: var(--f-surface-2); border-color: var(--f-border); }
-[data-theme="dark"] .f-segmented__item { color: var(--f-text); }
-[data-theme="dark"] .f-segmented__item[data-selected="false"]:hover { background: var(--f-hover); }
-[data-theme="dark"] .f-segmented__pill { background: var(--f-surface-raised); box-shadow: 0 1px 2px rgba(0,0,0,.28); }
-[data-theme="dark"] .f-dialog__title { color: var(--f-text); }
-[data-theme="dark"] .f-dialog__content { color: var(--f-text-2); }
-[data-theme="dark"] .f-dialog__buttons { background: var(--f-surface-2); border-color: var(--f-border); }
-
-[data-theme="dark"] .iconcard:hover,
-[data-theme="dark"] .f-listview__item:hover,
-[data-theme="dark"] .f-tree__item:hover,
-[data-theme="dark"] .f-tableview tbody tr:hover,
-[data-theme="dark"] .f-breadcrumb__item:not([data-last="true"]):hover,
-[data-theme="dark"] .f-lineedit__toggle:hover,
-[data-theme="dark"] .setcard--btn:hover,
-[data-theme="dark"] .setcard__option:hover { background: var(--f-hover); }
-[data-theme="dark"] .iconcard[data-selected="true"] { background: rgba(255,255,255,.085); }
-[data-theme="dark"] .iconcard__name,
-[data-theme="dark"] .iconinfo__title { color: var(--f-text-3); }
-[data-theme="dark"] .iconinfo__name,
-[data-theme="dark"] .iconinfo__val { color: var(--f-text); }
-[data-theme="dark"] .iconinfo { border-color: var(--f-border); }
-[data-theme="dark"] .setgroup__title,
-[data-theme="dark"] .setcard__title { color: var(--f-text); }
-[data-theme="dark"] .setcard__content { color: var(--f-text-3); }
-[data-theme="dark"] .setcard__option { color: var(--f-text-2); }
-[data-theme="dark"] .setcard__option[data-selected="true"] {
-  color: var(--f-text); background: var(--f-surface-raised); box-shadow: 0 1px 2px rgba(0,0,0,.25);
-}
-[data-theme="dark"] .setcard__options { background: var(--f-surface-2); border-color: var(--f-border); }
-
-[data-theme="dark"] .f-checkbox[data-disabled="true"],
-[data-theme="dark"] .f-radio[data-disabled="true"],
-[data-theme="dark"] .f-switch[data-disabled="true"] .f-switch__label,
-[data-theme="dark"] .f-lineedit:disabled,
-[data-theme="dark"] .f-textedit:disabled { color: var(--f-text-3); }
-[data-theme="dark"] .f-checkbox__box { border-color: rgba(255,255,255,.48); background: rgba(255,255,255,.045); }
-[data-theme="dark"] .f-checkbox:hover .f-checkbox__box { border-color: rgba(255,255,255,.68); background: var(--f-hover); }
-[data-theme="dark"] .f-checkbox:active .f-checkbox__box { border-color: rgba(255,255,255,.38); background: var(--f-press); }
-[data-theme="dark"] .f-checkbox[data-disabled="true"] .f-checkbox__box { border-color: rgba(255,255,255,.2); background: transparent; }
-[data-theme="dark"] .f-checkbox[data-disabled="true"][data-checked="true"] .f-checkbox__box { background: rgba(255,255,255,.16); }
-[data-theme="dark"] .f-switch__indicator { border-color: rgba(255,255,255,.48); }
-[data-theme="dark"] .f-switch:hover .f-switch__indicator { background: var(--f-hover); }
-[data-theme="dark"] .f-switch:active .f-switch__indicator { background: var(--f-press); }
-[data-theme="dark"] .f-switch__slider { background: rgba(255,255,255,.72); }
-[data-theme="dark"] .f-switch[data-disabled="true"] .f-switch__indicator { border-color: rgba(255,255,255,.2); }
-[data-theme="dark"] .f-switch[data-disabled="true"] .f-switch__slider { background: rgba(255,255,255,.32); }
-[data-theme="dark"] .f-switch[data-disabled="true"][data-checked="true"] .f-switch__indicator { background: rgba(255,255,255,.16); }
-[data-theme="dark"] .f-switch[data-disabled="true"][data-checked="true"] .f-switch__slider { background: white; }
-[data-theme="dark"] .f-spinbox__btn { color: var(--f-text-2); }
-[data-theme="dark"] .f-spinbox__btn:hover { background: var(--f-hover); }
-[data-theme="dark"] .f-spinbox__btn:active { background: var(--f-press); }
-[data-theme="dark"] .f-example__code { background: var(--f-surface-2); }
-[data-theme="dark"] .f-tabview__tabs { border-color: var(--f-border); }
-[data-theme="dark"] .f-tabview__tab { color: var(--f-text-2); }
-[data-theme="dark"] .f-listview__item,
-[data-theme="dark"] .f-tree__item,
-[data-theme="dark"] .f-tableview td { border-color: var(--f-border); }
-[data-theme="dark"] .f-tableview th { background: var(--f-surface-2); color: var(--f-text-2); border-color: var(--f-border); }
-[data-theme="dark"] .f-tree__caret,
-[data-theme="dark"] .f-breadcrumb__sep { color: var(--f-text-3); }
-[data-theme="dark"] .f-flipview { background: var(--f-surface-2); border-color: var(--f-border); }
-[data-theme="dark"] .f-flipview__dot { background: rgba(255,255,255,.25); }
-[data-theme="dark"] .f-flipview__dot[data-active="true"] { background: var(--theme-primary); }
-[data-theme="dark"] .f-teachingtip { box-shadow: 0 4px 16px rgba(0,0,0,.32); }
-[data-theme="dark"] .f-teachingtip__title { color: var(--f-text); }
-[data-theme="dark"] .f-teachingtip__content,
-[data-theme="dark"] .f-teachingtip__close { color: var(--f-text-2); }
-[data-theme="dark"] .f-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.28); }
