@@ -1012,8 +1012,7 @@ html[data-narrow-window="true"] .f-breadcrumb { font-size: 13px; }
 }
 .f-window__stack > .f-window__page {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
-  /* 切换页面：新页面从下方大幅滑入 + 淡入，使用 Fluent 入场贝塞尔曲线（对标 PyQt EntranceTransitionStackedWidget） */
-  animation: f-page-in 320ms var(--ease-scale-b);
+  /* 页面入场动画由 .f-page-enter 控制，供每次导航切换重新触发。 */
 }
 @keyframes f-page-in {
   from { opacity: 0; transform: translateY(56px); }
