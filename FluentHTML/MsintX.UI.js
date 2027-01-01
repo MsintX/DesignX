@@ -742,7 +742,7 @@
                 treeItem.setAttribute("aria-expanded", String(!childGroup.hidden));
             }
             const root = treeItem.closest(".fluent-TreeView");
-            $(".fluent-TreeView__item", root).forEach(item => {
+            $$(".fluent-TreeView__item", root).forEach(item => {
                 const selected = item === treeItem;
                 item.dataset.selected = String(selected);
                 item.setAttribute("aria-selected", String(selected));
