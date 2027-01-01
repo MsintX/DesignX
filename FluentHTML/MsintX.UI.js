@@ -411,7 +411,7 @@
         });
         collect(root, ".fluent-Pivot").forEach(pivot => {
             pivot.setAttribute("role", "tablist");
-            const items = $(".fluent-Pivot__item", pivot);
+            const items = $$(".fluent-Pivot__item", pivot);
             if (items.length && !items.some(item => item.dataset.selected === "true")) items[0].dataset.selected = "true";
             items.forEach(item => {
                 const selected = item.dataset.selected === "true";
@@ -422,7 +422,7 @@
         });
         collect(root, ".fluent-SegmentedControl").forEach(control => {
             control.setAttribute("role", "radiogroup");
-            const items = $(".fluent-SegmentedControl__item", control);
+            const items = $$(".fluent-SegmentedControl__item", control);
             if (items.length && !items.some(item => item.dataset.selected === "true")) items[0].dataset.selected = "true";
             items.forEach(item => {
                 const selected = item.dataset.selected === "true";
@@ -432,11 +432,11 @@
             });
         });
         collect(root, ".fluent-Pivot").forEach(pivot => {
-            const item = $(".fluent-Pivot__item[data-selected='true']", pivot) || $(".fluent-Pivot__item", pivot)[0];
+            const item = $(".fluent-Pivot__item[data-selected='true']", pivot) || $$(".fluent-Pivot__item", pivot)[0];
             positionPivotIndicator(pivot, item);
         });
         collect(root, ".fluent-SegmentedControl").forEach(control => {
-            const item = $(".fluent-SegmentedControl__item[data-selected='true']", control) || $(".fluent-SegmentedControl__item", control)[0];
+            const item = $(".fluent-SegmentedControl__item[data-selected='true']", control) || $$(".fluent-SegmentedControl__item", control)[0];
             positionSegmentedPill(control, item);
         });
         collect(root, ".fluent-TabView").forEach(view => {
@@ -1062,7 +1062,7 @@
             if (element.matches(".fluent-RadioButton")) {
                 const group = element.parentElement || document;
                 const name = element.dataset.group || element.getAttribute("name") || "";
-                $(".fluent-RadioButton", group).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name).forEach(item => {
+                $$(".fluent-RadioButton", group).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name).forEach(item => {
                     const selected = value && item === element;
                     item.dataset.checked = String(selected);
                     item.setAttribute("aria-checked", String(selected));
