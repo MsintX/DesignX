@@ -14,6 +14,13 @@
 - 设置：浅色/深色主题、主题色与自定义强调色
 - 图标：Fluent Icons 图标库
 
+## 截图预览
+![basic input](/src/readme/basicinput.png){#basic}  
+基础输入
+  
+![content dialog](/src/readme/contentdialog.png){#cdialog}  
+打开Content Dialog  
+  
 ## 本地预览
 方式1：
   - 确保计算机安装了git和浏览器
