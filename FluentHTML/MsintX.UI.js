@@ -429,6 +429,10 @@
             if (input) input.setAttribute("aria-autocomplete", "list");
             else if (!combo.hasAttribute("tabindex")) combo.tabIndex = 0;
         });
+        collect(root, ".fluent-NavigationView").forEach(nav => {
+            const item = $(".fluent-NavigationView__item[data-selected='true']", nav) || $$(".fluent-NavigationView__item", nav)[0];
+            positionNavigationIndicator(nav, item);
+        });
         collect(root, ".fluent-Pivot").forEach(pivot => {
             pivot.setAttribute("role", "tablist");
             const items = $$(".fluent-Pivot__item", pivot);
@@ -451,6 +455,10 @@
                 item.tabIndex = selected ? 0 : -1;
             });
         });
+        collect(root, ".fluent-NavigationView").forEach(nav => {
+            const item = $(".fluent-NavigationView__item[data-selected='true']", nav) || $$(".fluent-NavigationView__item", nav)[0];
+            positionNavigationIndicator(nav, item);
+        });
         collect(root, ".fluent-Pivot").forEach(pivot => {
             const item = $(".fluent-Pivot__item[data-selected='true']", pivot) || $$(".fluent-Pivot__item", pivot)[0];
             positionPivotIndicator(pivot, item);
@@ -458,6 +466,33 @@
         collect(root, ".fluent-SegmentedControl").forEach(control => {
             const item = $(".fluent-SegmentedControl__item[data-selected='true']", control) || $$(".fluent-SegmentedControl__item", control)[0];
             positionSegmentedPill(control, item);
+        });
+        collect(root, ".fluent-NavigationView").forEach(nav => {
+            nav.setAttribute("role", "navigation");
+            const items = $$(".fluent-NavigationView__item", nav);
+            if (items.length && !items.some(item => item.dataset.selected === "true")) items[0].dataset.selected = "true";
+            items.forEach(item => {
+                const selected = item.dataset.selected === "true";
+                item.setAttribute("role", "link");
+                item.setAttribute("aria-current", selected ? "page" : "false");
+                item.tabIndex = selected ? 0 : -1;
+            });
+            const menuButton = $(".fluent-NavigationView__menu-btn", nav);
+            if (menuButton) {
+                menuButton.setAttribute("aria-label", nav.dataset.collapsed === "true" ? "展开导航" : "折叠导航");
+                menuButton.setAttribute("aria-expanded", String(nav.dataset.collapsed !== "true"));
+            }
+            const fab = $(".fluent-NavigationView__fab", nav);
+            if (fab) {
+                fab.setAttribute("aria-label", "打开导航");
+                fab.setAttribute("aria-expanded", String(nav.dataset.open === "true"));
+            }
+            const scrim = $(".fluent-NavigationView__scrim", nav);
+            if (scrim) {
+                scrim.setAttribute("role", "button");
+                scrim.setAttribute("tabindex", "0");
+                scrim.setAttribute("aria-label", "关闭导航");
+            }
         });
         collect(root, ".fluent-Breadcrumb").forEach(breadcrumb => {
             breadcrumb.setAttribute("role", "navigation");
@@ -511,6 +546,12 @@
                 }
             });
         });
+    }
+
+    function positionNavigationIndicator(root, item) {
+        const indicator = $(".fluent-NavigationView__indicator", root);
+        if (!indicator || !item) return;
+        indicator.style.transform = "translateY(" + (item.offsetTop + (item.offsetHeight - 16) / 2) + "px)";
     }
 
     function positionPivotIndicator(root, item) {
@@ -671,7 +712,10 @@
             const selected = node === item;
             node.dataset.selected = String(selected);
             node.setAttribute("aria-current", selected ? "page" : "false");
+            node.tabIndex = selected ? 0 : -1;
         });
+        positionNavigationIndicator(root, item);
+        if (root.dataset.narrow === "true") root.dataset.open = "false";
         emit(root, "navigate", { item, value: item.dataset.value || item.textContent.trim() });
     }
 
@@ -868,6 +912,34 @@
             return;
         }
 
+        const navMenuButton = target.closest(".fluent-NavigationView__menu-btn");
+        if (navMenuButton) {
+            const root = navMenuButton.closest(".fluent-NavigationView");
+            if (!root) return;
+            root.dataset.collapsed = String(root.dataset.collapsed !== "true");
+            navMenuButton.setAttribute("aria-expanded", String(root.dataset.collapsed !== "true"));
+            navMenuButton.setAttribute("aria-label", root.dataset.collapsed === "true" ? "展开导航" : "折叠导航");
+            emit(root, "toggle", { collapsed: root.dataset.collapsed === "true" });
+            return;
+        }
+        const navFab = target.closest(".fluent-NavigationView__fab");
+        if (navFab) {
+            const root = navFab.closest(".fluent-NavigationView");
+            if (!root) return;
+            root.dataset.open = "true";
+            navFab.setAttribute("aria-expanded", "true");
+            emit(root, "open", { open: true });
+            return;
+        }
+        const navScrim = target.closest(".fluent-NavigationView__scrim");
+        if (navScrim) {
+            const root = navScrim.closest(".fluent-NavigationView");
+            if (!root) return;
+            root.dataset.open = "false";
+            $(".fluent-NavigationView__fab", root)?.setAttribute("aria-expanded", "false");
+            emit(root, "close", { open: false });
+            return;
+        }
         const navItem = target.closest(".fluent-NavigationView__item");
         if (navItem) { selectNavigation(navItem); return; }
 
@@ -1009,6 +1081,27 @@
             }
         }
         if (target.matches?.(".fluent-Card--clickable") && (event.key === " " || event.key === "Enter")) {
+            event.preventDefault();
+            target.click();
+        }
+        if (target.matches?.(".fluent-NavigationView__item")) {
+            const root = target.closest(".fluent-NavigationView");
+            if (!root) return;
+            const items = $$(".fluent-NavigationView__item", root);
+            const index = items.indexOf(target);
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                target.click();
+            } else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
+                const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : Math.max(0, Math.min(items.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
+                if (items[nextIndex]) {
+                    event.preventDefault();
+                    items[nextIndex].focus();
+                    selectNavigation(items[nextIndex]);
+                }
+            }
+        }
+        if (target.matches?.(".fluent-NavigationView__scrim") && event.key === "Enter") {
             event.preventDefault();
             target.click();
         }
