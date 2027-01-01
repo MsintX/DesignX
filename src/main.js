@@ -179,7 +179,8 @@ function openMenu(anchor, items, choose, options = {}) {
     menu.style.overflowX = 'hidden';
     menu.style.animation = 'none';
   }
-  menu.innerHTML = items.map((item, i) => '<button type="button" class="f-menu__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-selected="' + (isCombo && i === selectedIndex) + '" data-menu-choice="' + i + '">' + esc(item) + '</button>').join('');
+  menu.setAttribute('role', 'listbox');
+  menu.innerHTML = items.map((item, i) => '<div role="option" aria-selected="' + (isCombo && i === selectedIndex) + '" class="f-menu__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-selected="' + (isCombo && i === selectedIndex) + '" data-menu-choice="' + i + '">' + esc(item) + '</div>').join('');
   menu.addEventListener('click', e => {
     const choice = e.target.closest('[data-menu-choice]');
     if (!choice) return;
