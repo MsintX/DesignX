@@ -40,34 +40,34 @@ function navLabel(item) {
   return labels[item[0]] || item[1];
 }
 function updateNavigationLabels() {
-  document.querySelectorAll('.f-nav__item[data-page]').forEach(button => {
+  document.querySelectorAll('.gallery-nav__item[data-page]').forEach(button => {
     const item = navItems.find(entry => entry[0] === button.dataset.page);
     if (!item) return;
     const label = navLabel(item);
     button.setAttribute('aria-label', label);
-    const text = button.querySelector('.f-nav__item-text');
+    const text = button.querySelector('.gallery-nav__item-text');
     if (text) text.textContent = label;
   });
-  const menuText = document.querySelector('.f-nav__menu-text');
+  const menuText = document.querySelector('.gallery-nav__menu-text');
   if (menuText) menuText.textContent = language === 'en-US' ? 'Menu' : '开始';
-  const menuButton = document.querySelector('.f-nav__menu-btn');
+  const menuButton = document.querySelector('.gallery-nav__menu-btn');
   if (menuButton) menuButton.setAttribute('aria-label', language === 'en-US' ? 'Menu' : '开始');
 }
 
 function shell() {
   app.innerHTML =
-    '<div class="f-window">' +
-      '<div class="f-window__main">' +
-        '<button class="f-nav__fab" data-nav-toggle aria-label="Toggle navigation">☰</button>' +
-        '<div class="f-nav__scrim" data-nav-scrim hidden></div>' +
-        '<nav class="f-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
-          '<button type="button" class="f-nav__menu-btn" data-nav-toggle aria-label="' + (language === 'en-US' ? 'Menu' : '开始') + '"><span class="f-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="f-nav__menu-text">' + (language === 'en-US' ? 'Menu' : '开始') + '</span></button>' +
-          '<div class="f-nav__indicator"></div>' +
+    '<div class="gallery-window">' +
+      '<div class="gallery-window__main">' +
+        '<button class="gallery-nav__fab" data-nav-toggle aria-label="Toggle navigation">☰</button>' +
+        '<div class="gallery-nav__scrim" data-nav-scrim hidden></div>' +
+        '<nav class="gallery-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
+          '<button type="button" class="gallery-nav__menu-btn" data-nav-toggle aria-label="' + (language === 'en-US' ? 'Menu' : '开始') + '"><span class="gallery-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="gallery-nav__menu-text">' + (language === 'en-US' ? 'Menu' : '开始') + '</span></button>' +
+          '<div class="gallery-nav__indicator"></div>' +
           '<div class="dx-nav-top">' + navItems.slice(0, 7).map(item => navButton(item)).join('') + '</div>' +
-          '<div class="f-nav__stretch"></div><div class="f-nav__separator"></div>' +
+          '<div class="gallery-nav__stretch"></div><div class="gallery-nav__separator"></div>' +
           '<div class="dx-nav-bottom">' + navButton(navItems[7]) + '</div>' +
         '</nav>' +
-        '<main class="f-window__stack"><div class="f-window__page" id="page-content"></div></main>' +
+        '<main class="gallery-window__stack"><div class="gallery-window__page" id="page-content"></div></main>' +
       '</div>' +
     '</div>';
   document.documentElement.dataset.narrowWindow = window.innerWidth < 640 ? 'true' : 'false';
@@ -77,17 +77,17 @@ function shell() {
 
 function navButton(item) {
   const label = navLabel(item);
-  return '<button type="button" class="f-nav__item" data-page="' + item[0] + '" data-selected="' + (item[0] === currentPage) + '" aria-label="' + label + '">' +
-    '<span class="f-nav__item-icon"><img src="' + iconUrl(item[2]) + '" alt="" draggable="false"></span><span class="f-nav__item-text">' + label + '</span></button>';
+  return '<button type="button" class="gallery-nav__item" data-page="' + item[0] + '" data-selected="' + (item[0] === currentPage) + '" aria-label="' + label + '">' +
+    '<span class="gallery-nav__item-icon"><img src="' + iconUrl(item[2]) + '" alt="" draggable="false"></span><span class="gallery-nav__item-text">' + label + '</span></button>';
 }
 
 function renderCurrentPage() {
   const target = document.querySelector('#page-content');
   if (!target) return;
-  target.classList.remove('f-page-enter');
+  target.classList.remove('gallery-page-enter');
   target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);
   void target.offsetWidth;
-  target.classList.add('f-page-enter');
+  target.classList.add('gallery-page-enter');
   document.querySelectorAll('[data-page]').forEach(el => el.dataset.selected = String(el.dataset.page === currentPage));
   updateNavigationLabels();
   positionNavIndicator();
@@ -106,9 +106,9 @@ function positionPivotIndicator() {
   });
 }
 function positionNavIndicator() {
-  const nav = document.querySelector('.f-nav');
-  const indicator = document.querySelector('.f-nav__indicator');
-  const active = document.querySelector('.f-nav__item[data-selected="true"]');
+  const nav = document.querySelector('.gallery-nav');
+  const indicator = document.querySelector('.gallery-nav__indicator');
+  const active = document.querySelector('.gallery-nav__item[data-selected="true"]');
   if (!nav || !indicator || !active) return;
   const nr = nav.getBoundingClientRect();
   const ar = active.getBoundingClientRect();
@@ -170,7 +170,7 @@ function openMenu(anchor, items, choose, options = {}) {
   const menu = document.createElement('div');
   const isCombo = options.alignSelected === true;
   const selectedIndex = Math.max(0, Math.min(Number(options.selectedIndex) || 0, items.length - 1));
-  menu.className = 'f-menu dx-floating-menu' + (isCombo ? ' dx-combo-menu' : '');
+  menu.className = 'fluent-MenuFlyout dx-floating-menu' + (isCombo ? ' dx-combo-menu' : '');
   menu.style.position = 'fixed';
   menu.style.left = Math.max(4, Math.min(r.left, innerWidth - Math.max(r.width, 190))) + 'px';
   menu.style.minWidth = Math.max(r.width, 160) + 'px';
@@ -181,7 +181,7 @@ function openMenu(anchor, items, choose, options = {}) {
     menu.style.animation = 'none';
   }
   menu.setAttribute('role', 'listbox');
-  menu.innerHTML = items.map((item, i) => '<div role="option" aria-selected="' + (isCombo && i === selectedIndex) + '" class="f-menu__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-selected="' + (isCombo && i === selectedIndex) + '" data-menu-choice="' + i + '">' + esc(item) + '</div>').join('');
+  menu.innerHTML = items.map((item, i) => '<div role="option" aria-selected="' + (isCombo && i === selectedIndex) + '" class="fluent-MenuFlyout__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-selected="' + (isCombo && i === selectedIndex) + '" data-menu-choice="' + i + '">' + esc(item) + '</div>').join('');
   menu.addEventListener('click', e => {
     const choice = e.target.closest('[data-menu-choice]');
     if (!choice) return;
@@ -222,12 +222,12 @@ function openMenu(anchor, items, choose, options = {}) {
 function closeDialog(mask) {
   if (!mask || mask.dataset.closing === 'true') return;
   mask.dataset.closing = 'true';
-  mask.classList.remove('f-dialog-mask--enter');
-  mask.classList.add('f-dialog-mask--leave');
-  const dialog = mask.querySelector('.f-dialog');
+  mask.classList.remove('fluent-DialogMask--enter');
+  mask.classList.add('fluent-DialogMask--leave');
+  const dialog = mask.querySelector('.fluent-Dialog');
   if (dialog) {
-    dialog.classList.remove('f-dialog--enter');
-    dialog.classList.add('f-dialog--leave');
+    dialog.classList.remove('fluent-Dialog--enter');
+    dialog.classList.add('fluent-Dialog--leave');
   }
   setTimeout(() => mask.remove(), 100);
 }
@@ -255,10 +255,10 @@ function openDialog(options = {}) {
   const content = options.content || 'This is a message dialog with a mask overlay.';
   const buttons = options.buttons || '<button class="fluent-Button" data-close-dialog>Cancel</button><button class="fluent-Button fluent-PrimaryButton" data-close-dialog>OK</button>';
   const mask = document.createElement('div');
-  mask.className = 'f-dialog-mask';
+  mask.className = 'fluent-DialogMask';
   mask.dataset.dialogMask = 'true';
   if (options.source !== undefined) mask.dataset.sourceCode = options.source;
-  mask.innerHTML = '<div class="f-dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="f-dialog__body"><div class="f-dialog__title" id="dx-dialog-title">' + esc(title) + '</div><div class="f-dialog__content">' + content + '</div></div><div class="f-dialog__buttons">' + buttons + '</div></div>';
+  mask.innerHTML = '<div class="fluent-Dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="fluent-Dialog__body"><div class="fluent-Dialog__title" id="dx-dialog-title">' + esc(title) + '</div><div class="fluent-Dialog__content">' + content + '</div></div><div class="fluent-Dialog__buttons">' + buttons + '</div></div>';
   mask.addEventListener('click', e => {
     const copyButton = e.target.closest('[data-copy-source]');
     if (copyButton) {
@@ -268,11 +268,11 @@ function openDialog(options = {}) {
     if (e.target === mask || e.target.closest('[data-close-dialog]')) closeDialog(mask);
   });
   document.body.append(mask);
-  const dialog = mask.querySelector('.f-dialog');
+  const dialog = mask.querySelector('.fluent-Dialog');
   requestAnimationFrame(() => {
     if (mask.isConnected && mask.dataset.closing !== 'true') {
-      mask.classList.add('f-dialog-mask--enter');
-      if (dialog) dialog.classList.add('f-dialog--enter');
+      mask.classList.add('fluent-DialogMask--enter');
+      if (dialog) dialog.classList.add('fluent-Dialog--enter');
     }
   });
 }
@@ -305,14 +305,14 @@ function openFlyout(anchor, isTip) {
   const r = anchor.getBoundingClientRect();
   const node = document.createElement('div');
   if (isTip) {
-    node.className = 'f-teachingtip';
-    node.innerHTML = '<div class="f-teachingtip__title">Title</div><div class="f-teachingtip__content">This is a teaching tip that guides the user.</div><div class="f-teachingtip__actions"><button class="fluent-Button fluent-PrimaryButton" data-floating-close>Got it</button><button class="fluent-Button" data-floating-close>Close</button></div>';
+    node.className = 'fluent-TeachingTip';
+    node.innerHTML = '<div class="fluent-TeachingTip__title">Title</div><div class="fluent-TeachingTip__content">This is a teaching tip that guides the user.</div><div class="fluent-TeachingTip__actions"><button class="fluent-Button fluent-PrimaryButton" data-floating-close>Got it</button><button class="fluent-Button" data-floating-close>Close</button></div>';
     node.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
     node.style.top = Math.min(r.bottom + 8, innerHeight - 160) + 'px';
     tipNode = node;
   } else {
-    node.className = 'f-flyout f-flyout--dropdown';
-    node.innerHTML = '<div class="f-flyout__title">Flyout</div><div class="f-flyout__content">Flyout content goes here.</div>';
+    node.className = 'fluent-Flyout fluent-Flyout--dropdown';
+    node.innerHTML = '<div class="fluent-Flyout__title">Flyout</div><div class="fluent-Flyout__content">Flyout content goes here.</div>';
     node.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
     node.style.top = Math.min(r.bottom + 8, innerHeight - 110) + 'px';
     flyoutNode = node;
@@ -428,14 +428,14 @@ function iconUrl(name, suffix = theme === 'dark' ? 'white' : 'black') {
 
 document.addEventListener('click', event => {
   if (!flyoutNode && !tipNode) return;
-  if (event.target.closest('.f-flyout, .f-teachingtip')) return;
+  if (event.target.closest('.fluent-Flyout, .fluent-TeachingTip')) return;
   if (event.target.closest('[data-open-flyout], [data-open-tip]')) return;
   hideFloating();
 });
 
 app.addEventListener('click', event => {
   if (event.target.closest('[data-nav-scrim]')) {
-    const nav = document.querySelector('.f-nav');
+    const nav = document.querySelector('.gallery-nav');
     nav.dataset.open = 'false';
     document.querySelector('[data-nav-scrim]').hidden = true;
     return;
@@ -443,7 +443,7 @@ app.addEventListener('click', event => {
   const pageButton = event.target.closest('[data-page]');
   if (pageButton) {
     currentPage = pageButton.dataset.page;
-    const nav = document.querySelector('.f-nav');
+    const nav = document.querySelector('.gallery-nav');
     nav.dataset.open = 'false';
     document.querySelector('[data-nav-scrim]').hidden = true;
     hideFloating();
@@ -452,7 +452,7 @@ app.addEventListener('click', event => {
   }
 
   if (event.target.closest('[data-nav-toggle]')) {
-    const nav = document.querySelector('.f-nav');
+    const nav = document.querySelector('.gallery-nav');
     if (window.innerWidth < 640) {
       nav.dataset.open = nav.dataset.open !== 'true';
       document.querySelector('[data-nav-scrim]').hidden = nav.dataset.open !== 'true';
@@ -574,7 +574,7 @@ document.addEventListener('click', event => {
 window.addEventListener('resize', () => {
   const narrow = window.innerWidth < 640;
   document.documentElement.dataset.narrowWindow = narrow ? 'true' : 'false';
-  const nav = document.querySelector('.f-nav');
+  const nav = document.querySelector('.gallery-nav');
   if (nav) { nav.dataset.narrow = String(narrow); if (!narrow) { nav.dataset.open = 'false'; document.querySelector('[data-nav-scrim]').hidden = true; } }
   positionNavIndicator();
   positionPivotIndicator();
