@@ -530,6 +530,7 @@ body {
   position: relative;
   white-space: nowrap;
 }
+.fluent-MenuFlyout__separator { height: 1px; margin: 4px 8px; background: var(--f-border); }
 .fluent-MenuFlyout__item:last-child { margin-bottom: 0; }
 .fluent-MenuFlyout__item:hover  { background: rgba(0, 0, 0, 0.035); }
 .fluent-MenuFlyout__item:active { background: rgba(0, 0, 0, 0.024); }
