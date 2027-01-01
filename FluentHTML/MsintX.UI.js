@@ -582,6 +582,7 @@
         const anchor = popup._anchor;
         popup.remove();
         if (anchor) {
+            anchor.dataset.open = "false";
             anchor.setAttribute("aria-expanded", "false");
             if (anchor.getAttribute("aria-controls") === popup.id) anchor.removeAttribute("aria-controls");
             if (restoreFocus && anchor.isConnected) anchor.focus();
@@ -608,6 +609,7 @@
         popup._anchor = field;
         popup._wrapper = wrapper;
         wrapper.dataset.open = "true";
+        field.dataset.open = "true";
         field.setAttribute("aria-haspopup", "dialog");
         field.setAttribute("aria-controls", popup.id);
         field.setAttribute("aria-expanded", "true");
