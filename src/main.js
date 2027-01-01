@@ -86,28 +86,7 @@ function renderCurrentPage() {
   document.querySelectorAll('[data-page]').forEach(el => el.dataset.selected = String(el.dataset.page === currentPage));
   updateNavigationLabels();
   positionNavIndicator();
-  positionPivotIndicator();
   if (currentPage === 'icons') filterIcons('');
-}
-
-function positionPivotIndicator() {
-  document.querySelectorAll('.fluent-Pivot').forEach(parent => {
-    const active = parent.querySelector('.fluent-Pivot__item[data-selected="true"]') || parent.querySelector('.fluent-Pivot__item');
-    const indicator = parent.querySelector('.fluent-Pivot__indicator');
-    if (active && indicator) {
-      indicator.style.transform = 'translateX(' + (active.offsetLeft + active.offsetWidth / 2 - 8) + 'px)';
-      indicator.style.width = '16px';
-    }
-  });
-}
-function positionNavIndicator() {
-  const nav = document.querySelector('.gallery-nav');
-  const indicator = document.querySelector('.gallery-nav__indicator');
-  const active = document.querySelector('.gallery-nav__item[data-selected="true"]');
-  if (!nav || !indicator || !active) return;
-  const nr = nav.getBoundingClientRect();
-  const ar = active.getBoundingClientRect();
-  indicator.style.transform = 'translateY(' + (ar.top - nr.top + (ar.height - 16) / 2) + 'px)';
 }
 
 function hexToRgb(hex) {
@@ -393,7 +372,6 @@ window.addEventListener('resize', () => {
   const nav = document.querySelector('.gallery-nav');
   if (nav) { nav.dataset.narrow = String(narrow); if (!narrow) { nav.dataset.open = 'false'; document.querySelector('[data-nav-scrim]').hidden = true; } }
   positionNavIndicator();
-  positionPivotIndicator();
 });
 window.addEventListener('scroll', positionNavIndicator, true);
 
