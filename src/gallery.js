@@ -19,10 +19,10 @@ function localizePage(html, language) {
 }
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const codeBlock = (title, value) => '<div class="f-example__source">' + '<button type="button" class="fluent-Button" data-source-code="' + escapeHtml(value) + '" data-source-title="' + escapeHtml(title) + '">源代码</button>' + '</div>';
-const example = (title, demo, code) => '<article class="f-example"><div class="f-example__title">' + title + '</div><div class="f-example__frame">' + demo + '</div>' + codeBlock(title, code) + '</article>';
+const codeBlock = (title, value) => '<div class="gallery-example__source">' + '<button type="button" class="fluent-Button" data-source-code="' + escapeHtml(value) + '" data-source-title="' + escapeHtml(title) + '">源代码</button>' + '</div>';
+const example = (title, demo, code) => '<article class="gallery-example"><div class="gallery-example__title">' + title + '</div><div class="gallery-example__frame">' + demo + '</div>' + codeBlock(title, code) + '</article>';
 const section = (title, cards) => '<section class="g-section"><div class="g-section-title">' + title + '</div>' + cards.join('') + '</section>';
-const page = (title, caption, body) => '<div class="g-page"><div class="g-page__title">' + title + '</div><div class="g-page__body f-scroll">' + body + '</div></div>';
+const page = (title, caption, body) => '<div class="g-page"><div class="g-page__title">' + title + '</div><div class="g-page__body fluent-ScrollViewer">' + body + '</div></div>';
 const chevron = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const button = (cls, label, attrs = '') => '<button type="button" class="fluent-Button ' + cls + '" ' + attrs + '>' + label + '</button>';
 const searchSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.3"/></svg>';
@@ -144,7 +144,7 @@ function dialogPage() {
 
 function iconPage(theme) {
   const suffix = 'black';
-  return '<div class="g-page"><div class="g-page__title">Fluent Icons Library</div><div class="iconview"><div class="iconview__main f-scroll"><form class="iconview__search" data-icon-search-form><input class="fluent-TextBox" type="text" placeholder="Search icons" data-icon-search></form><div class="iconview__grid" data-icon-grid>' +
+  return '<div class="g-page"><div class="g-page__title">Fluent Icons Library</div><div class="iconview"><div class="iconview__main fluent-ScrollViewer"><form class="iconview__search" data-icon-search-form><input class="fluent-TextBox" type="text" placeholder="Search icons" data-icon-search></form><div class="iconview__grid" data-icon-grid>' +
     FLUENT_ICON_NAMES.map((name) => '<button class="iconcard" data-icon-name="' + name + '" title="' + name + '"><img class="iconcard__icon" src="./src/icons/' + name + '_' + suffix + '.svg" alt="' + name + '" loading="lazy"><span class="iconcard__name">' + name + '</span></button>').join('') +
     '</div></div><aside class="iconinfo"><div class="iconinfo__name" data-icon-selected>' + FLUENT_ICON_NAMES[0] + '</div><img class="iconinfo__big" data-icon-preview src="./src/icons/' + FLUENT_ICON_NAMES[0] + '_' + suffix + '.svg" alt=""><div class="iconinfo__title">Icon name</div><div class="iconinfo__val" data-icon-name-value>' + FLUENT_ICON_NAMES[0] + '</div><div class="iconinfo__title">Enum member</div><div class="iconinfo__val" data-icon-enum>FluentIcon.' + FLUENT_ICON_NAMES[0] + '</div></aside></div></div>';
 }
