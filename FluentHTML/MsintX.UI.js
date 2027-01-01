@@ -372,7 +372,7 @@
                 control.setAttribute("role", "radio");
                 control.tabIndex = checked ? 0 : -1;
                 const group = control.parentElement;
-                if (group && $(".fluent-RadioButton", group).length > 1 && !group.hasAttribute("role")) group.setAttribute("role", "radiogroup");
+                if (group && $$(".fluent-RadioButton", group).length > 1 && !group.hasAttribute("role")) group.setAttribute("role", "radiogroup");
             }
             if (control.matches(".fluent-ToggleButton,.fluent-PillButton")) control.setAttribute("aria-pressed", String(checked));
         });
@@ -386,7 +386,7 @@
         });
         collect(root, ".fluent-Pivot").forEach(pivot => {
             pivot.setAttribute("role", "tablist");
-            $(".fluent-Pivot__item", pivot).forEach(item => {
+            $$(".fluent-Pivot__item", pivot).forEach(item => {
                 const selected = item.dataset.selected === "true";
                 item.setAttribute("role", "tab");
                 item.setAttribute("aria-selected", String(selected));
@@ -395,7 +395,7 @@
         });
         collect(root, ".fluent-SegmentedControl").forEach(control => {
             control.setAttribute("role", "radiogroup");
-            $(".fluent-SegmentedControl__item", control).forEach(item => {
+            $$(".fluent-SegmentedControl__item", control).forEach(item => {
                 const selected = item.dataset.selected === "true";
                 item.setAttribute("role", "radio");
                 item.setAttribute("aria-checked", String(selected));
@@ -403,8 +403,8 @@
             });
         });
         collect(root, ".fluent-TabView").forEach(view => {
-            const tabs = $(".fluent-TabView__tab", view);
-            const panels = $(".fluent-TabView__body,[data-tab-panel]", view);
+            const tabs = $$(".fluent-TabView__tab", view);
+            const panels = $$(".fluent-TabView__body,[data-tab-panel]", view);
             $(".fluent-TabView__tabs", view)?.setAttribute("role", "tablist");
             tabs.forEach((tab, index) => {
                 const selected = tab.dataset.active === "true";
@@ -425,7 +425,7 @@
         });
         collect(root, ".fluent-TreeView").forEach(tree => {
             tree.setAttribute("role", "tree");
-            $(".fluent-TreeView__item", tree).forEach(item => {
+            $$(".fluent-TreeView__item", tree).forEach(item => {
                 item.setAttribute("role", "treeitem");
                 const caret = $(".fluent-TreeView__caret", item);
                 const group = item.nextElementSibling;
@@ -662,7 +662,7 @@
         const pivotItem = target.closest(".fluent-Pivot__item");
         if (pivotItem) {
             const root = pivotItem.closest(".fluent-Pivot");
-            $(".fluent-Pivot__item", root).forEach(item => {
+            $$(".fluent-Pivot__item", root).forEach(item => {
                 const selected = item === pivotItem;
                 item.dataset.selected = String(selected);
                 item.setAttribute("aria-selected", String(selected));
@@ -715,7 +715,7 @@
         if (listItem) {
             const root = listItem.closest(".fluent-ListView");
             if (root && !isDisabled(listItem)) {
-                const items = $(".fluent-ListView__item", root);
+                const items = $$(".fluent-ListView__item", root);
                 items.forEach(item => {
                     const selected = item === listItem;
                     item.dataset.selected = String(selected);
@@ -796,7 +796,7 @@
         }
         if (target.matches?.(".fluent-MenuFlyout__item") && ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
             const menu = target.closest(".fluent-MenuFlyout");
-            const items = $(".fluent-MenuFlyout__item:not(:disabled)", menu);
+            const items = $$(".fluent-MenuFlyout__item:not(:disabled)", menu);
             const index = items.indexOf(target);
             const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
             if (items[nextIndex]) {
@@ -838,7 +838,7 @@
             const pivot = target.matches(".fluent-Pivot__item");
             const root = target.closest(pivot ? ".fluent-Pivot" : ".fluent-SegmentedControl");
             const selector = pivot ? ".fluent-Pivot__item" : ".fluent-SegmentedControl__item";
-            const items = $(selector, root);
+            const items = $$(selector, root);
             const index = items.indexOf(target);
             const next = items[(index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length];
             if (next) {
@@ -891,7 +891,7 @@
             if (tabs.length && !tabs.some(tab => tab.dataset.active === "true")) activateTab(tabs[0]);
         });
         collect(root, ".fluent-FlipView").forEach(view => {
-            const dots = $(".fluent-FlipView__dot", view);
+            const dots = $$(".fluent-FlipView__dot", view);
             const stage = $(".fluent-FlipView__stage", view);
             if (stage && !view._fluentItems) view._fluentItems = Array.from(stage.children).map(node => node.cloneNode(true));
             if (view._fluentItems?.length) {
