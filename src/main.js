@@ -16,11 +16,6 @@ try { savedSettings = JSON.parse(localStorage.getItem('designx.settings') || '{}
 let themeColor = /^#[0-9a-f]{6}$/i.test(savedSettings.themeColor || '') ? savedSettings.themeColor : '#0078D4';
 let language = savedSettings.language === 'en-US' ? 'en-US' : 'zh-CN';
 let micaEnabled = savedSettings.micaEnabled !== false;
-let selectedDate = new Date(2026, 6, 30);
-let calendarView = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
-let flipIndex = 0;
-let flyoutNode = null;
-let tipNode = null;
 
 const app = document.querySelector('#app');
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -159,65 +154,7 @@ function applyThemeColor(hex) {
 }
 
 function hideFloating() {
-  document.querySelectorAll('.dx-floating-menu').forEach(node => node.remove());
-  if (flyoutNode) { flyoutNode.remove(); flyoutNode = null; }
-  if (tipNode) { tipNode.remove(); tipNode = null; }
   window.MsintXUI?.ClosePopups();
-}
-function openMenu(anchor, items, choose, options = {}) {
-  hideFloating();
-  const r = anchor.getBoundingClientRect();
-  const menu = document.createElement('div');
-  const isCombo = options.alignSelected === true;
-  const selectedIndex = Math.max(0, Math.min(Number(options.selectedIndex) || 0, items.length - 1));
-  menu.className = 'fluent-MenuFlyout dx-floating-menu' + (isCombo ? ' dx-combo-menu' : '');
-  menu.style.position = 'fixed';
-  menu.style.left = Math.max(4, Math.min(r.left, innerWidth - Math.max(r.width, 190))) + 'px';
-  menu.style.minWidth = Math.max(r.width, 160) + 'px';
-  menu.style.top = '0px';
-  if (isCombo) {
-    menu.style.maxWidth = 'calc(100vw - 8px)';
-    menu.style.overflowX = 'hidden';
-    menu.style.animation = 'none';
-  }
-  menu.setAttribute('role', 'listbox');
-  menu.innerHTML = items.map((item, i) => '<div role="option" aria-selected="' + (isCombo && i === selectedIndex) + '" class="fluent-MenuFlyout__item' + (isCombo && i === selectedIndex ? ' dx-combo-menu__selected' : '') + '" data-selected="' + (isCombo && i === selectedIndex) + '" data-menu-choice="' + i + '">' + esc(item) + '</div>').join('');
-  menu.addEventListener('click', e => {
-    const choice = e.target.closest('[data-menu-choice]');
-    if (!choice) return;
-    choose(Number(choice.dataset.menuChoice), items[Number(choice.dataset.menuChoice)]);
-    menu.remove();
-  });
-  document.body.append(menu);
-
-  if (isCombo) {
-    const selected = menu.querySelector('.dx-combo-menu__selected');
-    if (selected && menu.scrollHeight > menu.clientHeight) {
-      menu.scrollTop = Math.max(0, selected.offsetTop - (menu.clientHeight - selected.offsetHeight) / 2);
-    }
-    const menuRect = menu.getBoundingClientRect();
-    const selectedRect = selected?.getBoundingClientRect();
-    const selectedCenter = selectedRect ? selectedRect.top + selectedRect.height / 2 : menuRect.top + menuRect.height / 2;
-    const desiredTop = r.top + r.height / 2 - (selectedCenter - menuRect.top);
-    const top = Math.max(4, Math.min(desiredTop, innerHeight - menuRect.height - 4));
-    menu.style.top = top + 'px';
-
-    const originY = selectedRect ? selectedRect.top + selectedRect.height / 2 - menuRect.top : menuRect.height / 2;
-    menu.style.transformOrigin = 'center ' + originY + 'px';
-    menu.style.transition = 'none';
-    menu.style.transform = 'scaleY(0)';
-    menu.style.opacity = '0';
-    void menu.offsetHeight;
-    requestAnimationFrame(() => {
-      if (!menu.isConnected) return;
-      menu.style.transition = 'transform 180ms cubic-bezier(0.08, 0.72, 0.18, 1), opacity 120ms ease-out';
-      menu.style.transform = 'scaleY(1)';
-      menu.style.opacity = '1';
-    });
-  } else {
-    const menuHeight = Math.min(menu.scrollHeight, 280);
-    menu.style.top = Math.max(4, Math.min(r.bottom + 4, innerHeight - menuHeight - 4)) + 'px';
-  }
 }
 function closeDialog(mask) {
   if (!mask || mask.dataset.closing === 'true') return;
@@ -300,109 +237,6 @@ async function copySource(source, button) {
   button.textContent = language === 'en-US' ? 'Copied' : '已复制';
   setTimeout(() => { if (button.isConnected) button.textContent = previous; }, 1200);
 }
-function openFlyout(anchor, isTip) {
-  hideFloating();
-  const r = anchor.getBoundingClientRect();
-  const node = document.createElement('div');
-  if (isTip) {
-    node.className = 'fluent-TeachingTip';
-    node.innerHTML = '<div class="fluent-TeachingTip__title">Title</div><div class="fluent-TeachingTip__content">This is a teaching tip that guides the user.</div><div class="fluent-TeachingTip__actions"><button class="fluent-Button fluent-PrimaryButton" data-floating-close>Got it</button><button class="fluent-Button" data-floating-close>Close</button></div>';
-    node.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
-    node.style.top = Math.min(r.bottom + 8, innerHeight - 160) + 'px';
-    tipNode = node;
-  } else {
-    node.className = 'fluent-Flyout fluent-Flyout--dropdown';
-    node.innerHTML = '<div class="fluent-Flyout__title">Flyout</div><div class="fluent-Flyout__content">Flyout content goes here.</div>';
-    node.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
-    node.style.top = Math.min(r.bottom + 8, innerHeight - 110) + 'px';
-    flyoutNode = node;
-  }
-  document.body.append(node);
-  requestAnimationFrame(() => node.dataset.show = 'true');
-}
-function formatDate(date) {
-  return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
-}
-function closeCalendarPopup() {
-  const popup = document.querySelector('[data-calendar-popup]');
-  if (!popup) return;
-  if (popup._reposition) {
-    window.removeEventListener('resize', popup._reposition);
-    window.removeEventListener('scroll', popup._reposition, true);
-  }
-  if (popup._anchor) popup._anchor.dataset.open = 'false';
-  popup.remove();
-}
-
-function renderCalendar(anchor) {
-  const wrapper = anchor?.closest('[data-datepicker]');
-  if (!wrapper) return;
-  const y = calendarView.getFullYear(), m = calendarView.getMonth();
-  const firstDay = new Date(y, m, 1).getDay();
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const today = new Date();
-  let cells = '';
-  for (let i = 0; i < firstDay; i++) cells += '<button type="button" class="fluent-CalendarDatePicker__day" data-empty="true" disabled></button>';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const chosen = selectedDate.getFullYear() === y && selectedDate.getMonth() === m && selectedDate.getDate() === d;
-    const isToday = today.getFullYear() === y && today.getMonth() === m && today.getDate() === d;
-    cells += '<button type="button" class="fluent-CalendarDatePicker__day" data-date-day="' + d + '" data-selected="' + chosen + '" data-today="' + isToday + '">' + d + '</button>';
-  }
-  let total = firstDay + daysInMonth;
-  while (total % 7 !== 0) { cells += '<button type="button" class="fluent-CalendarDatePicker__day" data-empty="true" disabled></button>'; total++; }
-
-  closeCalendarPopup();
-  anchor.dataset.open = 'true';
-  const popup = document.createElement('div');
-  popup.className = 'fluent-CalendarDatePicker__popup dx-floating-menu';
-  popup.dataset.calendarPopup = 'true';
-  popup.innerHTML =
-    '<div class="fluent-CalendarDatePicker__header">' +
-      '<div style="display:flex;gap:2px">' +
-        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Previous year' : '上一年') + '" data-cal-nav="-12">«</button>' +
-        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Previous month' : '上一月') + '" data-cal-nav="-1">‹</button>' +
-      '</div>' +
-      '<span class="fluent-CalendarDatePicker__title">' + (language === 'en-US' ? ['January','February','March','April','May','June','July','August','September','October','November','December'][m] + ' ' + y : y + ' 年 ' + (m + 1) + ' 月') + '</span>' +
-      '<div style="display:flex;gap:2px">' +
-        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Next month' : '下一月') + '" data-cal-nav="1">›</button>' +
-        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Next year' : '下一年') + '" data-cal-nav="12">»</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="fluent-CalendarDatePicker__week">' + (language === 'en-US' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['日','一','二','三','四','五','六']).map(x => '<span>' + x + '</span>').join('') + '</div>' +
-    '<div class="fluent-CalendarDatePicker__grid">' + cells + '</div>';
-  document.body.append(popup);
-
-  const place = () => {
-    const r = wrapper.getBoundingClientRect();
-    const h = popup.offsetHeight || 280;
-    const above = r.bottom + h > innerHeight && r.top > h;
-    popup.dataset.above = String(above);
-    popup.style.left = Math.max(4, Math.min(r.left, innerWidth - popup.offsetWidth - 4)) + 'px';
-    popup.style.top = (above ? Math.max(4, r.top - h - 4) : Math.min(r.bottom + 4, innerHeight - h - 4)) + 'px';
-  };
-  place();
-  popup.addEventListener('click', event => {
-    const nav = event.target.closest('[data-cal-nav]');
-    if (nav) {
-      calendarView.setMonth(calendarView.getMonth() + Number(nav.dataset.calNav));
-      renderCalendar(anchor);
-      return;
-    }
-    const day = event.target.closest('[data-date-day]');
-    if (day) {
-      selectedDate = new Date(calendarView.getFullYear(), calendarView.getMonth(), Number(day.dataset.dateDay));
-      wrapper.dataset.date = formatDate(selectedDate);
-      const label = anchor.querySelector('.fluent-CalendarDatePicker__text');
-      if (label) label.textContent = formatDate(selectedDate);
-      closeCalendarPopup();
-    }
-  });
-  const reposition = () => { if (popup.isConnected) place(); };
-  popup._reposition = reposition;
-  popup._anchor = anchor;
-  window.addEventListener('resize', reposition);
-  window.addEventListener('scroll', reposition, true);
-}
 function filterIcons(query) {
   const grid = document.querySelector('[data-icon-grid]');
   if (!grid) return;
@@ -425,13 +259,6 @@ function refreshIconTheme() {
 function iconUrl(name, suffix = theme === 'dark' ? 'white' : 'black') {
   return './src/icons/' + name + '_black.svg';
 }
-
-document.addEventListener('click', event => {
-  if (!flyoutNode && !tipNode) return;
-  if (event.target.closest('.fluent-Flyout, .fluent-TeachingTip')) return;
-  if (event.target.closest('[data-open-flyout], [data-open-tip]')) return;
-  hideFloating();
-});
 
 app.addEventListener('click', event => {
   if (event.target.closest('[data-nav-scrim]')) {
@@ -561,16 +388,9 @@ app.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     closeDialog(document.querySelector('[data-dialog-mask]'));
     hideFloating();
-    document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
   }
 });
 
-document.addEventListener('click', event => {
-  if (!event.target.closest('[data-combo], .dx-floating-menu, [data-datepicker]')) {
-    closeCalendarPopup();
-    document.querySelectorAll('.dx-floating-menu').forEach(x => x.remove());
-  }
-});
 window.addEventListener('resize', () => {
   const narrow = window.innerWidth < 640;
   document.documentElement.dataset.narrowWindow = narrow ? 'true' : 'false';
