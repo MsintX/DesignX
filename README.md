@@ -56,16 +56,20 @@
 ## FAQ
 ### Q：`MsintX.UI.js`是用来干啥的？
 ### A:用于使主要按钮继承Button样式、TextBox自动::after绘制焦点动画等
-<br>
+<br>  
+
 ### Q：扎啤吧那你直接修css不就行了吗
 ### A：还原微软（手动doge
-<br>
+<br>  
+
 ### Q：要是我不引用`MsintX.UI.js`会咋样
 ### A：恭喜您会获得一个私全家UI
-<br>
+<br>  
+
 ### Q：我该如何使用Fluent图标？
 ### A：图标已在`根目录/FluentHTML/icons`内置且为svg格式
-<br>
+<br>  
+
 ### Q：FAQ这就没了？？？
 ### A：别急
 
