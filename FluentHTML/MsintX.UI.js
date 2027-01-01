@@ -195,7 +195,7 @@
             requestAnimationFrame(() => node.dataset.show = "true");
             return node;
         },
-        Close() { closeFloating("flyout"); }
+        Close() { closeFloating("flyout", true); }
     });
 
     const TeachingTip = Object.freeze({
@@ -232,7 +232,7 @@
             requestAnimationFrame(() => node.dataset.show = "true");
             return node;
         },
-        Close() { closeFloating("tip"); }
+        Close() { closeFloating("tip", true); }
     });
 
     const MenuFlyout = Object.freeze({
@@ -273,7 +273,7 @@
             focusable(menu)[0]?.focus();
             return menu;
         },
-        Close() { closeFloating("menu"); }
+        Close() { closeFloating("menu", true); }
     });
 
     const InfoBar = Object.freeze({
