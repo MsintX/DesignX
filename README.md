@@ -30,7 +30,7 @@
   - 进入项目根目录，复制`FluentHTML`文件夹
   - 进入你的html根目录，粘贴  
 现在，打开你的html文件，在`head`内添加以下引用：
-``` JavaScript
+``` html
 <link rel="stylesheet" href="./FluentHTML/fluent/fluent.css">
 <script src="./FluentHTML/fluent-icons.js"></script>
 <script src="./FluentHTML/MsintX.UI.js"></script>
@@ -40,12 +40,12 @@
 ## 用法示例
 ### 主要按钮
 ``` html
-<button class="fluent-PrimaryButton">主要按钮<button>
+<button class="fluent-PrimaryButton">主要按钮</button>
 ```  
 
 ### 次要按钮
 ``` html
-<button class="fluent-Button">次要按钮<button>
+<button class="fluent-Button">次要按钮</button>
 ```  
 
 ### 输入框
