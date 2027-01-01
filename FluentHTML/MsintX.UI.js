@@ -897,7 +897,7 @@
             if (view._fluentItems?.length) {
                 const index = clamp(Number(view.dataset.index) || 0, 0, view._fluentItems.length - 1);
                 view.dataset.index = String(index);
-                if (stage && stage.children.length !== 1) stage.replaceChildren(view._fluentItems[index].cloneNode(true));
+                if (stage) stage.replaceChildren(view._fluentItems[index].cloneNode(true));
                 dots.forEach((dot, dotIndex) => {
                     dot.dataset.index = String(dotIndex);
                     dot.dataset.active = String(dotIndex === index);
