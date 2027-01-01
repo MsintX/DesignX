@@ -1,4 +1,4 @@
-> 此修复日志文件由 AI（ChatGPT-6）编写
+> 此修复日志文件由 AI（ChatGPT-5 Tninking Mini）编写
 
 # 修复 ComboBox 菜单项异常粉色框
 
