@@ -18,12 +18,14 @@
 方式1：
   - 确保计算机安装了git和浏览器
   - 使用`git clone https://github.com/MsintX/FluentWeb.git`克隆此仓库
-  - 使用浏览器打开根目录html  
+  - 使用浏览器打开根目录html
+
 方式2：
   - 确保计算机安装了Python
   - 依旧使用`git clone https://github.com/MsintX/FluentWeb.git`克隆此仓库
   - 打开终端，cd到仓库根目录
-  - 执行`python -m http.server 8080`或`sudo python -m http.server 80 #不推荐`  
+  - 执行`python -m http.server 8080`或`sudo python -m http.server 80 #不推荐`
+
 方式3：
   - 直接访问此项目部署的[Github Pages](https://msintx.github.io/FluentWeb)  
 
