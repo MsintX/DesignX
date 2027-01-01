@@ -421,7 +421,7 @@
     const collect = (root, selector) => {
         const result = [];
         if (root instanceof Element && root.matches(selector)) result.push(root);
-        if (root && root.querySelectorAll) result.push(...$(selector, root));
+        if (root && root.querySelectorAll) result.push(...$$(selector, root));
         return result;
     };
 
