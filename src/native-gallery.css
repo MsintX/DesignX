@@ -36,7 +36,6 @@
 .fluent-SpinBox__btn { width: 24px; flex: 1; border: 1px solid var(--f-border); border-left: 0; background: var(--f-surface); color: var(--f-text); font-size: 9px; cursor: default; }
 .fluent-SpinBox__btn:hover { background: var(--f-hover); }
 .fluent-MenuFlyout--split { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; min-width: 170px; padding: 4px; background: var(--f-surface-2); border: 1px solid var(--f-border); border-radius: 1px; box-shadow: 0 4px 16px #0002; }
-.dx-floating-menu { z-index: 1200; }
 .fluent-Flyout, .fluent-TeachingTip { z-index: 1200; }
 .fluent-ListView__item { cursor: default; }
 .fluent-TreeView__item { cursor: default; }
