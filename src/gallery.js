@@ -136,7 +136,7 @@ function viewPage() {
 
 function dialogPage() {
   return page('Dialogs', 'react-fluent — 对话框 / 浮层 / 引导提示',
-    section('MessageBox', [example('A message dialog with mask', '<button class="f-btn" data-open-dialog>Open dialog</button>', '<MessageBox open={open} title="Title" content="This is a message dialog" />')]) +
+    section('MessageBox', [example('A message dialog with mask', '<button class="f-btn" data-open-dialog>Open dialog</button>', '<ContentDialog open={open} title="Title" content="This is a message dialog" />')]) +
     section('Flyout', [example('Shows contextual information and enables user interaction', '<span data-flyout-anchor><button class="f-btn" data-open-flyout>Show flyout</button></span>', '<Flyout open={show} type="dropdown">Flyout content</Flyout>')]) +
     section('TeachingTip', [example('A content-rich flyout for guiding users', '<span data-tip-anchor><button class="f-btn" data-open-tip>Show teaching tip</button></span>', '<TeachingTip title="Title" content="Helpful guidance message." />')])
   );
