@@ -30,8 +30,6 @@
 .fluent-Slider { max-width: 100%; }
 .fluent-Slider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 24px; opacity: 0; margin: 0; cursor: pointer; }
 .fluent-Slider__handle { pointer-events: none; }
-.fluent-HyperlinkLabel { color: var(--theme-primary); text-decoration: none; cursor: pointer; }
-.fluent-HyperlinkLabel:hover { text-decoration: underline; }
 .fluent-SpinBox { display: flex; align-items: stretch; width: 150px; }
 .fluent-SpinBox > .fluent-TextBox { min-width: 0; flex: 1; }
 .fluent-SpinBox__btns { display: flex; flex-direction: column; }
