@@ -274,11 +274,42 @@
         }
     });
 
+    function wireToolTip(anchor) {
+        if (!isElement(anchor) || anchor._fluentToolTipBound) return;
+        let tip = $(".fluent-ToolTip", anchor);
+        if (!tip) {
+            tip = make("span", "fluent-ToolTip", anchor.dataset.tooltip || "");
+            anchor.append(tip);
+        }
+        if (!tip.id) tip.id = "fluent-tooltip-" + (++state.ids);
+        anchor.setAttribute("aria-describedby", tip.id);
+        anchor._fluentToolTipBound = true;
+        let timer = 0;
+        const show = () => {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+                anchor.dataset.tipShow = "true";
+                anchor.classList.add("is-hover");
+            }, 300);
+        };
+        const hide = () => {
+            window.clearTimeout(timer);
+            anchor.dataset.tipShow = "false";
+            anchor.classList.remove("is-hover");
+        };
+        anchor.addEventListener("mouseenter", show);
+        anchor.addEventListener("mouseleave", hide);
+        anchor.addEventListener("focusin", show);
+        anchor.addEventListener("focusout", hide);
+    }
+
     const ToolTip = Object.freeze({
         Attach(element, text) {
-            if (!isElement(element)) return;
+            if (!isElement(element)) throw new TypeError("ToolTip.Attach requires an element.");
+            element.classList.add("fluent-ToolTip-anchor");
             element.dataset.tooltip = String(text ?? "");
-            element.setAttribute("aria-label", element.getAttribute("aria-label") || String(text ?? ""));
+            wireToolTip(element);
+            return element;
         }
     });
 
@@ -397,7 +428,7 @@
         if (root.matches?.(".fluent-TextBox")) inputs.push(root);
         inputs.push(...$$(".fluent-TextBox", root));
         for (const input of inputs) {
-            if (input.parentElement?.classList.contains("fluent-TextBox-wrap")) continue;
+            if (input.parentElement?.classList.contains("fluent-TextBox-wrap") || input.classList.contains("fluent-ComboBox__input")) continue;
             if (!input.parentNode) continue;
             const wrapper = make("div", "fluent-TextBox-wrap");
             input.parentNode.insertBefore(wrapper, input);
@@ -798,8 +829,9 @@
         });
         collect(root, ".fluent-ToolTip").forEach(tip => {
             const anchor = tip.parentElement;
-            if (anchor && !anchor.classList.contains("fluent-ToolTip-anchor")) anchor.classList.add("fluent-ToolTip-anchor");
+            if (anchor) wireToolTip(anchor);
         });
+        collect(root, ".fluent-ToolTip-anchor").forEach(wireToolTip);
     }
 
     const API = Object.freeze({
