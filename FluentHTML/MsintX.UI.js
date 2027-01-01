@@ -85,7 +85,10 @@
                     document.removeEventListener("keydown", onKey);
                     window.setTimeout(() => {
                         mask.remove();
-                        if (state.dialog === mask) state.dialog = null;
+                        if (state.dialog === mask) {
+                            state.dialog = null;
+                            state.dialogFinish = null;
+                        }
                         if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus();
                         resolve(result);
                     }, 110);
@@ -120,6 +123,7 @@
                 document.addEventListener("keydown", onKey);
                 (document.body || document.documentElement).append(mask);
                 state.dialog = mask;
+                state.dialogFinish = finish;
                 requestAnimationFrame(() => {
                     if (!mask.isConnected || closed) return;
                     mask.classList.add("fluent-DialogMask--enter");
@@ -129,11 +133,8 @@
             });
         },
         Close(result = null) {
-            const mask = state.dialog;
-            if (!mask) return false;
-            const button = $("button", mask);
-            if (button) button.click();
-            else mask.remove();
+            if (!state.dialog || !state.dialogFinish) return false;
+            state.dialogFinish(result);
             return true;
         }
     });
@@ -281,6 +282,111 @@
         }
     });
 
+
+    // Map the Gallery's historical f-* markup to the public FluentHTML control classes.
+    const legacyClassMap = Object.freeze({
+        "f-btn": "fluent-Button",
+        "f-btn--primary": "fluent-PrimaryButton",
+        "f-btn--transparent": "fluent-TransparentButton",
+        "f-btn--hyperlink": "fluent-HyperlinkButton",
+        "f-btn--tool": "fluent-ToolButton",
+        "f-btn--toggle": "fluent-ToggleButton",
+        "f-btn--pill": "fluent-PillButton",
+        "f-combo": "fluent-ComboBox",
+        "f-combo__chevron": "fluent-ComboBox__chevron",
+        "f-combo__input": "fluent-ComboBox__input",
+        "f-checkbox": "fluent-CheckBox",
+        "f-checkbox__box": "fluent-CheckBox__box",
+        "f-checkbox__dash": "fluent-CheckBox__dash",
+        "f-radio": "fluent-RadioButton",
+        "f-radio__indicator": "fluent-RadioButton__indicator",
+        "f-slider": "fluent-Slider",
+        "f-slider__groove": "fluent-Slider__groove",
+        "f-slider__passed": "fluent-Slider__passed",
+        "f-slider__handle": "fluent-Slider__handle",
+        "f-switch": "fluent-ToggleSwitch",
+        "f-switch__indicator": "fluent-ToggleSwitch__indicator",
+        "f-switch__slider": "fluent-ToggleSwitch__slider",
+        "f-datepicker": "fluent-CalendarDatePicker",
+        "f-datepicker__field": "fluent-CalendarDatePicker__field",
+        "f-datepicker__text": "fluent-CalendarDatePicker__text",
+        "f-lineedit-wrap": "fluent-TextBox-wrap",
+        "f-lineedit-wrap--password": "fluent-TextBox-wrap--password",
+        "f-lineedit": "fluent-TextBox",
+        "f-lineedit__toggle": "fluent-TextBox__toggle",
+        "f-combo__input": "fluent-ComboBox__input",
+        "f-textedit": "fluent-TextArea",
+        "f-spinbox": "fluent-SpinBox",
+        "f-spinbox__btn": "fluent-SpinBox__btn",
+        "f-pivot": "fluent-Pivot",
+        "f-pivot__indicator": "fluent-Pivot__indicator",
+        "f-pivot__item": "fluent-Pivot__item",
+        "f-segmented": "fluent-SegmentedControl",
+        "f-segmented__pill": "fluent-SegmentedControl__pill",
+        "f-segmented__item": "fluent-SegmentedControl__item",
+        "f-breadcrumb": "fluent-Breadcrumb",
+        "f-breadcrumb__item": "fluent-Breadcrumb__item",
+        "f-breadcrumb__sep": "fluent-Breadcrumb__sep",
+        "f-tabview": "fluent-TabView",
+        "f-tabview__tabs": "fluent-TabView__tabs",
+        "f-tabview__tab": "fluent-TabView__tab",
+        "f-tabview__body": "fluent-TabView__body",
+        "f-card": "fluent-Card",
+        "f-card--clickable": "fluent-Card--clickable",
+        "f-card--elevated": "fluent-Card--elevated",
+        "f-card__header": "fluent-Card__header",
+        "f-card__body": "fluent-Card__body",
+        "f-listview": "fluent-ListView",
+        "f-listview__item": "fluent-ListView__item",
+        "f-listview__icon": "fluent-ListView__icon",
+        "f-listview__text": "fluent-ListView__text",
+        "f-listview__title": "fluent-ListView__title",
+        "f-listview__sub": "fluent-ListView__sub",
+        "f-tableview": "fluent-TableView",
+        "f-tree": "fluent-TreeView",
+        "f-tree__item": "fluent-TreeView__item",
+        "f-tree__caret": "fluent-TreeView__caret",
+        "f-tree__title": "fluent-TreeView__title",
+        "f-flipview": "fluent-FlipView",
+        "f-flipview__stage": "fluent-FlipView__stage",
+        "f-flipview__nav": "fluent-FlipView__nav",
+        "f-flipview__nav--prev": "fluent-FlipView__nav--prev",
+        "f-flipview__nav--next": "fluent-FlipView__nav--next",
+        "f-flipview__dots": "fluent-FlipView__dots",
+        "f-flipview__dot": "fluent-FlipView__dot",
+        "f-imagelabel": "fluent-ImageLabel",
+        "f-imagelabel__ph": "fluent-ImageLabel__ph",
+        "f-infobar": "fluent-InfoBar",
+        "f-infobar__title": "fluent-InfoBar__title",
+        "f-infobar__content": "fluent-InfoBar__content",
+        "f-infobar__close": "fluent-InfoBar__close",
+        "f-tooltip-anchor": "fluent-ToolTip-anchor",
+        "f-tooltip": "fluent-ToolTip",
+        "f-progress": "fluent-ProgressBar",
+        "f-progress__track": "fluent-ProgressBar__track",
+        "f-progress__bar": "fluent-ProgressBar__bar",
+        "f-hyperlink-label": "fluent-HyperlinkLabel",
+        "f-badge": "fluent-InfoBadge"
+    });
+
+    function normalizeLegacyMarkup(root) {
+        const elements = [];
+        if (root instanceof Element) elements.push(root);
+        if (root && root.querySelectorAll) elements.push(...root.querySelectorAll("[class]"));
+        for (const element of elements) {
+            for (const [legacy, canonical] of Object.entries(legacyClassMap)) {
+                if (element.classList.contains(legacy)) element.classList.add(canonical);
+            }
+        }
+    }
+
+    const collect = (root, selector) => {
+        const result = [];
+        if (root instanceof Element && root.matches(selector)) result.push(root);
+        if (root && root.querySelectorAll) result.push(...$(selector, root));
+        return result;
+    };
+
     function ensureButtonInheritance(root) {
         if (root.matches?.(".fluent-PrimaryButton")) root.classList.add("fluent-Button");
         $$(".fluent-PrimaryButton", root).forEach(element => element.classList.add("fluent-Button"));
@@ -300,9 +406,7 @@
     }
 
     function initProgress(root) {
-        const bars = [];
-        if (root.matches?.(".fluent-ProgressBar")) bars.push(root);
-        bars.push(...$$( ".fluent-ProgressBar", root));
+        const bars = collect(root, ".fluent-ProgressBar");
         for (const bar of bars) {
             const value = Number(bar.dataset.value);
             if (Number.isFinite(value)) {
@@ -316,11 +420,16 @@
 
     function process(root) {
         if (!isElement(root)) return;
+        normalizeLegacyMarkup(root);
         ensureButtonInheritance(root);
         ensureTextBox(root);
         initProgress(root);
-        $$(".fluent-ToggleSwitch,.fluent-CheckBox,.fluent-RadioButton,.fluent-ToggleButton,.fluent-PillButton", root).forEach(control => {
-            if (control.hasAttribute("data-checked")) control.setAttribute("aria-checked", control.dataset.checked === "true" ? "true" : "false");
+        collect(root, ".fluent-ToggleSwitch,.fluent-CheckBox,.fluent-RadioButton,.fluent-ToggleButton,.fluent-PillButton").forEach(control => {
+            if (control.hasAttribute("data-checked")) {
+                const checked = control.dataset.checked === "true";
+                control.setAttribute("aria-checked", control.dataset.partial === "true" ? "mixed" : String(checked));
+                if (control.matches(".fluent-ToggleButton,.fluent-PillButton")) control.setAttribute("aria-pressed", String(checked));
+            }
         });
     }
 
@@ -481,10 +590,19 @@
 
         const checkbox = target.closest(".fluent-CheckBox");
         if (checkbox && !isDisabled(checkbox)) {
-            const next = checkbox.dataset.checked !== "true";
-            checkbox.dataset.checked = String(next);
-            checkbox.setAttribute("aria-checked", String(next));
-            emit(checkbox, "change", { checked: next });
+            let next = checkbox.dataset.checked === "true" ? 1 : checkbox.dataset.partial === "true" ? 2 : 0;
+            next = checkbox.hasAttribute("data-tristate") ? (next + 1) % 3 : (next === 1 ? 0 : 1);
+            checkbox.dataset.checked = String(next === 1);
+            checkbox.dataset.partial = String(next === 2);
+            checkbox.setAttribute("aria-checked", next === 2 ? "mixed" : String(next === 1));
+            const box = $(".fluent-CheckBox__box", checkbox);
+            if (box) {
+                if (next === 1) box.innerHTML = '<svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true"><path d="m2 6.5 3 3 6-6" fill="none" stroke="white" stroke-width="1.5"/></svg>';
+                else if (next === 2) box.innerHTML = '<span class="fluent-CheckBox__dash" aria-hidden="true"></span>';
+                else box.replaceChildren();
+            }
+            emit(checkbox, "fluent-change", { checked: next === 1, indeterminate: next === 2 });
+            emit(checkbox, "change", { checked: next === 1, indeterminate: next === 2 });
             return;
         }
 
@@ -619,9 +737,9 @@
             return;
         }
 
-        if (state.menu && !state.menu.contains(target) && !target.closest(".fluent-ComboBox")) closeFloating("menu");
-        if (state.flyout && !state.flyout.contains(target) && target !== state.flyout._anchor) closeFloating("flyout");
-        if (state.tip && !state.tip.contains(target) && target !== state.tip._anchor) closeFloating("tip");
+        if (state.menu && !state.menu.contains(target) && !state.menu._anchor?.contains(target)) closeFloating("menu");
+        if (state.flyout && !state.flyout.contains(target) && !state.flyout._anchor?.contains(target)) closeFloating("flyout");
+        if (state.tip && !state.tip.contains(target) && !state.tip._anchor?.contains(target)) closeFloating("tip");
         if (state.calendar && !state.calendar.contains(target) && !target.closest(".fluent-CalendarDatePicker")) closeCalendar();
     }
 
@@ -661,22 +779,24 @@
 
     function init(root = document) {
         if (root instanceof Element) process(root);
-        $$(".fluent-Slider", root).forEach(slider => {
+        collect(root, ".fluent-Slider").forEach(slider => {
             const input = $("input[type='range']", slider);
             if (input) input.dispatchEvent(new Event("input", { bubbles: false }));
         });
-        $$(".fluent-TabView", root).forEach(view => {
+        collect(root, ".fluent-TabView").forEach(view => {
             const tabs = $$(".fluent-TabView__tab", view);
             if (tabs.length && !tabs.some(tab => tab.dataset.active === "true")) activateTab(tabs[0]);
         });
-        $$(".fluent-FlipView", root).forEach(view => {
+        collect(root, ".fluent-FlipView").forEach(view => {
             const dots = $$(".fluent-FlipView__dot", view);
             if (dots.length) {
                 view.dataset.index = view.dataset.index || "0";
                 dots.forEach((dot, index) => dot.dataset.index = String(index));
+                const stage = $(".fluent-FlipView__stage", view);
+                if (!view._fluentItems && stage) view._fluentItems = Array.from(stage.childNodes).map(node => node.cloneNode(true));
             }
         });
-        $$(".fluent-ToolTip", root).forEach(tip => {
+        collect(root, ".fluent-ToolTip").forEach(tip => {
             const anchor = tip.parentElement;
             if (anchor && !anchor.classList.contains("fluent-ToolTip-anchor")) anchor.classList.add("fluent-ToolTip-anchor");
         });
