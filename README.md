@@ -15,10 +15,10 @@
 - 图标：Fluent Icons 图标库
 
 ## 截图预览
-![basic input](/src/readme/basicinput.png){#basic}  
+![basic input](/src/readme/basicinput.png)  
 基础输入
   
-![content dialog](/src/readme/contentdialog.png){#cdialog}  
+![content dialog](/src/readme/contentdialog.png)  
 打开Content Dialog  
   
 ## 本地预览
