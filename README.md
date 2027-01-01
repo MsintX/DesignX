@@ -16,10 +16,10 @@
 
 ## 截图预览
 ![basic input](/src/readme/basicinput.png)  
-基础输入
-  
+<div align="center">基础输入</div>
+<hr>
 ![content dialog](/src/readme/contentdialog.png)  
-打开Content Dialog  
+<div align="center">打开Content Dialog</div>
   
 ## 本地预览
 方式1：
