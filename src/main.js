@@ -381,10 +381,6 @@ app.addEventListener('submit', event => {
 });
 
 app.addEventListener('keydown', event => {
-  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-switch]')) {
-    event.preventDefault();
-    event.target.click();
-  }
   if (event.key === 'Escape') {
     closeDialog(document.querySelector('[data-dialog-mask]'));
     hideFloating();
