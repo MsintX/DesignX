@@ -425,6 +425,13 @@ function iconUrl(name, suffix = theme === 'dark' ? 'white' : 'black') {
   return './src/icons/' + name + '_black.svg';
 }
 
+document.addEventListener('click', event => {
+  if (!flyoutNode && !tipNode) return;
+  if (event.target.closest('.f-flyout, .f-teachingtip')) return;
+  if (event.target.closest('[data-open-flyout], [data-open-tip]')) return;
+  hideFloating();
+});
+
 app.addEventListener('click', event => {
   if (event.target.closest('[data-nav-scrim]')) {
     const nav = document.querySelector('.f-nav');
