@@ -96,9 +96,9 @@ function renderCurrentPage() {
 }
 
 function positionPivotIndicator() {
-  document.querySelectorAll('.f-pivot').forEach(parent => {
-    const active = parent.querySelector('.f-pivot__item[data-selected="true"]') || parent.querySelector('.f-pivot__item');
-    const indicator = parent.querySelector('.f-pivot__indicator');
+  document.querySelectorAll('.fluent-Pivot').forEach(parent => {
+    const active = parent.querySelector('.fluent-Pivot__item[data-selected="true"]') || parent.querySelector('.fluent-Pivot__item');
+    const indicator = parent.querySelector('.fluent-Pivot__indicator');
     if (active && indicator) {
       indicator.style.transform = 'translateX(' + (active.offsetLeft + active.offsetWidth / 2 - 8) + 'px)';
       indicator.style.width = '16px';
@@ -253,7 +253,7 @@ function openDialog(options = {}) {
   if (document.querySelector('[data-dialog-mask]')) return;
   const title = options.title || 'Title';
   const content = options.content || 'This is a message dialog with a mask overlay.';
-  const buttons = options.buttons || '<button class="f-btn" data-close-dialog>Cancel</button><button class="f-btn f-btn--primary" data-close-dialog>OK</button>';
+  const buttons = options.buttons || '<button class="fluent-Button" data-close-dialog>Cancel</button><button class="fluent-Button fluent-PrimaryButton" data-close-dialog>OK</button>';
   const mask = document.createElement('div');
   mask.className = 'f-dialog-mask';
   mask.dataset.dialogMask = 'true';
@@ -281,7 +281,7 @@ function openSourceDialog(title, source) {
     title: title + (language === 'en-US' ? ' Source code' : ' 源代码'),
     content: '<pre class="dx-code-view"><code>' + highlightSource(source) + '</code></pre>',
     source,
-    buttons: '<button class="f-btn f-btn--primary" data-copy-source>' + (language === 'en-US' ? 'Copy source code' : '复制源代码') + '</button><button class="f-btn" data-close-dialog>' + (language === 'en-US' ? 'Close' : '关闭') + '</button>'
+    buttons: '<button class="fluent-Button fluent-PrimaryButton" data-copy-source>' + (language === 'en-US' ? 'Copy source code' : '复制源代码') + '</button><button class="fluent-Button" data-close-dialog>' + (language === 'en-US' ? 'Close' : '关闭') + '</button>'
   });
 }
 async function copySource(source, button) {
@@ -306,7 +306,7 @@ function openFlyout(anchor, isTip) {
   const node = document.createElement('div');
   if (isTip) {
     node.className = 'f-teachingtip';
-    node.innerHTML = '<div class="f-teachingtip__title">Title</div><div class="f-teachingtip__content">This is a teaching tip that guides the user.</div><div class="f-teachingtip__actions"><button class="f-btn f-btn--primary" data-floating-close>Got it</button><button class="f-btn" data-floating-close>Close</button></div>';
+    node.innerHTML = '<div class="f-teachingtip__title">Title</div><div class="f-teachingtip__content">This is a teaching tip that guides the user.</div><div class="f-teachingtip__actions"><button class="fluent-Button fluent-PrimaryButton" data-floating-close>Got it</button><button class="fluent-Button" data-floating-close>Close</button></div>';
     node.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
     node.style.top = Math.min(r.bottom + 8, innerHeight - 160) + 'px';
     tipNode = node;
@@ -342,34 +342,34 @@ function renderCalendar(anchor) {
   const daysInMonth = new Date(y, m + 1, 0).getDate();
   const today = new Date();
   let cells = '';
-  for (let i = 0; i < firstDay; i++) cells += '<button type="button" class="f-datepicker__day" data-empty="true" disabled></button>';
+  for (let i = 0; i < firstDay; i++) cells += '<button type="button" class="fluent-CalendarDatePicker__day" data-empty="true" disabled></button>';
   for (let d = 1; d <= daysInMonth; d++) {
     const chosen = selectedDate.getFullYear() === y && selectedDate.getMonth() === m && selectedDate.getDate() === d;
     const isToday = today.getFullYear() === y && today.getMonth() === m && today.getDate() === d;
-    cells += '<button type="button" class="f-datepicker__day" data-date-day="' + d + '" data-selected="' + chosen + '" data-today="' + isToday + '">' + d + '</button>';
+    cells += '<button type="button" class="fluent-CalendarDatePicker__day" data-date-day="' + d + '" data-selected="' + chosen + '" data-today="' + isToday + '">' + d + '</button>';
   }
   let total = firstDay + daysInMonth;
-  while (total % 7 !== 0) { cells += '<button type="button" class="f-datepicker__day" data-empty="true" disabled></button>'; total++; }
+  while (total % 7 !== 0) { cells += '<button type="button" class="fluent-CalendarDatePicker__day" data-empty="true" disabled></button>'; total++; }
 
   closeCalendarPopup();
   anchor.dataset.open = 'true';
   const popup = document.createElement('div');
-  popup.className = 'f-datepicker__popup dx-floating-menu';
+  popup.className = 'fluent-CalendarDatePicker__popup dx-floating-menu';
   popup.dataset.calendarPopup = 'true';
   popup.innerHTML =
-    '<div class="f-datepicker__header">' +
+    '<div class="fluent-CalendarDatePicker__header">' +
       '<div style="display:flex;gap:2px">' +
-        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Previous year' : '上一年') + '" data-cal-nav="-12">«</button>' +
-        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Previous month' : '上一月') + '" data-cal-nav="-1">‹</button>' +
+        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Previous year' : '上一年') + '" data-cal-nav="-12">«</button>' +
+        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Previous month' : '上一月') + '" data-cal-nav="-1">‹</button>' +
       '</div>' +
-      '<span class="f-datepicker__title">' + (language === 'en-US' ? ['January','February','March','April','May','June','July','August','September','October','November','December'][m] + ' ' + y : y + ' 年 ' + (m + 1) + ' 月') + '</span>' +
+      '<span class="fluent-CalendarDatePicker__title">' + (language === 'en-US' ? ['January','February','March','April','May','June','July','August','September','October','November','December'][m] + ' ' + y : y + ' 年 ' + (m + 1) + ' 月') + '</span>' +
       '<div style="display:flex;gap:2px">' +
-        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Next month' : '下一月') + '" data-cal-nav="1">›</button>' +
-        '<button type="button" class="f-datepicker__nav" title="' + (language === 'en-US' ? 'Next year' : '下一年') + '" data-cal-nav="12">»</button>' +
+        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Next month' : '下一月') + '" data-cal-nav="1">›</button>' +
+        '<button type="button" class="fluent-CalendarDatePicker__nav" title="' + (language === 'en-US' ? 'Next year' : '下一年') + '" data-cal-nav="12">»</button>' +
       '</div>' +
     '</div>' +
-    '<div class="f-datepicker__week">' + (language === 'en-US' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['日','一','二','三','四','五','六']).map(x => '<span>' + x + '</span>').join('') + '</div>' +
-    '<div class="f-datepicker__grid">' + cells + '</div>';
+    '<div class="fluent-CalendarDatePicker__week">' + (language === 'en-US' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['日','一','二','三','四','五','六']).map(x => '<span>' + x + '</span>').join('') + '</div>' +
+    '<div class="fluent-CalendarDatePicker__grid">' + cells + '</div>';
   document.body.append(popup);
 
   const place = () => {
@@ -392,7 +392,7 @@ function renderCalendar(anchor) {
     if (day) {
       selectedDate = new Date(calendarView.getFullYear(), calendarView.getMonth(), Number(day.dataset.dateDay));
       wrapper.dataset.date = formatDate(selectedDate);
-      const label = anchor.querySelector('.f-datepicker__text');
+      const label = anchor.querySelector('.fluent-CalendarDatePicker__text');
       if (label) label.textContent = formatDate(selectedDate);
       closeCalendarPopup();
     }
@@ -525,7 +525,7 @@ app.addEventListener('change', event => {
   const target = event.target;
   const combo = target.closest?.('[data-combo]');
   if (combo) {
-    const value = event.detail?.value ?? combo.querySelector('input')?.value ?? combo.querySelector('span:not(.f-combo__chevron)')?.textContent ?? '';
+    const value = event.detail?.value ?? combo.querySelector('input')?.value ?? combo.querySelector('span:not(.fluent-ComboBox__chevron)')?.textContent ?? '';
     const index = Number(event.detail?.index ?? combo.dataset.selectedIndex ?? 0);
     if (combo.hasAttribute('data-theme-color')) {
       const colors = (combo.dataset.colors || '').split('|');
