@@ -1185,7 +1185,10 @@
                 record.addedNodes.forEach(node => {
                     if (node instanceof Element) init(node);
                 });
-                if (record.type === "attributes" && record.target instanceof Element) process(record.target);
+                if (record.type === "attributes" && record.target instanceof Element) {
+                    const container = record.target.closest(".fluent-ComboBox,.fluent-Slider,.fluent-SpinBox,.fluent-CalendarDatePicker,.fluent-ProgressBar,.fluent-TabView,.fluent-Pivot,.fluent-SegmentedControl,.fluent-Breadcrumb,.fluent-ListView,.fluent-TreeView,.fluent-FlipView,.fluent-ToolTip-anchor") || record.target;
+                    init(container);
+                }
             }
         });
         state.observer.observe(document.body, {
