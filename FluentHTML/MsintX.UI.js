@@ -698,6 +698,7 @@
         const pivotItem = target.closest(".fluent-Pivot__item");
         if (pivotItem) {
             const root = pivotItem.closest(".fluent-Pivot");
+            if (!root) return;
             $$(".fluent-Pivot__item", root).forEach(item => {
                 const selected = item === pivotItem;
                 item.dataset.selected = String(selected);
@@ -716,6 +717,7 @@
         const segment = target.closest(".fluent-SegmentedControl__item");
         if (segment) {
             const root = segment.closest(".fluent-SegmentedControl");
+            if (!root) return;
             const items = $$(".fluent-SegmentedControl__item", root);
             items.forEach(item => {
                 const selected = item === segment;
@@ -738,6 +740,7 @@
         const breadcrumb = target.closest(".fluent-Breadcrumb__item");
         if (breadcrumb) {
             const root = breadcrumb.closest(".fluent-Breadcrumb");
+            if (!root) return;
             $$(".fluent-Breadcrumb__item", root).forEach(item => {
                 item.dataset.last = String(item === breadcrumb);
                 if (item === breadcrumb) item.setAttribute("aria-current", "page");
@@ -773,6 +776,7 @@
                 treeItem.setAttribute("aria-expanded", String(!childGroup.hidden));
             }
             const root = treeItem.closest(".fluent-TreeView");
+            if (!root) return;
             $$(".fluent-TreeView__item", root).forEach(item => {
                 const selected = item === treeItem;
                 item.dataset.selected = String(selected);
@@ -867,6 +871,7 @@
         }
         if (target.matches?.(".fluent-TreeView__item")) {
             const tree = target.closest(".fluent-TreeView");
+            if (!tree) return;
             const caret = $(".fluent-TreeView__caret", target);
             const group = target.nextElementSibling;
             if (event.key === " " || event.key === "Enter") {
@@ -903,7 +908,9 @@
             }
         }
         if (target.matches?.(".fluent-ListView__item") && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
-            const items = $$(".fluent-ListView__item", target.closest(".fluent-ListView")).filter(item => !isDisabled(item));
+            const root = target.closest(".fluent-ListView");
+            if (!root) return;
+            const items = $$(".fluent-ListView__item", root).filter(item => !isDisabled(item));
             const index = items.indexOf(target);
             const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : Math.max(0, Math.min(items.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
             if (items[nextIndex]) {
@@ -918,6 +925,7 @@
         if (target.matches?.(".fluent-Pivot__item,.fluent-SegmentedControl__item") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
             const pivot = target.matches(".fluent-Pivot__item");
             const root = target.closest(pivot ? ".fluent-Pivot" : ".fluent-SegmentedControl");
+            if (!root) return;
             const selector = pivot ? ".fluent-Pivot__item" : ".fluent-SegmentedControl__item";
             const items = $$(selector, root);
             const index = items.indexOf(target);
@@ -933,7 +941,9 @@
             target.click();
         }
         if (target.matches?.(".fluent-TabView__tab") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
-            const tabs = $$(".fluent-TabView__tab", target.closest(".fluent-TabView"));
+            const root = target.closest(".fluent-TabView");
+            if (!root) return;
+            const tabs = $$(".fluent-TabView__tab", root);
             const index = tabs.indexOf(target);
             const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
             next.focus(); activateTab(next);
