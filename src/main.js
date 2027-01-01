@@ -162,6 +162,7 @@ function hideFloating() {
   document.querySelectorAll('.dx-floating-menu').forEach(node => node.remove());
   if (flyoutNode) { flyoutNode.remove(); flyoutNode = null; }
   if (tipNode) { tipNode.remove(); tipNode = null; }
+  window.MsintXUI?.ClosePopups();
 }
 function openMenu(anchor, items, choose, options = {}) {
   hideFloating();
@@ -462,79 +463,6 @@ app.addEventListener('click', event => {
     return;
   }
 
-  const toggle = event.target.closest('[data-toggle]');
-  if (toggle) {
-    const checked = toggle.dataset.checked !== 'true';
-    toggle.dataset.checked = String(checked);
-    toggle.setAttribute('aria-pressed', String(checked));
-  }
-
-  const checkbox = event.target.closest('[data-checkbox]');
-  if (checkbox) {
-    let state = checkbox.dataset.checked === 'true' ? 1 : 0;
-    state = checkbox.hasAttribute('data-tristate') ? (state + 1) % 3 : 1 - state;
-    checkbox.dataset.checked = String(state === 1);
-    const box = checkbox.querySelector('.f-checkbox__box');
-    if (box) box.innerHTML = state === 1 ? '<svg viewBox="0 0 13 13" width="13" height="13"><path d="m2 6.5 3 3 6-6" fill="none" stroke="white" stroke-width="1.5"/></svg>' : state === 2 ? '<span class="f-checkbox__dash"></span>' : '';
-    checkbox.setAttribute('aria-checked', state === 2 ? 'mixed' : String(state === 1));
-  }
-
-  const radio = event.target.closest('[data-radio]');
-  if (radio) {
-    app.querySelectorAll('[data-radio][data-group="' + radio.dataset.group + '"]').forEach(item => {
-      item.dataset.checked = String(item === radio);
-      item.setAttribute('aria-checked', String(item === radio));
-    });
-  }
-
-  const sw = event.target.closest('[data-switch]');
-  if (sw) {
-    const checked = sw.dataset.checked !== 'true';
-    sw.dataset.checked = String(checked);
-    sw.setAttribute('aria-checked', String(checked));
-    if (sw.dataset.setting === 'mica') {
-      micaEnabled = checked;
-      applyMica();
-      saveSettings();
-    }
-  }
-
-  const combo = event.target.closest('[data-combo]');
-  if (combo && !event.target.closest('input')) {
-    const items = (combo.dataset.items || '').split('|');
-    const input = combo.querySelector('input');
-    const currentValue = input ? input.value : combo.querySelector('span:not(.f-combo__chevron)')?.textContent || '';
-    const selectedIndex = Math.max(0, items.indexOf(currentValue));
-    openMenu(combo, items, (index, value) => {
-      if (input) input.value = value;
-      else combo.querySelector('span:not(.f-combo__chevron)').textContent = value;
-      combo.dataset.selectedIndex = index;
-      if (combo.hasAttribute('data-theme-color')) {
-        const colors = (combo.dataset.colors || '').split('|');
-        if (colors[index]) applyThemeColor(colors[index]);
-      }
-      if (combo.hasAttribute('data-language')) {
-        language = value === 'English(US)' ? 'en-US' : 'zh-CN';
-        saveSettings();
-        renderCurrentPage();
-      }
-    }, { alignSelected: true, selectedIndex });
-  }
-
-  const dateOpen = event.target.closest('.f-datepicker__field');
-  if (dateOpen) {
-    const existing = document.querySelector('[data-calendar-popup]');
-    if (existing) {
-      closeCalendarPopup();
-      return;
-    }
-    const wrapper = dateOpen.closest('[data-datepicker]');
-    selectedDate = wrapper.dataset.date ? new Date(wrapper.dataset.date + 'T00:00:00') : selectedDate;
-    calendarView = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
-    dateOpen.dataset.open = 'true';
-    renderCalendar(dateOpen);
-  }
-
   const sourceButton = event.target.closest('[data-source-code]');
   if (sourceButton) {
     openSourceDialog(sourceButton.dataset.sourceTitle || '', sourceButton.dataset.sourceCode || '');
@@ -546,87 +474,19 @@ app.addEventListener('click', event => {
     copySource(mask?.dataset.sourceCode || '', copyButton);
     return;
   }
-  if (event.target.closest('[data-open-dialog]')) openDialog();
-  if (event.target.closest('[data-open-flyout]')) openFlyout(event.target.closest('[data-open-flyout]'), false);
-  if (event.target.closest('[data-open-tip]')) openFlyout(event.target.closest('[data-open-tip]'), true);
-  if (event.target.closest('[data-floating-close], .f-teachingtip__close')) hideFloating();
-
-  const closeBar = event.target.closest('[data-infobar-close]');
-  if (closeBar) {
-    const bar = closeBar.closest('.f-infobar');
-    bar.classList.add('f-infobar--leave');
-    setTimeout(() => bar.remove(), 220);
+  if (event.target.closest('[data-open-dialog]')) {
+    ContentDialog.Show('This is a message dialog with a mask overlay.', 'Title', OKCancel);
+    return;
   }
-
-  const passwordToggle = event.target.closest('[data-password-toggle]');
-  if (passwordToggle) {
-    const input = passwordToggle.parentElement.querySelector('input');
-    input.type = input.type === 'password' ? 'text' : 'password';
-    passwordToggle.setAttribute('aria-label', input.type === 'password' ? 'Show password' : 'Hide password');
+  const flyoutButton = event.target.closest('[data-open-flyout]');
+  if (flyoutButton) {
+    Flyout.Show(flyoutButton, 'Flyout content');
+    return;
   }
-
-  const spin = event.target.closest('[data-spin]');
-  if (spin) {
-    const input = spin.closest('.f-spinbox').querySelector('input');
-    input.value = String(Math.max(Number(input.min || -9999), Math.min(Number(input.max || 9999), Number(input.value || 0) + Number(spin.dataset.spin))));
-  }
-
-  const pivotItem = event.target.closest('.f-pivot__item');
-  if (pivotItem) {
-    const parent = pivotItem.parentElement;
-    parent.querySelectorAll('.f-pivot__item').forEach(x => x.dataset.selected = String(x === pivotItem));
-    const indicator = parent.querySelector('.f-pivot__indicator');
-    indicator.style.transform = 'translateX(' + (pivotItem.offsetLeft + pivotItem.offsetWidth / 2 - 8) + 'px)';
-    indicator.style.width = '16px';
-    const value = document.querySelector('[data-pivot-value]');
-    if (value) value.textContent = pivotItem.textContent;
-  }
-
-  const segmentedItem = event.target.closest('.f-segmented__item');
-  if (segmentedItem) {
-    const parent = segmentedItem.parentElement;
-    parent.querySelectorAll('.f-segmented__item').forEach(x => x.dataset.selected = String(x === segmentedItem));
-    const pill = parent.querySelector('.f-segmented__pill');
-    pill.style.width = segmentedItem.offsetWidth + 'px';
-    pill.style.transform = 'translateX(' + segmentedItem.offsetLeft + 'px)';
-  }
-
-  const tab = event.target.closest('.f-tabview__tab');
-  if (tab) {
-    const parent = tab.closest('.f-tabview');
-    const tabs = [...parent.querySelectorAll('.f-tabview__tab')];
-    tabs.forEach((x, i) => x.dataset.active = String(x === tab));
-    const contents = ['Content of the first tab.', 'Content of the second tab.', 'Content of the third tab.'];
-    parent.querySelector('.f-tabview__body').textContent = contents[tabs.indexOf(tab)];
-  }
-
-  const crumb = event.target.closest('.f-breadcrumb__item');
-  if (crumb) {
-    const parent = crumb.closest('.f-breadcrumb');
-    parent.querySelectorAll('.f-breadcrumb__item').forEach((x, i) => {
-      x.dataset.last = String(x === crumb);
-      if (x === crumb) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
-    });
-  }
-
-  const treeToggle = event.target.closest('[data-tree-toggle]');
-  if (treeToggle) {
-    const children = treeToggle.nextElementSibling;
-    if (children?.classList.contains('dx-tree-children')) {
-      children.hidden = !children.hidden;
-      const caret = treeToggle.querySelector('.f-tree__caret');
-      if (caret) { caret.dataset.open = String(!children.hidden); caret.textContent = children.hidden ? '▸' : '▾'; }
-    }
-  }
-
-  const flip = event.target.closest('[data-flip], [data-flip-to]');
-  if (flip) {
-    const container = flip.closest('[data-flipview]');
-    const panels = ['<div class="dx-flip-panel">1</div>','<div class="dx-flip-panel dx-flip-panel--two">2</div>','<div class="dx-flip-panel dx-flip-panel--three">3</div>'];
-    if (flip.hasAttribute('data-flip-to')) flipIndex = Number(flip.dataset.flipTo);
-    else flipIndex = (flipIndex + Number(flip.dataset.flip) + panels.length) % panels.length;
-    container.querySelector('.f-flipview__stage').innerHTML = panels[flipIndex];
-    container.querySelectorAll('.f-flipview__dot').forEach((dot, i) => dot.dataset.active = String(i === flipIndex));
+  const tipButton = event.target.closest('[data-open-tip]');
+  if (tipButton) {
+    TeachingTip.Show(tipButton, 'Title', 'Helpful guidance message.');
+    return;
   }
 
   const color = event.target.closest('[data-color]');
@@ -652,17 +512,37 @@ app.addEventListener('click', event => {
 });
 
 app.addEventListener('input', event => {
-  if (event.target.matches('.f-slider input[type="range"]')) {
-    const slider = event.target.closest('.f-slider');
-    const value = Number(event.target.value);
-    slider.querySelector('.f-slider__passed').style.width = value + '%';
-    slider.querySelector('.f-slider__handle').style.left = value + '%';
-  }
   if (event.target.matches('[data-custom-color]')) {
     applyThemeColor(event.target.value);
     app.querySelectorAll('[data-color]').forEach(x => x.dataset.selected = 'false');
     const custom = event.target.closest('.setcard__color--custom');
     if (custom) custom.style.background = event.target.value;
+  }
+});
+
+
+app.addEventListener('change', event => {
+  const target = event.target;
+  const combo = target.closest?.('[data-combo]');
+  if (combo) {
+    const value = event.detail?.value ?? combo.querySelector('input')?.value ?? combo.querySelector('span:not(.f-combo__chevron)')?.textContent ?? '';
+    const index = Number(event.detail?.index ?? combo.dataset.selectedIndex ?? 0);
+    if (combo.hasAttribute('data-theme-color')) {
+      const colors = (combo.dataset.colors || '').split('|');
+      if (colors[index]) applyThemeColor(colors[index]);
+    }
+    if (combo.hasAttribute('data-language')) {
+      language = value === 'English(US)' ? 'en-US' : 'zh-CN';
+      saveSettings();
+      renderCurrentPage();
+    }
+  }
+
+  const switchControl = target.closest?.('[data-switch]');
+  if (switchControl?.dataset.setting === 'mica' && typeof event.detail?.checked === 'boolean') {
+    micaEnabled = event.detail.checked;
+    applyMica();
+    saveSettings();
   }
 });
 
