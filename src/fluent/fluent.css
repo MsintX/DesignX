@@ -70,13 +70,13 @@ body {
 }
 
 /* ============ QScrollArea → 细滚动条 ============ */
-.f-scroll { overflow-y: auto; overflow-x: hidden; }
-.f-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
-.f-scroll::-webkit-scrollbar-thumb {
+.fluent-ScrollViewer { overflow-y: auto; overflow-x: hidden; }
+.fluent-ScrollViewer::-webkit-scrollbar { width: 4px; height: 4px; }
+.fluent-ScrollViewer::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.35);   /* ScrollBar handle 灰色胶囊 */
   border-radius: 2px;
 }
-.f-scroll::-webkit-scrollbar-track { background: transparent; }
+.fluent-ScrollViewer::-webkit-scrollbar-track { background: transparent; }
 
 /* ============================================================
  * PushButton 家族（button.qss）
@@ -177,17 +177,17 @@ body {
 .fluent-PillButton[data-checked="true"]:active { color: rgba(255,255,255,0.63); background: var(--theme-light-3); border-color: var(--theme-light-3); }
 
 /* DropDownPushButton：右侧箭头，padding-right 31px */
-.f-btn--dropdown { padding: 5px 31px 6px 12px; position: relative; }
-.f-btn--dropdown .fluent-Button__chevron {
+.fluent-DropDownButton { padding: 5px 31px 6px 12px; position: relative; }
+.fluent-DropDownButton .fluent-Button__chevron {
   position: absolute; right: 10px; top: 50%;
   transform: translateY(-50%);
   transition: transform 150ms var(--ease-outquad);   /* TranslateYAnimation 150ms OutQuad */
 }
 /* 按下时箭头下沉 2px（TranslateYAnimation press 偏移 2） */
-.f-btn--dropdown[data-pressed="true"] .fluent-Button__chevron { transform: translateY(calc(-50% + 2px)); }
+.fluent-DropDownButton[data-pressed="true"] .fluent-Button__chevron { transform: translateY(calc(-50% + 2px)); }
 /* 释放回弹（500ms OutElastic 近似）→ 用一个弹性 keyframes 收尾 */
-.f-btn--dropdown[data-bounce="true"] .fluent-Button__chevron { animation: f-chevron-bounce 500ms var(--ease-outquad); }
-@keyframes f-chevron-bounce {
+.fluent-DropDownButton[data-bounce="true"] .fluent-Button__chevron { animation: fluent-chevron-bounce 500ms var(--ease-outquad); }
+@keyframes fluent-chevron-bounce {
   0%   { transform: translateY(calc(-50% + 2px)); }
   60%  { transform: translateY(calc(-50% - 1px)); }
   100% { transform: translateY(-50%); }
@@ -231,9 +231,9 @@ body {
 /* 勾选图标出现：轻微缩放（FluentAnimation 出现感） */
 .fluent-CheckBox[data-checked="true"] .fluent-CheckBox__box svg {
   visibility: visible;
-  animation: f-check-pop 167ms var(--ease-outcubic);
+  animation: fluent-check-pop 167ms var(--ease-outcubic);
 }
-@keyframes f-check-pop {
+@keyframes fluent-check-pop {
   from { transform: scale(0.4); opacity: 0; }
   to   { transform: scale(1); opacity: 1; }
 }
@@ -287,7 +287,7 @@ body {
  * ============================================================ */
 .fluent-ToggleSwitch { display: inline-flex; align-items: center; gap: 12px; height: 22px; padding-left: 2px; position: relative; overflow: hidden; } /* spacing 12, margins(2,0,0,0) */
 /* 拖动时滑点无过渡，实时跟随鼠标（不超出指示器由 JS clamp 保证） */
-.f-switch--dragging .fluent-ToggleSwitch__slider { transition: none; }
+.fluent-ToggleSwitch--dragging .fluent-ToggleSwitch__slider { transition: none; }
 /* 拖动中投影为“开”时滑点提前点亮为白色（兼容明暗主题） */
 .fluent-ToggleSwitch[data-drag-on="true"] .fluent-ToggleSwitch__slider { background: white; }
 .fluent-ToggleSwitch__indicator {
@@ -480,11 +480,11 @@ body {
   transition: transform 150ms var(--ease-outquad); }
 /* 按下箭头下沉 2px（TranslateYAnimation press），松开回弹 */
 .fluent-ComboBox[data-pressed="true"] .fluent-ComboBox__chevron { transform: translateY(calc(-50% + 2px)); }
-.fluent-ComboBox[data-bounce="true"] .fluent-ComboBox__chevron { animation: f-chevron-bounce 500ms var(--ease-outquad); }
+.fluent-ComboBox[data-bounce="true"] .fluent-ComboBox__chevron { animation: fluent-chevron-bounce 500ms var(--ease-outquad); }
 
 /* RoundMenu 弹层（menu.qss MenuActionListWidget）
    出场动画：DropDown/PullUp 250ms OutQuad 自半高滑入（默认）；FadeIn 150ms */
-.f-menu {
+.fluent-MenuFlyout {
   position: absolute; left: 0; top: calc(100% + 4px); z-index: 100;
   min-width: 100%;
   width: max-content;          /* 展开后宽度按最宽一行文字自适应 */
@@ -496,27 +496,27 @@ body {
   padding: 4px 0;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);   /* menu.py 阴影 blur30 */
   transform-origin: top center;
-  animation: f-menu-drop 250ms var(--ease-outquad);   /* 默认 DROP_DOWN */
+  animation: fluent-menu-drop 250ms var(--ease-outquad);   /* 默认 DROP_DOWN */
 }
-.f-menu[data-ani="pullup"] { transform-origin: bottom center; animation: f-menu-pullup 250ms var(--ease-outquad); }
-.f-menu[data-ani="fade"]    { animation: f-menu-fade 150ms var(--ease-outquad); }
-@keyframes f-menu-drop {
+.fluent-MenuFlyout[data-ani="pullup"] { transform-origin: bottom center; animation: fluent-menu-pullup 250ms var(--ease-outquad); }
+.fluent-MenuFlyout[data-ani="fade"]    { animation: fluent-menu-fade 150ms var(--ease-outquad); }
+@keyframes fluent-menu-drop {
   from { opacity: 0; transform: translateY(-50%) scaleY(0.5); }
   to   { opacity: 1; transform: translateY(0) scaleY(1); }
 }
-@keyframes f-menu-pullup {
+@keyframes fluent-menu-pullup {
   from { opacity: 0; transform: translateY(50%) scaleY(0.5); }
   to   { opacity: 1; transform: translateY(0) scaleY(1); }
 }
-@keyframes f-menu-fade {
+@keyframes fluent-menu-fade {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 /* 退场动画 */
-.f-menu--leave { animation: f-menu-leave 150ms var(--ease-outquad) forwards; }
-@keyframes f-menu-leave { to { opacity: 0; } }
+.fluent-MenuFlyout--leave { animation: fluent-menu-leave 150ms var(--ease-outquad) forwards; }
+@keyframes fluent-menu-leave { to { opacity: 0; } }
 
-.f-menu__item {
+.fluent-MenuFlyout__item {
   height: 28px;                            /* menu.py _itemHeight = 28 */
   margin: 0 6px 4px 6px;                   /* item margin-left/right 6px */
   padding: 0 10px;
@@ -527,11 +527,11 @@ body {
   position: relative;
   white-space: nowrap;
 }
-.f-menu__item:last-child { margin-bottom: 0; }
-.f-menu__item:hover  { background: rgba(0, 0, 0, 0.035); }
-.f-menu__item:active { background: rgba(0, 0, 0, 0.024); }
+.fluent-MenuFlyout__item:last-child { margin-bottom: 0; }
+.fluent-MenuFlyout__item:hover  { background: rgba(0, 0, 0, 0.035); }
+.fluent-MenuFlyout__item:active { background: rgba(0, 0, 0, 0.024); }
 /* ComboBox 当前项左侧主题指示条（combo_box_menu 绘制） */
-.f-menu__item[data-selected="true"]::before {
+.fluent-MenuFlyout__item[data-selected="true"]::before {
   content: "";
   position: absolute; left: -2px; top: 6px;
   width: 3px; height: 16px;
@@ -564,13 +564,13 @@ body {
   position: absolute; top: 0; height: 4px; border-radius: 2px;
   background: var(--theme-primary);
 }
-.fluent-ProgressBar__short { width: 40%; animation: f-ind-short 833ms linear infinite; }
-.fluent-ProgressBar__long  { width: 60%; animation: f-ind-long 1167ms var(--ease-outquad) infinite; animation-delay: 785ms; }
-@keyframes f-ind-short {           /* shortPos: 0→1.45 */
+.fluent-ProgressBar__short { width: 40%; animation: fluent-progress-short 833ms linear infinite; }
+.fluent-ProgressBar__long  { width: 60%; animation: fluent-progress-long 1167ms var(--ease-outquad) infinite; animation-delay: 785ms; }
+@keyframes fluent-progress-short {           /* shortPos: 0→1.45 */
   0%   { left: -40%; }
   100% { left: 105%; }            /* (1.45-0.4)*w = 105% */
 }
-@keyframes f-ind-long {            /* longPos: 0→1.75，OutQuad，延迟 785ms */
+@keyframes fluent-progress-long {            /* longPos: 0→1.75，OutQuad，延迟 785ms */
   0%   { left: -60%; }
   100% { left: 115%; }            /* (1.75-0.6)*w = 115% */
 }
@@ -579,7 +579,7 @@ body {
  * ProgressRing（progress_ring.py：100×100 描边 6）
  * val 过渡 150ms OutCubic；Indeterminate 2000ms loop
  * ============================================================ */
-.f-ring__arc { transition: stroke-dasharray 150ms var(--ease-outcubic); }
+.fluent-ProgressRing__arc { transition: stroke-dasharray 150ms var(--ease-outcubic); }
 
 /* ============================================================
  * InfoBar（info_bar.qss）：进出场动画
@@ -609,13 +609,13 @@ body {
 .fluent-InfoBar__close:hover  { background: rgba(0, 0, 0, 0.035); }
 .fluent-InfoBar__close:active { background: rgba(0, 0, 0, 0.024); }
 
-.fluent-InfoBar--enter { animation: f-infobar-in 200ms var(--ease-outquad); }
-@keyframes f-infobar-in {
+.fluent-InfoBar--enter { animation: fluent-infobar-in 200ms var(--ease-outquad); }
+@keyframes fluent-infobar-in {
   from { opacity: 0; transform: translateY(-16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.f-infobar--leave { animation: f-infobar-out 200ms var(--ease-outcubic) forwards; }
-@keyframes f-infobar-out { to { opacity: 0; } }
+.fluent-InfoBar--leave { animation: fluent-infobar-out 200ms var(--ease-outcubic) forwards; }
+@keyframes fluent-infobar-out { to { opacity: 0; } }
 
 /* ============================================================
  * InfoBadge（info_badge.py 状态色）出现动画 167ms OutCubic
@@ -628,9 +628,9 @@ body {
   font: 11px var(--font-families);
   color: white;
   background: var(--theme-primary);        /* attention = themeColor */
-  animation: f-badge-in 167ms var(--ease-outcubic);   /* FadeInOut/SoftDismiss 节奏 */
+  animation: fluent-badge-in 167ms var(--ease-outcubic);   /* FadeInOut/SoftDismiss 节奏 */
 }
-@keyframes f-badge-in {
+@keyframes fluent-badge-in {
   from { opacity: 0; transform: scale(0.6); }
   to   { opacity: 1; transform: scale(1); }
 }
@@ -754,17 +754,17 @@ body {
  * Dialog / MessageBox（dialog.qss + MaskDialogBase）
  * 遮罩淡入 200ms InSine；对话框 0.95→1 缩放 + 淡入；关闭 100ms 淡出
  * ============================================================ */
-.f-dialog-mask {
+.fluent-DialogMask {
   position: fixed; inset: 0; z-index: 1000;
   background: rgba(0, 0, 0, 0.3);          /* MaskDialogBase QColor(0,0,0,76) */
   display: flex; align-items: center; justify-content: center;
 }
-.f-dialog-mask--enter { animation: f-mask-in 200ms var(--ease-insine); }
-@keyframes f-mask-in { from { opacity: 0; } to { opacity: 1; } }
-.f-dialog-mask--leave { animation: f-mask-out 100ms linear forwards; }
-@keyframes f-mask-out { to { opacity: 0; } }
+.fluent-DialogMask--enter { animation: fluent-mask-in 200ms var(--ease-insine); }
+@keyframes fluent-mask-in { from { opacity: 0; } to { opacity: 1; } }
+.fluent-DialogMask--leave { animation: fluent-mask-out 100ms linear forwards; }
+@keyframes fluent-mask-out { to { opacity: 0; } }
 
-.f-dialog {
+.fluent-Dialog {
   width: 360px;
   background: white;
   border: 1px solid rgb(229, 229, 229);
@@ -773,41 +773,41 @@ body {
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
   transform-origin: center;
 }
-.f-dialog--enter { animation: f-dialog-in 200ms var(--ease-insine); }
-@keyframes f-dialog-in {
+.fluent-Dialog--enter { animation: fluent-dialog-in 200ms var(--ease-insine); }
+@keyframes fluent-dialog-in {
   from { opacity: 0; transform: scale(0.95); }
   to   { opacity: 1; transform: scale(1); }
 }
-.f-dialog--leave { animation: f-dialog-out 100ms linear forwards; }
-@keyframes f-dialog-out {
+.fluent-Dialog--leave { animation: fluent-dialog-out 100ms linear forwards; }
+@keyframes fluent-dialog-out {
   from { opacity: 1; transform: scale(1); }
   to   { opacity: 0; transform: scale(0.95); }
 }
-.f-dialog__body { padding: 24px; }
-.f-dialog__title { font: 20px var(--font-families); font-weight: 600; margin-bottom: 8px; }
-.f-dialog__content { font: 14px var(--font-families); color: rgba(0, 0, 0, 0.8); }
-.f-dialog__buttons {
+.fluent-Dialog__body { padding: 24px; }
+.fluent-Dialog__title { font: 20px var(--font-families); font-weight: 600; margin-bottom: 8px; }
+.fluent-Dialog__content { font: 14px var(--font-families); color: rgba(0, 0, 0, 0.8); }
+.fluent-Dialog__buttons {
   display: flex; gap: 12px;
   padding: 24px;
   background: rgb(243, 243, 243);          /* #buttonGroup */
   border-top: 1px solid rgb(229, 229, 229);
 }
-.f-dialog__buttons .fluent-Button { flex: 1; }
+.fluent-Dialog__buttons .fluent-Button { flex: 1; }
 
 /* ============================================================
  * TitleBar（fluent_window.qss + qframelesswindow：按钮 46×32）
  * 背景 hover/active 过渡 120ms OutCubic
  * ============================================================ */
-.f-titlebar {
+.gallery-titlebar {
   height: 48px; flex: none;
   display: flex; align-items: center;
   padding-left: 14px;
 }
-.f-titlebar__icon { width: 18px; height: 18px; margin-right: 10px; }
+.gallery-titlebar__icon { width: 18px; height: 18px; margin-right: 10px; }
 /* 窄屏：标题栏软件图标被浮标覆盖，故隐藏，标题右移避开左侧浮标 */
-html[data-narrow-window="true"] .f-titlebar__icon { display: none; }
-html[data-narrow-window="true"] .f-titlebar__title { margin-left: 44px; }
-.f-titlebar__title { font: 13px var(--font-families); color: var(--f-text); padding: 0 10px 0 0; }
+html[data-narrow-window="true"] .gallery-titlebar__icon { display: none; }
+html[data-narrow-window="true"] .gallery-titlebar__title { margin-left: 44px; }
+.gallery-titlebar__title { font: 13px var(--font-families); color: var(--f-text); padding: 0 10px 0 0; }
 
 /* ============================================================
  * 窄屏全局适配（html[data-narrow-window="true"]，窗口宽 < 640px）
@@ -817,8 +817,8 @@ html[data-narrow-window="true"] .g-page { padding: 16px 12px; }
 html[data-narrow-window="true"] .g-page__body { margin-top: 16px; padding-right: 0; }
 html[data-narrow-window="true"] .g-page__title { font-size: 22px; }
 html[data-narrow-window="true"] .g-section-title { margin: 20px 0 10px; font-size: 18px; }
-html[data-narrow-window="true"] .f-example__frame { padding: 14px 12px; gap: 10px; }
-html[data-narrow-window="true"] .f-example__code pre { padding: 0 12px 14px; }
+html[data-narrow-window="true"] .gallery-example__frame { padding: 14px 12px; gap: 10px; }
+html[data-narrow-window="true"] .gallery-example__code pre { padding: 0 12px 14px; }
 
 /* 网格：单列，卡片填满（ViewPage） */
 html[data-narrow-window="true"] .grid { grid-template-columns: 1fr !important; }
@@ -841,11 +841,11 @@ html[data-narrow-window="true"] .fluent-TextBox-wrap {
 html[data-narrow-window="true"] .fluent-ComboBox { max-width: 100%; }
 
 /* 对话框在窄屏不超出视口 */
-html[data-narrow-window="true"] .f-dialog {
+html[data-narrow-window="true"] .fluent-Dialog {
   width: auto !important; max-width: calc(100vw - 32px) !important;
 }
 /* 标题栏最小化/最大化按钮在窄屏隐藏，仅保留关闭 */
-html[data-narrow-window="true"] .f-titlebar__btn:not(.f-titlebar__btn--close) { display: none; }
+html[data-narrow-window="true"] .gallery-titlebar__btn:not(.gallery-titlebar__btn--close) { display: none; }
 
 /* 集合视图在窄屏占满并允许横向滚动 */
 html[data-narrow-window="true"] .fluent-ListView,
@@ -854,27 +854,27 @@ html[data-narrow-window="true"] .fluent-TableView,
 html[data-narrow-window="true"] .fluent-TabView,
 html[data-narrow-window="true"] .fluent-FlipView { width: 100%; }
 html[data-narrow-window="true"] .fluent-TableView { overflow-x: auto; }
-html[data-narrow-window="true"] .f-split { display: flex; }
+html[data-narrow-window="true"] .gallery-split { display: flex; }
 html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
-.f-titlebar__spacer { flex: 1; }
-.f-titlebar__btns { display: flex; align-self: flex-start; }
-.f-titlebar__btn {
+.gallery-titlebar__spacer { flex: 1; }
+.gallery-titlebar__btns { display: flex; align-self: flex-start; }
+.gallery-titlebar__btn {
   width: 46px; height: 32px;
   border: none; background: transparent;
   display: flex; align-items: center; justify-content: center;
   color: var(--f-text);
   transition: background-color 120ms var(--ease-outcubic);
 }
-.f-titlebar__btn:hover  { background: rgba(0, 0, 0, 0.102); }   /* rgba(0,0,0,26/255) */
-.f-titlebar__btn:active { background: rgba(0, 0, 0, 0.2); }     /* rgba(0,0,0,51/255) */
-.f-titlebar__btn--close:hover  { background: rgb(232, 17, 35); color: white; }
-.f-titlebar__btn--close:active { background: rgb(241, 112, 122); color: white; }
+.gallery-titlebar__btn:hover  { background: rgba(0, 0, 0, 0.102); }   /* rgba(0,0,0,26/255) */
+.gallery-titlebar__btn:active { background: rgba(0, 0, 0, 0.2); }     /* rgba(0,0,0,51/255) */
+.gallery-titlebar__btn--close:hover  { background: rgb(232, 17, 35); color: white; }
+.gallery-titlebar__btn--close:active { background: rgb(241, 112, 122); color: white; }
 
 /* ============================================================
  * NavigationInterface（navigation_panel.py / navigation_widget.py）
  * 折叠 150ms OutQuad；选中指示条滑动（ScaleSlide 600ms 近似）
  * ============================================================ */
-.f-nav {
+.gallery-nav {
   position: relative;                     /* 选中指示条绝对定位的参照（修复蓝条相对视口错位） */
   width: 322px; flex: none;                /* expandWidth = 322 */
   display: flex; flex-direction: column;
@@ -882,8 +882,8 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   transition: width 150ms var(--ease-outquad);   /* navigation_panel.expandAni 150ms OutQuad */
   overflow: hidden;
 }
-.f-nav[data-collapsed="true"] { width: 48px; }   /* compact 48px */
-.f-nav__item {
+.gallery-nav[data-collapsed="true"] { width: 48px; }   /* compact 48px */
+.gallery-nav__item {
   width: 100%; height: 36px; flex: none;   /* NavigationWidget 36 高 */
   border: none; border-radius: 5px;
   background: transparent;
@@ -896,11 +896,11 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   overflow: hidden;
   transition: background-color 120ms var(--ease-outcubic), opacity 120ms var(--ease-outcubic);
 }
-.f-nav__item:hover { background: rgba(0, 0, 0, 0.039); }        /* c=0 alpha 10 */
-.f-nav__item:active { opacity: 0.7; }                            /* painter.setOpacity(0.7) */
-.f-nav__item[data-selected="true"] { background: rgba(0, 0, 0, 0.024); } /* alpha 6 (isEnter) */
+.gallery-nav__item:hover { background: rgba(0, 0, 0, 0.039); }        /* c=0 alpha 10 */
+.gallery-nav__item:active { opacity: 0.7; }                            /* painter.setOpacity(0.7) */
+.gallery-nav__item[data-selected="true"] { background: rgba(0, 0, 0, 0.024); } /* alpha 6 (isEnter) */
 /* 选中指示条（小蓝条）：单一滑动元素，沿导航项左缘，随选中项滑动 */
-.f-nav__indicator {
+.gallery-nav__indicator {
   position: absolute; left: 4px; top: 0;          /* 贴近左侧边缘（比原图标内条更靠左） */
   width: 3px; height: 16px; border-radius: 1.5px;
   background: var(--theme-primary);
@@ -910,37 +910,37 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   transition: transform 600ms var(--ease-scale-b);
   z-index: 2;
 }
-.f-nav__item-icon {
+.gallery-nav__item-icon {
   position: absolute; left: 11.5px; top: 10px;   /* drawIcon(11.5, 10, 16, 16) */
   width: 16px; height: 16px;
   display: flex; align-items: center; justify-content: center;
 }
-.f-nav__item-text {
+.gallery-nav__item-text {
   margin-left: 44px;
   max-width: 240px; overflow: hidden; white-space: nowrap;
   /* 折叠/展开时随侧栏宽度动画淡出淡入（对齐 PyQt expandAni 150ms OutQuad） */
   transition: opacity 150ms var(--ease-outquad), max-width 150ms var(--ease-outquad), margin-left 150ms var(--ease-outquad);
 }
-.f-nav[data-collapsed="true"] .f-nav__item-text { opacity: 0; max-width: 0; margin-left: 0; }
-.f-nav__separator {
+.gallery-nav[data-collapsed="true"] .gallery-nav__item-text { opacity: 0; max-width: 0; margin-left: 0; }
+.gallery-nav__separator {
   height: 1px; margin: 1px 0;
   background: rgba(0, 0, 0, 0.059);        /* rgba(0,0,0,15/255) */
   flex: none;
 }
-.f-nav__stretch { flex: 1; }
+.gallery-nav__stretch { flex: 1; }
 /* 展开/折叠菜单按钮 40×36 */
-.f-nav__menu-btn {
+.gallery-nav__menu-btn {
   width: 40px; height: 36px; flex: none;
   border: none; border-radius: 5px; background: transparent;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 4px;
   transition: background-color 120ms var(--ease-outcubic);
 }
-.f-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
+.gallery-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
 
 
 /* 窄屏：侧栏自动完全隐藏，点击浮标以覆盖层形式滑出 */
-.f-nav[data-narrow="true"] {
+.gallery-nav[data-narrow="true"] {
   position: absolute; left: 0; top: 0; bottom: 0; z-index: 50;
   width: 322px;
   background: #ffffff;                           /* 实底不透明（surface 本身半透明，故用纯色） */
@@ -948,11 +948,11 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   transform: translateX(-100%);                 /* 默认完全移出（隐藏） */
   transition: transform 200ms var(--ease-outcubic), width 150ms var(--ease-outquad);
 }
-[data-theme="dark"] .f-nav[data-narrow="true"] { background: #2b2b2b; }
+[data-theme="dark"] .gallery-nav[data-narrow="true"] { background: #2b2b2b; }
 /* 窄屏下侧栏内部的展开/折叠按钮隐藏（避免与标题栏浮标重复） */
-.f-nav[data-narrow="true"] .f-nav__menu-btn { display: none; }
+.gallery-nav[data-narrow="true"] .gallery-nav__menu-btn { display: none; }
 /* 微软商店紧凑模式：悬停条目弹出的标签（对标 PyQt NavigationToolTipFilter + AcrylicFlyout 亚克力） */
-.f-nav__tip {
+.gallery-nav__tip {
   position: fixed; z-index: 1200;
   transform: translateY(-50%);
   color: var(--f-text);
@@ -967,39 +967,39 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   pointer-events: none;
   opacity: 1;
   /* 出现/淡出动画 */
-  animation: f-nav-tip-in 150ms var(--ease-outcubic);
+  animation: gallery-nav-tip-in 150ms var(--ease-outcubic);
   transition: opacity 150ms var(--ease-outcubic);
 }
-@keyframes f-nav-tip-in {
+@keyframes gallery-nav-tip-in {
   from { opacity: 0; transform: translateY(-50%) scale(0.96); }
   to   { opacity: 1; transform: translateY(-50%) scale(1); }
 }
-.f-nav__tip--hidden { opacity: 0; }   /* 鼠标离开后淡出，淡出完成由 React 卸载 */
-[data-theme="dark"] .f-nav__tip {
+.gallery-nav__tip--hidden { opacity: 0; }   /* 鼠标离开后淡出，淡出完成由 React 卸载 */
+[data-theme="dark"] .gallery-nav__tip {
   background: rgba(32, 32, 32, 0.55);
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
-.f-nav[data-narrow="true"][data-open="true"] { transform: translateX(0); }  /* 点击后滑入 */
+.gallery-nav[data-narrow="true"][data-open="true"] { transform: translateX(0); }  /* 点击后滑入 */
 /* 窄屏浮标：直接叠加在标题栏软件图标上，无按钮背景、无半透明 */
-.f-nav__fab {
+.gallery-nav__fab {
   position: absolute; top: -40px; left: 6px; z-index: 60;
   width: 36px; height: 36px; flex: none;
   border: none; background: transparent; color: var(--f-text);
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
 }
-.f-nav__fab:hover { background: rgba(0, 0, 0, 0.06); }
+.gallery-nav__fab:hover { background: rgba(0, 0, 0, 0.06); }
 /* 窄屏展开时的点击遮罩：覆盖主区，点击侧栏以外区域即收起 */
-.f-nav__scrim { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.18); }
-[data-theme="dark"] .f-nav__fab:hover { background: rgba(255, 255, 255, 0.1); }
+.gallery-nav__scrim { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.18); }
+[data-theme="dark"] .gallery-nav__fab:hover { background: rgba(255, 255, 255, 0.1); }
 
 /* ============================================================
  * FluentWindow 布局（fluent_window.py）
  * ============================================================ */
-.f-window { height: 100%; display: flex; flex-direction: column; background: #f3f3f3; }
-.f-window__main { flex: 1; display: flex; min-height: 0; position: relative; }
-.f-window__stack {
+.gallery-window { height: 100%; display: flex; flex-direction: column; background: #f3f3f3; }
+.gallery-window__main { flex: 1; display: flex; min-height: 0; position: relative; }
+.gallery-window__stack {
   flex: 1; min-width: 0;
   background: rgba(255, 255, 255, 0.5);    /* StackedWidget 半透明白 */
   border: 1px solid rgba(0, 0, 0, 0.068);
@@ -1010,11 +1010,11 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   /* 页面切换淡入（StackedWidget OpacityAniStackedWidget 近似） */
   position: relative;
 }
-.f-window__stack > .f-window__page {
+.gallery-window__stack > .gallery-window__page {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
-  /* Navigation entrance animation is triggered by .f-page-enter. */
+  /* Navigation entrance animation is triggered by .gallery-page-enter. */
 }
-@keyframes f-page-in {
+@keyframes gallery-page-in {
   from { opacity: 0; transform: translateY(56px); }
   to   { opacity: 1; transform: translateY(0); }
 }
@@ -1079,33 +1079,33 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 /* ============================================================
  * ScrollBar（scroll_bar.py：opacity 150ms 淡入淡出）
  * ============================================================ */
-.f-scrollarea { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; }
-.f-scrollarea__view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
-.f-scrollarea__view::-webkit-scrollbar { width: 0; height: 0; }  /* 隐藏原生，用自绘 */
-.f-scrollbar {
+.gallery-scrollarea { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; }
+.gallery-scrollarea__view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.gallery-scrollarea__view::-webkit-scrollbar { width: 0; height: 0; }  /* 隐藏原生，用自绘 */
+.gallery-scrollbar {
   position: absolute; right: 0; top: 0; bottom: 0; width: 12px;
   display: flex; justify-content: center;
   opacity: 0;
   transition: opacity 150ms var(--ease-outcubic);   /* fadeIn/fadeOut 150ms */
   pointer-events: none;
 }
-.f-scrollbar[data-show="true"] { opacity: 1; pointer-events: auto; }
-.f-scrollbar__groove {
+.gallery-scrollbar[data-show="true"] { opacity: 1; pointer-events: auto; }
+.gallery-scrollbar__groove {
   width: 12px; border-radius: 6px;
   background: rgb(252, 252, 252);   /* lightBackgroundColor rgba(252,252,252,217) */
 }
-.f-scrollbar__handle {
+.gallery-scrollbar__handle {
   position: absolute; right: 1.5px; width: 3px; border-radius: 1.5px;
   background: rgba(0, 0, 0, 0.45);
   min-height: 24px;
   transition: opacity 150ms var(--ease-outcubic), background-color 120ms var(--ease-outcubic);
 }
-.f-scrollbar__handle:hover { background: rgba(0, 0, 0, 0.6); }
+.gallery-scrollbar__handle:hover { background: rgba(0, 0, 0, 0.6); }
 
 /* ============================================================
  * TeachingTip（teaching_tip.py）：opacity 167ms 进出
  * ============================================================ */
-.f-teachingtip {
+.fluent-TeachingTip {
   position: fixed; z-index: 1100;
   max-width: 280px;
   background: white;
@@ -1117,19 +1117,19 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   opacity: 0;
   transition: opacity 167ms var(--ease-outcubic);   /* opacityAni 167ms */
 }
-.f-teachingtip[data-show="true"] { opacity: 1; }
-.f-teachingtip__close {
+.fluent-TeachingTip[data-show="true"] { opacity: 1; }
+.fluent-TeachingTip__close {
   position: absolute; top: 8px; right: 8px;
   width: 28px; height: 28px; border: none; border-radius: 5px;
   background: transparent; display: flex; align-items: center; justify-content: center;
   transition: background-color 120ms var(--ease-outcubic);
 }
-.f-teachingtip__close:hover { background: rgba(0, 0, 0, 0.035); }
+.fluent-TeachingTip__close:hover { background: rgba(0, 0, 0, 0.035); }
 
 /* ============================================================
  * Flyout（flyout.py）：slide + opacity 187ms OutQuad
  * ============================================================ */
-.f-flyout {
+.fluent-Flyout {
   position: fixed; z-index: 1100;
   background: white;
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -1140,26 +1140,26 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   opacity: 0;
   transition: opacity 187ms var(--ease-outquad), transform 187ms var(--ease-outquad);
 }
-.f-flyout[data-show="true"] { opacity: 1; }
+.fluent-Flyout[data-show="true"] { opacity: 1; }
 /* 四种进入方向（slideAni 187ms OutQuad，位移 8px） */
-.f-flyout--pullup  { transform: translateY(8px); }
-.f-flyout--dropdown { transform: translateY(-8px); }
-.f-flyout--left    { transform: translateX(8px); }
-.f-flyout--right   { transform: translateX(-8px); }
-.f-flyout[data-show="true"].f-flyout--pullup  { transform: translateY(0); }
-.f-flyout[data-show="true"].f-flyout--dropdown { transform: translateY(0); }
-.f-flyout[data-show="true"].f-flyout--left    { transform: translateX(0); }
-.f-flyout[data-show="true"].f-flyout--right   { transform: translateX(0); }
-.f-flyout__title { font: 14px var(--font-families); font-weight: 600; margin-bottom: 4px; }
-.f-flyout__content { font: 14px var(--font-families); color: rgba(0, 0, 0, 0.8); }
+.fluent-Flyout--pullup  { transform: translateY(8px); }
+.fluent-Flyout--dropdown { transform: translateY(-8px); }
+.fluent-Flyout--left    { transform: translateX(8px); }
+.fluent-Flyout--right   { transform: translateX(-8px); }
+.fluent-Flyout[data-show="true"].fluent-Flyout--pullup  { transform: translateY(0); }
+.fluent-Flyout[data-show="true"].fluent-Flyout--dropdown { transform: translateY(0); }
+.fluent-Flyout[data-show="true"].fluent-Flyout--left    { transform: translateX(0); }
+.fluent-Flyout[data-show="true"].fluent-Flyout--right   { transform: translateX(0); }
+.fluent-Flyout__title { font: 14px var(--font-families); font-weight: 600; margin-bottom: 4px; }
+.fluent-Flyout__content { font: 14px var(--font-families); color: rgba(0, 0, 0, 0.8); }
 /* 深色模式下 Flyout 跟随主题变量变黑，文字/标题同步反色 */
-[data-theme="dark"] .f-flyout {
+[data-theme="dark"] .fluent-Flyout {
   background: var(--f-surface);
   border-color: var(--f-border);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
 }
-[data-theme="dark"] .f-flyout__title { color: var(--f-text); }
-[data-theme="dark"] .f-flyout__content { color: var(--f-text-2); }
+[data-theme="dark"] .fluent-Flyout__title { color: var(--f-text); }
+[data-theme="dark"] .fluent-Flyout__content { color: var(--f-text-2); }
 
 /* ============================================================
  * Gallery 页面排版（examples/gallery GalleryInterface 风格）
@@ -1269,8 +1269,8 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 /* 设置按钮点击后迅速旋转 1 圈 */
 .setcard__icon.is-spin,
 .setcard__option.is-spin,
-.setcard__color.is-spin { animation: f-spin 360ms var(--ease-outcubic); }
-@keyframes f-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.setcard__color.is-spin { animation: fluent-spin 360ms var(--ease-outcubic); }
+@keyframes fluent-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
 /* ============================================================
  * 暗色主题（对齐 Fluent dark qss）
@@ -1286,22 +1286,22 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   --f-press: rgba(255, 255, 255, 0.04);
 }
 [data-theme="dark"] body { background: #202020; color: var(--f-text); }
-[data-theme="dark"] .f-window { background: #202020; }
-[data-theme="dark"] .f-window__stack {
+[data-theme="dark"] .gallery-window { background: #202020; }
+[data-theme="dark"] .gallery-window__stack {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(255, 255, 255, 0.08);
 }
-[data-theme="dark"] .f-titlebar__title { color: var(--f-text); }
-[data-theme="dark"] .f-titlebar__btn { color: var(--f-text); }
-[data-theme="dark"] .f-titlebar__btn:hover { background: rgba(255, 255, 255, 0.1); }
-[data-theme="dark"] .f-titlebar__btn:active { background: rgba(255, 255, 255, 0.2); }
+[data-theme="dark"] .gallery-titlebar__title { color: var(--f-text); }
+[data-theme="dark"] .gallery-titlebar__btn { color: var(--f-text); }
+[data-theme="dark"] .gallery-titlebar__btn:hover { background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .gallery-titlebar__btn:active { background: rgba(255, 255, 255, 0.2); }
 
-[data-theme="dark"] .f-nav__item { color: var(--f-text); }
-[data-theme="dark"] .f-nav__item:hover { background: rgba(255, 255, 255, 0.08); }
-[data-theme="dark"] .f-nav__item[data-selected="true"] { background: rgba(255, 255, 255, 0.06); }
-[data-theme="dark"] .f-nav__separator { background: rgba(255, 255, 255, 0.1); }
-[data-theme="dark"] .f-nav__menu-btn { color: var(--f-text); }
-[data-theme="dark"] .f-nav__menu-btn:hover { background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .gallery-nav__item { color: var(--f-text); }
+[data-theme="dark"] .gallery-nav__item:hover { background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .gallery-nav__item[data-selected="true"] { background: rgba(255, 255, 255, 0.06); }
+[data-theme="dark"] .gallery-nav__separator { background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .gallery-nav__menu-btn { color: var(--f-text); }
+[data-theme="dark"] .gallery-nav__menu-btn:hover { background: rgba(255, 255, 255, 0.08); }
 
 [data-theme="dark"] .g-page__title,
 [data-theme="dark"] .g-page__caption,
@@ -1345,10 +1345,10 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 }
 [data-theme="dark"] .fluent-TextArea { color: var(--f-text); }
 
-[data-theme="dark"] .f-menu { background: var(--f-surface); border-color: var(--f-border); }
-[data-theme="dark"] .f-menu__item { color: var(--f-text); }
-[data-theme="dark"] .f-menu__item:hover { background: rgba(255, 255, 255, 0.08); }
-[data-theme="dark"] .f-menu__item:active { background: rgba(255, 255, 255, 0.04); }
+[data-theme="dark"] .fluent-MenuFlyout { background: var(--f-surface); border-color: var(--f-border); }
+[data-theme="dark"] .fluent-MenuFlyout__item { color: var(--f-text); }
+[data-theme="dark"] .fluent-MenuFlyout__item:hover { background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .fluent-MenuFlyout__item:active { background: rgba(255, 255, 255, 0.04); }
 
 [data-theme="dark"] .fluent-InfoBar { background: var(--f-surface); border-color: var(--f-border); }
 [data-theme="dark"] .fluent-InfoBar__title,
@@ -1364,10 +1364,10 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 [data-theme="dark"] .fluent-SegmentedControl__item[data-selected="false"]:hover { background: rgba(255, 255, 255, 0.1); }
 [data-theme="dark"] .fluent-SegmentedControl__pill { background: rgba(255, 255, 255, 0.18); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
 
-[data-theme="dark"] .f-dialog { background: var(--f-surface); border-color: var(--f-border); }
-[data-theme="dark"] .f-dialog__title { color: var(--f-text); }
-[data-theme="dark"] .f-dialog__content { color: var(--f-text-2); }
-[data-theme="dark"] .f-dialog__buttons { background: var(--f-surface-2); border-color: var(--f-border); }
+[data-theme="dark"] .fluent-Dialog { background: var(--f-surface); border-color: var(--f-border); }
+[data-theme="dark"] .fluent-Dialog__title { color: var(--f-text); }
+[data-theme="dark"] .fluent-Dialog__content { color: var(--f-text-2); }
+[data-theme="dark"] .fluent-Dialog__buttons { background: var(--f-surface-2); border-color: var(--f-border); }
 
 [data-theme="dark"] .iconcard:hover { background: rgba(255, 255, 255, 0.08); }
 [data-theme="dark"] .iconcard[data-selected="true"] { background: rgba(255, 255, 255, 0.1); }
@@ -1419,22 +1419,22 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
  * 示例卡片（对标 PyQt gallery ExampleCard：标题 + 演示 + 代码）
  * ============================================================ */
 .g-section { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
-.f-example { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); }
-.f-example__title { padding: 14px 16px 0; font: 14px var(--font-families); font-weight: 600; color: var(--f-text); }
-.f-example__frame {
+.gallery-example { border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); }
+.gallery-example__title { padding: 14px 16px 0; font: 14px var(--font-families); font-weight: 600; color: var(--f-text); }
+.gallery-example__frame {
   padding: 18px 16px; min-height: 56px;
   display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
 }
-.f-example__code { border-top: 1px solid var(--f-border); background: rgba(0, 0, 0, 0.03); }
-.f-example__code summary {
+.gallery-example__code { border-top: 1px solid var(--f-border); background: rgba(0, 0, 0, 0.03); }
+.gallery-example__code summary {
   padding: 10px 16px; cursor: pointer; user-select: none; list-style: none;
   font: 12px var(--font-families); color: var(--f-text-2);
 }
-.f-example__code summary::-webkit-details-marker { display: none; }
-.f-example__code summary::before { content: "›"; display: inline-block; margin-right: 6px; transition: transform 150ms var(--ease-outcubic); }
-.f-example__code[open] summary::before { transform: rotate(90deg); }
-.f-example__code pre { margin: 0; padding: 0 16px 16px; overflow: auto; }
-.f-example__code code {
+.gallery-example__code summary::-webkit-details-marker { display: none; }
+.gallery-example__code summary::before { content: "›"; display: inline-block; margin-right: 6px; transition: transform 150ms var(--ease-outcubic); }
+.gallery-example__code[open] summary::before { transform: rotate(90deg); }
+.gallery-example__code pre { margin: 0; padding: 0 16px 16px; overflow: auto; }
+.gallery-example__code code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px; line-height: 1.6; color: var(--f-text); white-space: pre; display: block;
 }
@@ -1442,10 +1442,10 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 /* ============================================================
  * SplitButton（主按钮 + 下拉箭头）
  * ============================================================ */
-.f-split { display: inline-flex; position: relative; }
-.f-btn--split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.f-btn--split-caret { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
-.f-menu--split { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; z-index: 60; }
+.gallery-split { display: inline-flex; position: relative; }
+.fluent-SplitButton-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.fluent-SplitButton-caret { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+.fluent-MenuFlyout--split { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; z-index: 60; }
 
 /* ============================================================
  * PasswordLineEdit
@@ -1544,26 +1544,26 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 /* ============================================================
  * TeachingTip
  * ============================================================ */
-.f-teachingtip {
+.fluent-TeachingTip {
   position: fixed; z-index: 1000; width: 280px;
   background: var(--f-surface); border: 1px solid var(--f-border); border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); padding: 14px 16px;
   opacity: 0; transform: translateY(-6px);
   transition: opacity 150ms var(--ease-outcubic), transform 150ms var(--ease-outcubic);
 }
-.f-teachingtip[data-show="true"] { opacity: 1; transform: translateY(0); }
-.f-teachingtip__close { position: absolute; top: 8px; right: 8px; border: none; background: transparent; color: var(--f-text-2); cursor: pointer; font-size: 12px; line-height: 1; }
-.f-teachingtip__title { font: 14px var(--font-families); font-weight: 600; color: var(--f-text); margin-bottom: 6px; padding-right: 16px; }
-.f-teachingtip__content { font: 13px var(--font-families); color: var(--f-text-2); line-height: 1.5; }
-.f-teachingtip__actions { display: flex; gap: 8px; margin-top: 12px; }
-.f-btn--sm { padding: 4px 12px; font-size: 13px; }
+.fluent-TeachingTip[data-show="true"] { opacity: 1; transform: translateY(0); }
+.fluent-TeachingTip__close { position: absolute; top: 8px; right: 8px; border: none; background: transparent; color: var(--f-text-2); cursor: pointer; font-size: 12px; line-height: 1; }
+.fluent-TeachingTip__title { font: 14px var(--font-families); font-weight: 600; color: var(--f-text); margin-bottom: 6px; padding-right: 16px; }
+.fluent-TeachingTip__content { font: 13px var(--font-families); color: var(--f-text-2); line-height: 1.5; }
+.fluent-TeachingTip__actions { display: flex; gap: 8px; margin-top: 12px; }
+.fluent-Button--small { padding: 4px 12px; font-size: 13px; }
 
 /* ============================================================
  * 暗色模式：新增组件
  * ============================================================ */
-[data-theme="dark"] .f-example { background: var(--f-surface); border-color: var(--f-border); }
-[data-theme="dark"] .f-example__code { background: rgba(255, 255, 255, 0.04); }
-[data-theme="dark"] .f-example__code summary { color: var(--f-text-2); }
+[data-theme="dark"] .gallery-example { background: var(--f-surface); border-color: var(--f-border); }
+[data-theme="dark"] .gallery-example__code { background: rgba(255, 255, 255, 0.04); }
+[data-theme="dark"] .gallery-example__code summary { color: var(--f-text-2); }
 [data-theme="dark"] .fluent-CheckBox[data-partial="true"] .fluent-CheckBox__box { border-color: var(--theme-primary); background: var(--theme-primary); }
 [data-theme="dark"] .fluent-CheckBox__dash { background: white; }
 [data-theme="dark"] .fluent-TextBox__toggle:hover { background: rgba(255, 255, 255, 0.08); }
@@ -1579,9 +1579,9 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 [data-theme="dark"] .fluent-FlipView { background: var(--f-surface-2); border-color: var(--f-border); }
 [data-theme="dark"] .fluent-FlipView__dot { background: rgba(255, 255, 255, 0.3); }
 [data-theme="dark"] .fluent-FlipView__dot[data-active="true"] { background: var(--theme-primary); }
-[data-theme="dark"] .f-teachingtip { background: var(--f-surface); border-color: var(--f-border); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
-[data-theme="dark"] .f-teachingtip__title { color: var(--f-text); }
-[data-theme="dark"] .f-teachingtip__content { color: var(--f-text-2); }
-[data-theme="dark"] .f-teachingtip__close { color: var(--f-text-2); }
+[data-theme="dark"] .fluent-TeachingTip { background: var(--f-surface); border-color: var(--f-border); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+[data-theme="dark"] .fluent-TeachingTip__title { color: var(--f-text); }
+[data-theme="dark"] .fluent-TeachingTip__content { color: var(--f-text-2); }
+[data-theme="dark"] .fluent-TeachingTip__close { color: var(--f-text-2); }
 [data-theme="dark"] .fluent-Breadcrumb__sep { color: var(--f-text-3); }
 [data-theme="dark"] .fluent-Breadcrumb__item:not([data-last="true"]):hover { background: rgba(255, 255, 255, 0.08); }
