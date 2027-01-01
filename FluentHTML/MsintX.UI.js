@@ -236,7 +236,7 @@
                 if (item.checked) button.dataset.checked = "true";
                 if (item.icon instanceof Node) button.prepend(item.icon);
                 button.addEventListener("click", () => {
-                    closeFloating("menu");
+                    closeFloating("menu", true);
                     if (typeof item.onClick === "function") item.onClick(item);
                     emit(anchor, "fluent-select", { item });
                 });
@@ -496,8 +496,9 @@
                     if (label) label.textContent = value;
                 }
                 combo.dataset.selectedIndex = String(index);
+                closeFloating("menu", true);
+                if (input && input.isConnected) input.focus();
                 emit(combo, "change", { value, index });
-                closeFloating("menu");
             });
             menu.append(item);
         });
