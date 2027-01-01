@@ -439,6 +439,15 @@
             const item = $(".fluent-SegmentedControl__item[data-selected='true']", control) || $$(".fluent-SegmentedControl__item", control)[0];
             positionSegmentedPill(control, item);
         });
+        collect(root, ".fluent-Breadcrumb").forEach(breadcrumb => {
+            breadcrumb.setAttribute("role", "navigation");
+            if (!breadcrumb.hasAttribute("aria-label")) breadcrumb.setAttribute("aria-label", "Breadcrumb");
+            $(".fluent-Breadcrumb__item", breadcrumb).forEach(item => {
+                item.setAttribute("role", "link");
+                if (!item.hasAttribute("tabindex")) item.tabIndex = 0;
+                if (item.dataset.last === "true") item.setAttribute("aria-current", "page");
+            });
+        });
         collect(root, ".fluent-TabView").forEach(view => {
             const tabs = $$(".fluent-TabView__tab", view);
             const panels = $$(".fluent-TabView__body,[data-tab-panel]", view);
@@ -957,6 +966,22 @@
         if (target.matches?.(".fluent-Card--clickable") && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
             target.click();
+        }
+        if (target.matches?.(".fluent-Breadcrumb__item")) {
+            const root = target.closest(".fluent-Breadcrumb");
+            if (!root) return;
+            const items = $(".fluent-Breadcrumb__item", root);
+            const index = items.indexOf(target);
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                target.click();
+            } else if (["ArrowLeft", "ArrowRight"].includes(event.key)) {
+                const next = items[index + (event.key === "ArrowRight" ? 1 : -1)];
+                if (next) {
+                    event.preventDefault();
+                    next.focus();
+                }
+            }
         }
         if (target.matches?.(".fluent-TabView__tab") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
             const root = target.closest(".fluent-TabView");
