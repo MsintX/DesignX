@@ -147,6 +147,7 @@
         state[which] = null;
         if (anchor) {
             anchor.setAttribute("aria-expanded", "false");
+            if (anchor.getAttribute("aria-controls") === current.id) anchor.removeAttribute("aria-controls");
             if (restoreFocus && anchor.isConnected) anchor.focus();
         }
     }
@@ -171,7 +172,14 @@
             closeFloating("flyout");
             closeFloating("menu");
             const node = make("div", "fluent-Flyout" + (options.className ? " " + options.className : ""));
-            if (options.title) node.append(make("div", "fluent-Flyout__title", options.title));
+            node.id = "fluent-flyout-" + (++state.ids);
+            node.setAttribute("role", "dialog");
+            if (options.title) {
+                const title = make("div", "fluent-Flyout__title", options.title);
+                title.id = node.id + "-title";
+                node.setAttribute("aria-labelledby", title.id);
+                node.append(title);
+            }
             const body = make("div", "fluent-Flyout__content");
             if (content instanceof Node) body.append(content);
             else if (typeof content === "string" && options.html === true) body.innerHTML = content;
@@ -180,6 +188,8 @@
             (document.body || document.documentElement).append(node);
             state.flyout = node;
             node._anchor = anchor;
+            anchor.setAttribute("aria-haspopup", "dialog");
+            anchor.setAttribute("aria-controls", node.id);
             anchor.setAttribute("aria-expanded", "true");
             positionPopup(node, anchor, options.placement || "bottom");
             requestAnimationFrame(() => node.dataset.show = "true");
@@ -193,7 +203,12 @@
             if (!isElement(anchor)) throw new TypeError("TeachingTip.Show requires an anchor element.");
             closeFloating("tip");
             const node = make("div", "fluent-TeachingTip");
-            node.append(make("div", "fluent-TeachingTip__title", title ?? ""));
+            node.id = "fluent-teachingtip-" + (++state.ids);
+            node.setAttribute("role", "dialog");
+            const tipTitle = make("div", "fluent-TeachingTip__title", title ?? "");
+            tipTitle.id = node.id + "-title";
+            node.setAttribute("aria-labelledby", tipTitle.id);
+            node.append(tipTitle);
             node.append(make("div", "fluent-TeachingTip__content", content ?? ""));
             const actions = make("div", "fluent-TeachingTip__actions");
             const close = make("button", "fluent-Button fluent-PrimaryButton", options.buttonText || "知道了");
@@ -210,6 +225,8 @@
             (document.body || document.documentElement).append(node);
             state.tip = node;
             node._anchor = anchor;
+            anchor.setAttribute("aria-haspopup", "dialog");
+            anchor.setAttribute("aria-controls", node.id);
             anchor.setAttribute("aria-expanded", "true");
             positionPopup(node, anchor, options.placement || "bottom");
             requestAnimationFrame(() => node.dataset.show = "true");
@@ -223,10 +240,13 @@
             if (!isElement(anchor)) throw new TypeError("MenuFlyout.Show requires an anchor element.");
             closeFloating("menu");
             const menu = make("div", "fluent-MenuFlyout");
+            menu.id = "fluent-menu-" + (++state.ids);
             menu.setAttribute("role", "menu");
             for (const item of items) {
                 if (item === null || item.separator) {
-                    menu.append(make("div", "fluent-MenuFlyout__separator"));
+                    const separator = make("div", "fluent-MenuFlyout__separator");
+                    separator.setAttribute("role", "separator");
+                    menu.append(separator);
                     continue;
                 }
                 const button = make("button", "fluent-MenuFlyout__item", item.text ?? item.label ?? "");
@@ -245,6 +265,8 @@
             (document.body || document.documentElement).append(menu);
             state.menu = menu;
             menu._anchor = anchor;
+            anchor.setAttribute("aria-haspopup", "menu");
+            anchor.setAttribute("aria-controls", menu.id);
             anchor.setAttribute("aria-expanded", "true");
             positionPopup(menu, anchor, options.placement || "bottom");
             requestAnimationFrame(() => menu.dataset.show = "true");
@@ -560,9 +582,11 @@
         const anchor = popup._anchor;
         popup.remove();
         if (anchor) {
-            anchor.dataset.open = "false";
+            anchor.setAttribute("aria-expanded", "false");
+            if (anchor.getAttribute("aria-controls") === popup.id) anchor.removeAttribute("aria-controls");
             if (restoreFocus && anchor.isConnected) anchor.focus();
         }
+        if (popup._wrapper) popup._wrapper.dataset.open = "false";
         state.calendar = null;
     }
 
@@ -577,9 +601,16 @@
         const initial = wrapper.dataset.date ? new Date(wrapper.dataset.date + "T00:00:00") : new Date();
         let view = new Date(initial.getFullYear(), initial.getMonth(), 1);
         const popup = make("div", "fluent-CalendarDatePicker__popup");
+        popup.id = "fluent-calendar-" + (++state.ids);
+        popup.setAttribute("role", "dialog");
+        popup.setAttribute("aria-label", "选择日期");
         state.calendar = popup;
         popup._anchor = field;
+        popup._wrapper = wrapper;
         wrapper.dataset.open = "true";
+        field.setAttribute("aria-haspopup", "dialog");
+        field.setAttribute("aria-controls", popup.id);
+        field.setAttribute("aria-expanded", "true");
 
         function render() {
             popup.replaceChildren();
