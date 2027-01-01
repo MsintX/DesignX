@@ -465,6 +465,7 @@
 
     function toggleState(element, checked) {
         element.dataset.checked = String(checked);
+        if (element.matches(".fluent-CheckBox")) element.dataset.partial = "false";
         element.setAttribute("aria-checked", String(checked));
         if (element.matches("button,.fluent-ToggleButton,.fluent-PillButton")) element.setAttribute("aria-pressed", String(checked));
         emit(element, "fluent-change", { checked });
@@ -1017,13 +1018,70 @@
         },
         SetChecked(element, checked) {
             if (!isElement(element)) throw new TypeError("SetChecked requires an element.");
-            toggleState(element, !!checked);
+            const value = !!checked;
+            if (element.matches(".fluent-RadioButton")) {
+                const group = element.parentElement || document;
+                const name = element.dataset.group || element.getAttribute("name") || "";
+                $(".fluent-RadioButton", group).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name).forEach(item => {
+                    const selected = value && item === element;
+                    item.dataset.checked = String(selected);
+                    item.setAttribute("aria-checked", String(selected));
+                    item.tabIndex = selected ? 0 : -1;
+                });
+                emit(element, "fluent-change", { checked: value });
+                emit(element, "change", { checked: value });
+                return;
+            }
+            toggleState(element, value);
         },
         SetValue(element, value) {
             if (!isElement(element)) throw new TypeError("SetValue requires an element.");
-            if ("value" in element) element.value = value;
-            else element.dataset.value = String(value);
-            emit(element, "change", { value });
+            const text = String(value ?? "");
+            if (element.matches(".fluent-Slider")) {
+                const input = $("input[type='range']", element);
+                if (input) {
+                    input.value = text;
+                    updateSlider(input);
+                    emit(element, "change", { value: input.value });
+                    return;
+                }
+            }
+            if (element.matches(".fluent-SpinBox")) {
+                const input = $("input", element);
+                if (input) {
+                    input.value = text;
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                    input.dispatchEvent(new Event("change", { bubbles: true }));
+                    return;
+                }
+            }
+            if (element.matches(".fluent-ComboBox")) {
+                const input = $(".fluent-ComboBox__input", element);
+                if (input) input.value = text;
+                else {
+                    const label = Array.from(element.children).find(child => !child.classList.contains("fluent-ComboBox__chevron"));
+                    if (label) label.textContent = text;
+                }
+                const index = (element.dataset.items || "").split("|").indexOf(text);
+                if (index >= 0) element.dataset.selectedIndex = String(index);
+                emit(element, "change", { value: text, index });
+                return;
+            }
+            if (element.matches(".fluent-CalendarDatePicker")) {
+                element.dataset.date = text;
+                const label = $(".fluent-CalendarDatePicker__text", element);
+                if (label) label.textContent = text;
+                emit(element, "change", { value: text });
+                return;
+            }
+            if ("value" in element) {
+                element.value = value;
+                element.dispatchEvent(new Event("input", { bubbles: true }));
+                element.dispatchEvent(new Event("change", { bubbles: true }));
+            } else {
+                element.dataset.value = text;
+                emit(element, "change", { value });
+            }
         }
     });
 
