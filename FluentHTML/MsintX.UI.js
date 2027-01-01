@@ -442,7 +442,7 @@
         collect(root, ".fluent-Breadcrumb").forEach(breadcrumb => {
             breadcrumb.setAttribute("role", "navigation");
             if (!breadcrumb.hasAttribute("aria-label")) breadcrumb.setAttribute("aria-label", "Breadcrumb");
-            $(".fluent-Breadcrumb__item", breadcrumb).forEach(item => {
+            $$(".fluent-Breadcrumb__item", breadcrumb).forEach(item => {
                 item.setAttribute("role", "link");
                 if (!item.hasAttribute("tabindex")) item.tabIndex = 0;
                 if (item.dataset.last === "true") item.setAttribute("aria-current", "page");
@@ -970,7 +970,7 @@
         if (target.matches?.(".fluent-Breadcrumb__item")) {
             const root = target.closest(".fluent-Breadcrumb");
             if (!root) return;
-            const items = $(".fluent-Breadcrumb__item", root);
+            const items = $$(".fluent-Breadcrumb__item", root);
             const index = items.indexOf(target);
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
