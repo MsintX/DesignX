@@ -376,6 +376,14 @@
             }
             if (control.matches(".fluent-ToggleButton,.fluent-PillButton")) control.setAttribute("aria-pressed", String(checked));
         });
+        collect(root, ".fluent-ComboBox").forEach(combo => {
+            combo.setAttribute("role", "combobox");
+            combo.setAttribute("aria-haspopup", "listbox");
+            if (!combo.hasAttribute("aria-expanded")) combo.setAttribute("aria-expanded", "false");
+            const input = $(".fluent-ComboBox__input", combo);
+            if (input) input.setAttribute("aria-autocomplete", "list");
+            else if (!combo.hasAttribute("tabindex")) combo.tabIndex = 0;
+        });
         collect(root, ".fluent-Pivot").forEach(pivot => {
             pivot.setAttribute("role", "tablist");
             $(".fluent-Pivot__item", pivot).forEach(item => {
@@ -442,7 +450,9 @@
         const input = $(".fluent-ComboBox__input", combo);
         const items = (combo.dataset.items || "").split("|").filter(Boolean);
         const menu = make("div", "fluent-MenuFlyout");
+        menu.id = "fluent-combo-menu-" + (++state.ids);
         menu.setAttribute("role", "listbox");
+        combo.setAttribute("aria-controls", menu.id);
         items.forEach((value, index) => {
             const item = make("button", "fluent-MenuFlyout__item", value);
             item.type = "button";
@@ -465,6 +475,8 @@
         menu._anchor = combo;
         combo.setAttribute("aria-expanded", "true");
         positionPopup(menu, combo, "bottom");
+        const selectedItem = menu.children[Number(combo.dataset.selectedIndex || 0)] || menu.firstElementChild;
+        selectedItem?.focus();
         requestAnimationFrame(() => menu.dataset.show = "true");
     }
 
@@ -775,6 +787,22 @@
         if (target.matches?.(".fluent-ToggleSwitch[tabindex],.fluent-ToggleButton[tabindex],.fluent-PillButton[tabindex]") && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
             target.click();
+        }
+        const combo = target.closest?.(".fluent-ComboBox");
+        if (combo && ["ArrowDown", "Enter"].includes(event.key)) {
+            event.preventDefault();
+            openCombo(combo);
+            return;
+        }
+        if (target.matches?.(".fluent-MenuFlyout__item") && ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+            const menu = target.closest(".fluent-MenuFlyout");
+            const items = $(".fluent-MenuFlyout__item:not(:disabled)", menu);
+            const index = items.indexOf(target);
+            const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+            if (items[nextIndex]) {
+                event.preventDefault();
+                items[nextIndex].focus();
+            }
         }
         if (target.matches?.(".fluent-CheckBox") && event.key === " ") {
             event.preventDefault();
