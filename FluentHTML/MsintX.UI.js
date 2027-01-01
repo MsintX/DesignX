@@ -411,7 +411,9 @@
         });
         collect(root, ".fluent-Pivot").forEach(pivot => {
             pivot.setAttribute("role", "tablist");
-            $$(".fluent-Pivot__item", pivot).forEach(item => {
+            const items = $(".fluent-Pivot__item", pivot);
+            if (items.length && !items.some(item => item.dataset.selected === "true")) items[0].dataset.selected = "true";
+            items.forEach(item => {
                 const selected = item.dataset.selected === "true";
                 item.setAttribute("role", "tab");
                 item.setAttribute("aria-selected", String(selected));
@@ -420,12 +422,22 @@
         });
         collect(root, ".fluent-SegmentedControl").forEach(control => {
             control.setAttribute("role", "radiogroup");
-            $$(".fluent-SegmentedControl__item", control).forEach(item => {
+            const items = $(".fluent-SegmentedControl__item", control);
+            if (items.length && !items.some(item => item.dataset.selected === "true")) items[0].dataset.selected = "true";
+            items.forEach(item => {
                 const selected = item.dataset.selected === "true";
                 item.setAttribute("role", "radio");
                 item.setAttribute("aria-checked", String(selected));
                 item.tabIndex = selected ? 0 : -1;
             });
+        });
+        collect(root, ".fluent-Pivot").forEach(pivot => {
+            const item = $(".fluent-Pivot__item[data-selected='true']", pivot) || $(".fluent-Pivot__item", pivot)[0];
+            positionPivotIndicator(pivot, item);
+        });
+        collect(root, ".fluent-SegmentedControl").forEach(control => {
+            const item = $(".fluent-SegmentedControl__item[data-selected='true']", control) || $(".fluent-SegmentedControl__item", control)[0];
+            positionSegmentedPill(control, item);
         });
         collect(root, ".fluent-TabView").forEach(view => {
             const tabs = $$(".fluent-TabView__tab", view);
@@ -465,6 +477,20 @@
                 }
             });
         });
+    }
+
+    function positionPivotIndicator(root, item) {
+        const indicator = $(".fluent-Pivot__indicator", root);
+        if (!indicator || !item) return;
+        indicator.style.width = "16px";
+        indicator.style.transform = "translateX(" + (item.offsetLeft + item.offsetWidth / 2 - 8) + "px)";
+    }
+
+    function positionSegmentedPill(root, item) {
+        const pill = $(".fluent-SegmentedControl__pill", root);
+        if (!pill || !item) return;
+        pill.style.width = item.offsetWidth + "px";
+        pill.style.transform = "translateX(" + item.offsetLeft + "px)";
     }
 
     function toggleState(element, checked) {
@@ -576,7 +602,7 @@
         render();
     }
 
-    function activateTab(tab) {
+    function activateTab(tab, notify = true) {
         const root = tab.closest(".fluent-TabView");
         if (!root) return;
         const tabs = $$(".fluent-TabView__tab", root);
@@ -589,7 +615,7 @@
         });
         const panels = $$(".fluent-TabView__body,[data-tab-panel]", root);
         panels.forEach((panel, i) => panel.hidden = i !== index);
-        emit(root, "change", { index, tab });
+        if (notify) emit(root, "change", { index, tab });
     }
 
     function selectNavigation(item) {
@@ -705,11 +731,7 @@
                 item.setAttribute("aria-selected", String(selected));
                 item.tabIndex = selected ? 0 : -1;
             });
-            const indicator = $(".fluent-Pivot__indicator", root);
-            if (indicator) {
-                indicator.style.width = pivotItem.offsetWidth + "px";
-                indicator.style.transform = "translateX(" + pivotItem.offsetLeft + "px)";
-            }
+            positionPivotIndicator(root, pivotItem);
             emit(root, "change", { value: pivotItem.dataset.value || pivotItem.textContent.trim(), item: pivotItem });
             return;
         }
@@ -725,11 +747,7 @@
                 item.setAttribute("aria-checked", String(selected));
                 item.tabIndex = selected ? 0 : -1;
             });
-            const pill = $(".fluent-SegmentedControl__pill", root);
-            if (pill) {
-                pill.style.width = segment.offsetWidth + "px";
-                pill.style.transform = "translateX(" + segment.offsetLeft + "px)";
-            }
+            positionSegmentedPill(root, segment);
             emit(root, "change", { index: items.indexOf(segment), value: segment.dataset.value || segment.textContent.trim() });
             return;
         }
@@ -979,7 +997,7 @@
         });
         collect(root, ".fluent-TabView").forEach(view => {
             const tabs = $$(".fluent-TabView__tab", view);
-            if (tabs.length && !tabs.some(tab => tab.dataset.active === "true")) activateTab(tabs[0]);
+            if (tabs.length) activateTab(tabs.find(tab => tab.dataset.active === "true") || tabs[0], false);
         });
         collect(root, ".fluent-FlipView").forEach(view => {
             const dots = $$(".fluent-FlipView__dot", view);
