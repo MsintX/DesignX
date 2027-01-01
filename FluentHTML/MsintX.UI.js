@@ -425,7 +425,7 @@
         });
         collect(root, ".fluent-TreeView").forEach(tree => {
             tree.setAttribute("role", "tree");
-            const items = $(".fluent-TreeView__item", tree);
+            const items = $$(".fluent-TreeView__item", tree);
             const selectedExists = items.some(item => item.dataset.selected === "true");
             items.forEach((item, index) => {
                 item.setAttribute("role", "treeitem");
@@ -859,7 +859,7 @@
                     parentGroup.previousElementSibling.focus();
                 }
             } else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
-                const visibleItems = $(".fluent-TreeView__item", tree).filter(item => !item.closest("[hidden]"));
+                const visibleItems = $$(".fluent-TreeView__item", tree).filter(item => !item.closest("[hidden]"));
                 const index = visibleItems.indexOf(target);
                 const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? visibleItems.length - 1 : Math.max(0, Math.min(visibleItems.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
                 if (visibleItems[nextIndex]) {
