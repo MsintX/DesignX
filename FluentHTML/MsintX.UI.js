@@ -546,6 +546,7 @@
             $$(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === group).forEach(item => {
                 item.dataset.checked = String(item === radio);
                 item.setAttribute("aria-checked", String(item === radio));
+                item.tabIndex = item === radio ? 0 : -1;
             });
             emit(radio, "change", { checked: true, value: radio.dataset.value || radio.textContent.trim() });
             return;
@@ -624,6 +625,22 @@
             return;
         }
 
+        const listItem = target.closest(".fluent-ListView__item");
+        if (listItem) {
+            const root = listItem.closest(".fluent-ListView");
+            if (root && !isDisabled(listItem)) {
+                const items = $(".fluent-ListView__item", root);
+                items.forEach(item => {
+                    const selected = item === listItem;
+                    item.dataset.selected = String(selected);
+                    item.setAttribute("aria-selected", String(selected));
+                    item.tabIndex = selected ? 0 : -1;
+                });
+                emit(root, "select", { item: listItem, index: items.indexOf(listItem), value: listItem.dataset.value || listItem.textContent.trim() });
+            }
+            return;
+        }
+
         const treeItem = target.closest(".fluent-TreeView__item");
         if (treeItem) {
             const caret = $(".fluent-TreeView__caret", treeItem);
@@ -685,8 +702,38 @@
             event.preventDefault();
             target.click();
         }
+        if (target.matches?.(".fluent-CheckBox") && event.key === " ") {
+            event.preventDefault();
+            target.click();
+        }
+        if (target.matches?.(".fluent-RadioButton") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+            const group = target.dataset.group || target.getAttribute("name") || "";
+            const root = target.parentElement || document;
+            const radios = $(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === group);
+            const index = radios.indexOf(target);
+            if (radios.length) {
+                event.preventDefault();
+                const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1;
+                const next = radios[(index + direction + radios.length) % radios.length];
+                next.focus();
+                next.click();
+            }
+        }
+        if (target.matches?.(".fluent-ListView__item") && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
+            const items = $(".fluent-ListView__item", target.closest(".fluent-ListView")).filter(item => !isDisabled(item));
+            const index = items.indexOf(target);
+            const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : Math.max(0, Math.min(items.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
+            if (items[nextIndex]) {
+                event.preventDefault();
+                items[nextIndex].focus();
+            }
+        }
+        if (target.matches?.(".fluent-ListView__item") && (event.key === " " || event.key === "Enter")) {
+            event.preventDefault();
+            target.click();
+        }
         if (target.matches?.(".fluent-TabView__tab") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
-            const tabs = $$(".fluent-TabView__tab", target.closest(".fluent-TabView"));
+            const tabs = $(".fluent-TabView__tab", target.closest(".fluent-TabView"));
             const index = tabs.indexOf(target);
             const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
             next.focus(); activateTab(next);
@@ -721,13 +768,22 @@
             if (tabs.length && !tabs.some(tab => tab.dataset.active === "true")) activateTab(tabs[0]);
         });
         collect(root, ".fluent-FlipView").forEach(view => {
-            const dots = $$(".fluent-FlipView__dot", view);
+            const dots = $(".fluent-FlipView__dot", view);
+            const stage = $(".fluent-FlipView__stage", view);
+            if (stage && !view._fluentItems) view._fluentItems = Array.from(stage.children).map(node => node.cloneNode(true));
             if (dots.length) {
                 view.dataset.index = view.dataset.index || "0";
                 dots.forEach((dot, index) => dot.dataset.index = String(index));
-                const stage = $(".fluent-FlipView__stage", view);
-                if (!view._fluentItems && stage) view._fluentItems = Array.from(stage.childNodes).map(node => node.cloneNode(true));
             }
+        });
+        collect(root, ".fluent-ListView").forEach(list => {
+            if (!list.hasAttribute("role")) list.setAttribute("role", "listbox");
+            $(".fluent-ListView__item", list).forEach(item => {
+                if (!item.hasAttribute("role")) item.setAttribute("role", "option");
+                const selected = item.dataset.selected === "true";
+                item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+            });
         });
         collect(root, ".fluent-ToolTip").forEach(tip => {
             const anchor = tip.parentElement;
