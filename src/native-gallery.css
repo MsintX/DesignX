@@ -28,7 +28,7 @@
 .fluent-RadioButton { cursor: default; }
 .fluent-ToggleSwitch { cursor: default; user-select: none; }
 .fluent-Slider { max-width: 100%; }
-.fluent-Slider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 24px; opacity: 0; margin: 0; cursor: pointer; }
+.fluent-Slider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 24px; opacity: 0; margin: 0; cursor: default; }
 .fluent-Slider__handle { pointer-events: none; }
 .fluent-SpinBox { display: flex; align-items: stretch; width: 150px; }
 .fluent-SpinBox > .fluent-TextBox { min-width: 0; flex: 1; }
@@ -74,7 +74,7 @@
 .setcard__colors { display: flex; align-items: center; gap: 8px; }
 .setcard__color { width: 20px; height: 20px; border: 1px solid #0002; border-radius: 1px; cursor: default; position: relative; }
 .setcard__color[data-selected="true"]::after { content: ""; position: absolute; inset: -4px; border: 1px solid var(--theme-primary); border-radius: 1px; }
-.setcard__color--custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.setcard__color--custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: default; }
 [data-theme="dark"] .dx-titlebar,
 [data-theme="dark"] .dx-sidebar {
   background: var(--f-acrylic);
