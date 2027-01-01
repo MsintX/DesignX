@@ -595,7 +595,8 @@
         closeCalendar();
         const wrapper = field.closest(".fluent-CalendarDatePicker");
         if (!wrapper) return;
-        const initial = wrapper.dataset.date ? new Date(wrapper.dataset.date + "T00:00:00") : new Date();
+        const parsedDate = wrapper.dataset.date ? new Date(wrapper.dataset.date + "T00:00:00") : new Date();
+        const initial = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
         let view = new Date(initial.getFullYear(), initial.getMonth(), 1);
         const popup = make("div", "fluent-CalendarDatePicker__popup");
         popup.id = "fluent-calendar-" + (++state.ids);
@@ -739,7 +740,11 @@
         if (combo && !target.closest("input")) { openCombo(combo); return; }
 
         const dateField = target.closest(".fluent-CalendarDatePicker__field");
-        if (dateField) { showCalendar(dateField); return; }
+        if (dateField) {
+            if (state.calendar?._anchor === dateField) closeCalendar();
+            else showCalendar(dateField);
+            return;
+        }
 
         const spinButton = target.closest(".fluent-SpinBox__btn");
         if (spinButton) {
