@@ -372,9 +372,60 @@
                 control.setAttribute("role", "radio");
                 control.tabIndex = checked ? 0 : -1;
                 const group = control.parentElement;
-                if (group && $$(".fluent-RadioButton", group).length > 1 && !group.hasAttribute("role")) group.setAttribute("role", "radiogroup");
+                if (group && $(".fluent-RadioButton", group).length > 1 && !group.hasAttribute("role")) group.setAttribute("role", "radiogroup");
             }
             if (control.matches(".fluent-ToggleButton,.fluent-PillButton")) control.setAttribute("aria-pressed", String(checked));
+        });
+        collect(root, ".fluent-Pivot").forEach(pivot => {
+            pivot.setAttribute("role", "tablist");
+            $(".fluent-Pivot__item", pivot).forEach(item => {
+                const selected = item.dataset.selected === "true";
+                item.setAttribute("role", "tab");
+                item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+            });
+        });
+        collect(root, ".fluent-SegmentedControl").forEach(control => {
+            control.setAttribute("role", "radiogroup");
+            $(".fluent-SegmentedControl__item", control).forEach(item => {
+                const selected = item.dataset.selected === "true";
+                item.setAttribute("role", "radio");
+                item.setAttribute("aria-checked", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+            });
+        });
+        collect(root, ".fluent-TabView").forEach(view => {
+            const tabs = $(".fluent-TabView__tab", view);
+            const panels = $(".fluent-TabView__body,[data-tab-panel]", view);
+            $(".fluent-TabView__tabs", view)?.setAttribute("role", "tablist");
+            tabs.forEach((tab, index) => {
+                const selected = tab.dataset.active === "true";
+                tab.setAttribute("role", "tab");
+                tab.setAttribute("aria-selected", String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+                if (panels[index]) {
+                    if (!panels[index].id) panels[index].id = "fluent-tabpanel-" + (++state.ids);
+                    tab.setAttribute("aria-controls", panels[index].id);
+                    panels[index].setAttribute("role", "tabpanel");
+                    panels[index].setAttribute("aria-labelledby", tab.id || (tab.id = "fluent-tab-" + (++state.ids)));
+                }
+            });
+        });
+        collect(root, ".fluent-Card--clickable").forEach(card => {
+            card.setAttribute("role", "button");
+            if (!card.hasAttribute("tabindex")) card.tabIndex = 0;
+        });
+        collect(root, ".fluent-TreeView").forEach(tree => {
+            tree.setAttribute("role", "tree");
+            $(".fluent-TreeView__item", tree).forEach(item => {
+                item.setAttribute("role", "treeitem");
+                const caret = $(".fluent-TreeView__caret", item);
+                const group = item.nextElementSibling;
+                if (caret && group && group.matches("[role='group'],.fluent-TreeView__children,.dx-tree-children")) {
+                    group.setAttribute("role", "group");
+                    item.setAttribute("aria-expanded", String(!group.hidden));
+                }
+            });
         });
     }
 
@@ -484,6 +535,7 @@
         const index = tabs.indexOf(tab);
         tabs.forEach((item, i) => {
             item.dataset.active = String(i === index);
+            item.setAttribute("role", "tab");
             item.setAttribute("aria-selected", String(i === index));
             item.tabIndex = i === index ? 0 : -1;
         });
@@ -598,7 +650,12 @@
         const pivotItem = target.closest(".fluent-Pivot__item");
         if (pivotItem) {
             const root = pivotItem.closest(".fluent-Pivot");
-            $$(".fluent-Pivot__item", root).forEach(item => item.dataset.selected = String(item === pivotItem));
+            $(".fluent-Pivot__item", root).forEach(item => {
+                const selected = item === pivotItem;
+                item.dataset.selected = String(selected);
+                item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+            });
             const indicator = $(".fluent-Pivot__indicator", root);
             if (indicator) {
                 indicator.style.width = pivotItem.offsetWidth + "px";
@@ -612,7 +669,12 @@
         if (segment) {
             const root = segment.closest(".fluent-SegmentedControl");
             const items = $$(".fluent-SegmentedControl__item", root);
-            items.forEach(item => item.dataset.selected = String(item === segment));
+            items.forEach(item => {
+                const selected = item === segment;
+                item.dataset.selected = String(selected);
+                item.setAttribute("aria-checked", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+            });
             const pill = $(".fluent-SegmentedControl__pill", root);
             if (pill) {
                 pill.style.width = segment.offsetWidth + "px";
@@ -741,6 +803,23 @@
             }
         }
         if (target.matches?.(".fluent-ListView__item") && (event.key === " " || event.key === "Enter")) {
+            event.preventDefault();
+            target.click();
+        }
+        if (target.matches?.(".fluent-Pivot__item,.fluent-SegmentedControl__item") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+            const pivot = target.matches(".fluent-Pivot__item");
+            const root = target.closest(pivot ? ".fluent-Pivot" : ".fluent-SegmentedControl");
+            const selector = pivot ? ".fluent-Pivot__item" : ".fluent-SegmentedControl__item";
+            const items = $(selector, root);
+            const index = items.indexOf(target);
+            const next = items[(index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length];
+            if (next) {
+                event.preventDefault();
+                next.focus();
+                next.click();
+            }
+        }
+        if (target.matches?.(".fluent-Card--clickable") && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
             target.click();
         }
