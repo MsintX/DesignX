@@ -559,7 +559,6 @@
                 item.dataset.checked = String(item === radio);
                 item.setAttribute("aria-checked", String(item === radio));
                 item.tabIndex = item === radio ? 0 : -1;
-                item.tabIndex = item === radio ? 0 : -1;
             });
             emit(radio, "change", { checked: true, value: radio.dataset.value || radio.textContent.trim() });
             return;
