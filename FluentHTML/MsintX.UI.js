@@ -1,209 +1,751 @@
 (() => {
     "use strict";
 
-    const PRIMARY_BUTTON = "fluent-PrimaryButton";
-    const BUTTON = "fluent-Button";
+    if (window.MsintXUI) return;
 
-    const TEXT_BOX = "fluent-TextBox";
-    const TEXT_BOX_WRAP = "fluent-TextBox-wrap";
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const make = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    };
+    const emit = (element, name, detail = {}) => element.dispatchEvent(
+        new CustomEvent(name, { bubbles: true, detail })
+    );
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const escape = value => String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const isElement = value => value instanceof Element;
+    const isDisabled = element => element.matches(":disabled,[aria-disabled='true'],[data-disabled='true']");
+    const focusable = root => $$("button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex='-1'])", root);
 
-
-    // ContentDialog 按钮预设
-    const OK = Object.freeze([
-        { text: "确定", value: "OK", primary: true }
-    ]);
-
+    const OK = Object.freeze([{ text: "确定", value: "OK", primary: true }]);
     const OKCancel = Object.freeze([
         { text: "确定", value: "OK", primary: true },
         { text: "取消", value: "Cancel" }
     ]);
-
     const YesNo = Object.freeze([
         { text: "是", value: "Yes", primary: true },
         { text: "否", value: "No" }
     ]);
-
     const YesNoCancel = Object.freeze([
         { text: "是", value: "Yes", primary: true },
         { text: "否", value: "No" },
         { text: "取消", value: "Cancel" }
     ]);
 
-    // ContentDialog 公共 API
-    const ContentDialog = (() => {
-        let activeMask = null;
-        let dialogId = 0;
+    const state = {
+        dialog: null,
+        flyout: null,
+        menu: null,
+        tip: null,
+        calendar: null,
+        observer: null,
+        initialized: false,
+        ids: 0
+    };
 
-        function show(content, title, buttons = OK) {
-            if (activeMask) return Promise.resolve(null);
+    function normalizeButtons(buttons) {
+        if (!Array.isArray(buttons)) return OK;
+        return buttons.map((item, index) => typeof item === "string"
+            ? { text: item, value: item, primary: index === 0 }
+            : { text: String(item.text ?? item.label ?? item.value ?? ""), value: item.value ?? item.text, primary: !!item.primary, disabled: !!item.disabled });
+    }
 
+    const ContentDialog = Object.freeze({
+        Show(content, title = "", buttons = OK) {
+            if (state.dialog) return Promise.resolve(null);
             return new Promise(resolve => {
                 const previousFocus = document.activeElement;
-                const mask = document.createElement("div");
-                mask.className = "fluent-DialogMask";
-                mask.setAttribute("data-content-dialog", "");
-                
-                const dialog = document.createElement("div");
-                dialog.className = "fluent-Dialog";
+                const mask = make("div", "fluent-DialogMask");
+                mask.dataset.contentDialog = "";
+                const dialog = make("div", "fluent-Dialog");
                 dialog.setAttribute("role", "dialog");
                 dialog.setAttribute("aria-modal", "true");
-
-                const body = document.createElement("div");
-                body.className = "fluent-Dialog__body";
-
-                const heading = document.createElement("div");
-                heading.className = "fluent-Dialog__title";
-                heading.id = `fluent-content-dialog-title-${++dialogId}`;
-                heading.textContent = title ?? "";
+                const body = make("div", "fluent-Dialog__body");
+                const heading = make("div", "fluent-Dialog__title", title);
+                heading.id = "fluent-dialog-title-" + (++state.ids);
                 dialog.setAttribute("aria-labelledby", heading.id);
-
-                const message = document.createElement("div");
-                message.className = "fluent-Dialog__content";
-                message.textContent = content ?? "";
-
+                const message = make("div", "fluent-Dialog__content");
+                if (content instanceof Node) message.append(content);
+                else message.textContent = content == null ? "" : String(content);
+                const group = make("div", "fluent-Dialog__buttons");
                 body.append(heading, message);
-
-                const buttonGroup = document.createElement("div");
-                buttonGroup.className = "fluent-Dialog__buttons";
-
                 let closed = false;
-
-                function close(result) {
+                const finish = result => {
                     if (closed) return;
                     closed = true;
-
                     mask.classList.remove("fluent-DialogMask--enter");
                     mask.classList.add("fluent-DialogMask--leave");
                     dialog.classList.remove("fluent-Dialog--enter");
                     dialog.classList.add("fluent-Dialog--leave");
-
-                    document.removeEventListener("keydown", handleKeyDown);
-
+                    document.removeEventListener("keydown", onKey);
                     window.setTimeout(() => {
                         mask.remove();
-                        if (activeMask === mask) activeMask = null;
-                        if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
-                            previousFocus.focus();
-                        }
+                        if (state.dialog === mask) state.dialog = null;
+                        if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus();
                         resolve(result);
-                    }, 100);
-                }
-
-                function handleKeyDown(event) {
+                    }, 110);
+                };
+                const onKey = event => {
                     if (event.key === "Escape") {
                         event.preventDefault();
-                        close(null);
+                        finish(null);
+                    } else if (event.key === "Tab") {
+                        const items = focusable(dialog);
+                        if (!items.length) return;
+                        const first = items[0], last = items[items.length - 1];
+                        if (event.shiftKey && document.activeElement === first) {
+                            event.preventDefault(); last.focus();
+                        } else if (!event.shiftKey && document.activeElement === last) {
+                            event.preventDefault(); first.focus();
+                        }
                     }
-                }
-
-                for (const item of buttons) {
-                    const button = document.createElement("button");
+                };
+                for (const item of normalizeButtons(buttons)) {
+                    const button = make("button", item.primary ? "fluent-Button fluent-PrimaryButton" : "fluent-Button", item.text);
                     button.type = "button";
-                    button.className = item.primary
-                        ? "fluent-Button fluent-PrimaryButton"
-                        : "fluent-Button";
-                    button.textContent = item.text;
-                    button.addEventListener("click", () => close(item.value));
-                    buttonGroup.append(button);
+                    button.disabled = item.disabled;
+                    button.addEventListener("click", () => finish(item.value));
+                    group.append(button);
                 }
-
-                dialog.append(body, buttonGroup);
+                dialog.append(body, group);
                 mask.append(dialog);
-
                 mask.addEventListener("click", event => {
-                    if (event.target === mask) close(null);
+                    if (event.target === mask) finish(null);
                 });
-
-                document.addEventListener("keydown", handleKeyDown);
-                document.body.append(mask);
-                activeMask = mask;
-
+                document.addEventListener("keydown", onKey);
+                (document.body || document.documentElement).append(mask);
+                state.dialog = mask;
                 requestAnimationFrame(() => {
                     if (!mask.isConnected || closed) return;
                     mask.classList.add("fluent-DialogMask--enter");
                     dialog.classList.add("fluent-Dialog--enter");
-                    buttonGroup.querySelector("button")?.focus();
+                    $("button:not(:disabled)", group)?.focus();
                 });
             });
+        },
+        Close(result = null) {
+            const mask = state.dialog;
+            if (!mask) return false;
+            const button = $("button", mask);
+            if (button) button.click();
+            else mask.remove();
+            return true;
         }
+    });
 
-        return Object.freeze({ Show: show });
-    })();
+    function closeFloating(which) {
+        const current = state[which];
+        if (!current) return;
+        current.remove();
+        state[which] = null;
+        if (current._anchor) current._anchor.setAttribute("aria-expanded", "false");
+    }
 
-    window.ContentDialog = ContentDialog;
-    window.OK = OK;
-    window.OKCancel = OKCancel;
-    window.YesNo = YesNo;
-    window.YesNoCancel = YesNoCancel;
+    function positionPopup(popup, anchor, preferred = "bottom") {
+        const rect = anchor.getBoundingClientRect();
+        const width = popup.offsetWidth || 240;
+        const height = popup.offsetHeight || 120;
+        const gap = 4;
+        const below = rect.bottom + height + gap <= innerHeight;
+        const above = rect.top - height - gap >= 0;
+        const useAbove = preferred === "top" ? above || !below : !below && above;
+        popup.style.position = "fixed";
+        popup.style.left = clamp(rect.left, 4, Math.max(4, innerWidth - width - 4)) + "px";
+        popup.style.top = (useAbove ? Math.max(4, rect.top - height - gap) : Math.min(innerHeight - height - 4, rect.bottom + gap)) + "px";
+        popup.dataset.placement = useAbove ? "top" : "bottom";
+    }
 
-    // 主要按钮继承普通按钮
-    function processPrimaryButton(element) {
-        if (
-            element instanceof HTMLElement &&
-            element.classList.contains(PRIMARY_BUTTON)
-        ) {
-            element.classList.add(BUTTON);
+    const Flyout = Object.freeze({
+        Show(anchor, content, options = {}) {
+            if (!isElement(anchor)) throw new TypeError("Flyout.Show requires an anchor element.");
+            closeFloating("flyout");
+            closeFloating("menu");
+            const node = make("div", "fluent-Flyout" + (options.className ? " " + options.className : ""));
+            if (options.title) node.append(make("div", "fluent-Flyout__title", options.title));
+            const body = make("div", "fluent-Flyout__content");
+            if (content instanceof Node) body.append(content);
+            else if (typeof content === "string" && options.html === true) body.innerHTML = content;
+            else body.textContent = content == null ? "" : String(content);
+            node.append(body);
+            (document.body || document.documentElement).append(node);
+            state.flyout = node;
+            node._anchor = anchor;
+            anchor.setAttribute("aria-expanded", "true");
+            positionPopup(node, anchor, options.placement || "bottom");
+            requestAnimationFrame(() => node.dataset.show = "true");
+            return node;
+        },
+        Close() { closeFloating("flyout"); }
+    });
+
+    const TeachingTip = Object.freeze({
+        Show(anchor, title, content, options = {}) {
+            if (!isElement(anchor)) throw new TypeError("TeachingTip.Show requires an anchor element.");
+            closeFloating("tip");
+            const node = make("div", "fluent-TeachingTip");
+            node.append(make("div", "fluent-TeachingTip__title", title ?? ""));
+            node.append(make("div", "fluent-TeachingTip__content", content ?? ""));
+            const actions = make("div", "fluent-TeachingTip__actions");
+            const close = make("button", "fluent-Button fluent-PrimaryButton", options.buttonText || "知道了");
+            close.type = "button";
+            close.addEventListener("click", () => closeFloating("tip"));
+            actions.append(close);
+            if (options.dismissText) {
+                const dismiss = make("button", "fluent-Button", options.dismissText);
+                dismiss.type = "button";
+                dismiss.addEventListener("click", () => closeFloating("tip"));
+                actions.append(dismiss);
+            }
+            node.append(actions);
+            (document.body || document.documentElement).append(node);
+            state.tip = node;
+            node._anchor = anchor;
+            anchor.setAttribute("aria-expanded", "true");
+            positionPopup(node, anchor, options.placement || "bottom");
+            requestAnimationFrame(() => node.dataset.show = "true");
+            return node;
+        },
+        Close() { closeFloating("tip"); }
+    });
+
+    const MenuFlyout = Object.freeze({
+        Show(anchor, items = [], options = {}) {
+            if (!isElement(anchor)) throw new TypeError("MenuFlyout.Show requires an anchor element.");
+            closeFloating("menu");
+            const menu = make("div", "fluent-MenuFlyout");
+            menu.setAttribute("role", "menu");
+            for (const item of items) {
+                if (item === null || item.separator) {
+                    menu.append(make("div", "fluent-MenuFlyout__separator"));
+                    continue;
+                }
+                const button = make("button", "fluent-MenuFlyout__item", item.text ?? item.label ?? "");
+                button.type = "button";
+                button.setAttribute("role", "menuitem");
+                button.disabled = !!item.disabled;
+                if (item.checked) button.dataset.checked = "true";
+                if (item.icon instanceof Node) button.prepend(item.icon);
+                button.addEventListener("click", () => {
+                    closeFloating("menu");
+                    if (typeof item.onClick === "function") item.onClick(item);
+                    emit(anchor, "fluent-select", { item });
+                });
+                menu.append(button);
+            }
+            (document.body || document.documentElement).append(menu);
+            state.menu = menu;
+            menu._anchor = anchor;
+            anchor.setAttribute("aria-expanded", "true");
+            positionPopup(menu, anchor, options.placement || "bottom");
+            requestAnimationFrame(() => menu.dataset.show = "true");
+            focusable(menu)[0]?.focus();
+            return menu;
+        },
+        Close() { closeFloating("menu"); }
+    });
+
+    const InfoBar = Object.freeze({
+        Show(message, type = "info", options = {}) {
+            const bar = make("div", "fluent-InfoBar fluent-InfoBar--enter");
+            bar.dataset.type = type;
+            if (options.title) bar.append(make("b", "fluent-InfoBar__title", options.title));
+            bar.append(make("span", "fluent-InfoBar__content", message ?? ""));
+            const close = make("button", "fluent-InfoBar__close", "×");
+            close.type = "button";
+            close.setAttribute("aria-label", options.closeLabel || "关闭");
+            close.addEventListener("click", () => {
+                bar.classList.add("fluent-InfoBar--leave");
+                window.setTimeout(() => bar.remove(), 220);
+            });
+            bar.append(close);
+            (options.parent || document.body || document.documentElement).append(bar);
+            if (Number(options.duration) > 0) window.setTimeout(() => {
+                if (!bar.isConnected) return;
+                bar.classList.add("fluent-InfoBar--leave");
+                window.setTimeout(() => bar.remove(), 220);
+            }, Number(options.duration));
+            return bar;
+        }
+    });
+
+    const ToolTip = Object.freeze({
+        Attach(element, text) {
+            if (!isElement(element)) return;
+            element.dataset.tooltip = String(text ?? "");
+            element.setAttribute("aria-label", element.getAttribute("aria-label") || String(text ?? ""));
+        }
+    });
+
+    function ensureButtonInheritance(root) {
+        if (root.matches?.(".fluent-PrimaryButton")) root.classList.add("fluent-Button");
+        $$(".fluent-PrimaryButton", root).forEach(element => element.classList.add("fluent-Button"));
+    }
+
+    function ensureTextBox(root) {
+        const inputs = [];
+        if (root.matches?.(".fluent-TextBox")) inputs.push(root);
+        inputs.push(...$$(".fluent-TextBox", root));
+        for (const input of inputs) {
+            if (input.parentElement?.classList.contains("fluent-TextBox-wrap")) continue;
+            if (!input.parentNode) continue;
+            const wrapper = make("div", "fluent-TextBox-wrap");
+            input.parentNode.insertBefore(wrapper, input);
+            wrapper.append(input);
         }
     }
 
-    // 文本框焦点样式
-    function processTextBox(element) {
-        if (
-            !(element instanceof HTMLElement) ||
-            !element.classList.contains(TEXT_BOX)
-        ) {
+    function initProgress(root) {
+        const bars = [];
+        if (root.matches?.(".fluent-ProgressBar")) bars.push(root);
+        bars.push(...$$( ".fluent-ProgressBar", root));
+        for (const bar of bars) {
+            const value = Number(bar.dataset.value);
+            if (Number.isFinite(value)) {
+                const fill = $(".fluent-ProgressBar__bar", bar);
+                if (fill) fill.style.width = clamp(value, 0, 100) + "%";
+                bar.setAttribute("role", "progressbar");
+                bar.setAttribute("aria-valuenow", String(clamp(value, 0, 100)));
+            }
+        }
+    }
+
+    function process(root) {
+        if (!isElement(root)) return;
+        ensureButtonInheritance(root);
+        ensureTextBox(root);
+        initProgress(root);
+        $$(".fluent-ToggleSwitch,.fluent-CheckBox,.fluent-RadioButton,.fluent-ToggleButton,.fluent-PillButton", root).forEach(control => {
+            if (control.hasAttribute("data-checked")) control.setAttribute("aria-checked", control.dataset.checked === "true" ? "true" : "false");
+        });
+    }
+
+    function toggleState(element, checked) {
+        element.dataset.checked = String(checked);
+        element.setAttribute("aria-checked", String(checked));
+        if (element.matches("button,.fluent-ToggleButton,.fluent-PillButton")) element.setAttribute("aria-pressed", String(checked));
+        emit(element, "fluent-change", { checked });
+        emit(element, "change", { checked });
+    }
+
+    function openCombo(combo) {
+        closeFloating("menu");
+        const input = $(".fluent-ComboBox__input", combo);
+        const items = (combo.dataset.items || "").split("|").filter(Boolean);
+        const menu = make("div", "fluent-MenuFlyout");
+        menu.setAttribute("role", "listbox");
+        items.forEach((value, index) => {
+            const item = make("button", "fluent-MenuFlyout__item", value);
+            item.type = "button";
+            item.setAttribute("role", "option");
+            item.setAttribute("aria-selected", String(index === Number(combo.dataset.selectedIndex || 0)));
+            item.addEventListener("click", () => {
+                if (input) input.value = value;
+                else {
+                    const label = Array.from(combo.children).find(child => !child.classList.contains("fluent-ComboBox__chevron"));
+                    if (label) label.textContent = value;
+                }
+                combo.dataset.selectedIndex = String(index);
+                emit(combo, "change", { value, index });
+                closeFloating("menu");
+            });
+            menu.append(item);
+        });
+        (document.body || document.documentElement).append(menu);
+        state.menu = menu;
+        menu._anchor = combo;
+        combo.setAttribute("aria-expanded", "true");
+        positionPopup(menu, combo, "bottom");
+        requestAnimationFrame(() => menu.dataset.show = "true");
+    }
+
+    function closeCalendar() {
+        const popup = state.calendar;
+        if (!popup) return;
+        popup.remove();
+        if (popup._anchor) popup._anchor.dataset.open = "false";
+        state.calendar = null;
+    }
+
+    function formatDate(date) {
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+    }
+
+    function showCalendar(field) {
+        closeCalendar();
+        const wrapper = field.closest(".fluent-CalendarDatePicker");
+        if (!wrapper) return;
+        const initial = wrapper.dataset.date ? new Date(wrapper.dataset.date + "T00:00:00") : new Date();
+        let view = new Date(initial.getFullYear(), initial.getMonth(), 1);
+        const popup = make("div", "fluent-CalendarDatePicker__popup");
+        state.calendar = popup;
+        popup._anchor = field;
+        wrapper.dataset.open = "true";
+
+        function render() {
+            popup.replaceChildren();
+            const header = make("div", "fluent-CalendarDatePicker__header");
+            const prev = make("button", "fluent-CalendarDatePicker__nav", "‹");
+            const next = make("button", "fluent-CalendarDatePicker__nav", "›");
+            const title = make("span", "fluent-CalendarDatePicker__title", view.getFullYear() + " 年 " + (view.getMonth() + 1) + " 月");
+            prev.type = next.type = "button";
+            prev.addEventListener("click", () => { view.setMonth(view.getMonth() - 1); render(); });
+            next.addEventListener("click", () => { view.setMonth(view.getMonth() + 1); render(); });
+            header.append(prev, title, next);
+            const week = make("div", "fluent-CalendarDatePicker__week");
+            ["日", "一", "二", "三", "四", "五", "六"].forEach(day => week.append(make("span", "", day)));
+            const grid = make("div", "fluent-CalendarDatePicker__grid");
+            const offset = new Date(view.getFullYear(), view.getMonth(), 1).getDay();
+            const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+            for (let i = 0; i < offset; i++) grid.append(make("span", ""));
+            for (let day = 1; day <= count; day++) {
+                const button = make("button", "fluent-CalendarDatePicker__day", String(day));
+                button.type = "button";
+                const date = new Date(view.getFullYear(), view.getMonth(), day);
+                button.dataset.selected = String(formatDate(date) === formatDate(initial));
+                button.addEventListener("click", () => {
+                    wrapper.dataset.date = formatDate(date);
+                    const label = $(".fluent-CalendarDatePicker__text", wrapper);
+                    if (label) label.textContent = formatDate(date);
+                    emit(wrapper, "change", { value: date, text: formatDate(date) });
+                    closeCalendar();
+                });
+                grid.append(button);
+            }
+            popup.append(header, week, grid);
+            positionPopup(popup, field, "bottom");
+        }
+        (document.body || document.documentElement).append(popup);
+        render();
+    }
+
+    function activateTab(tab) {
+        const root = tab.closest(".fluent-TabView");
+        if (!root) return;
+        const tabs = $$(".fluent-TabView__tab", root);
+        const index = tabs.indexOf(tab);
+        tabs.forEach((item, i) => {
+            item.dataset.active = String(i === index);
+            item.setAttribute("aria-selected", String(i === index));
+            item.tabIndex = i === index ? 0 : -1;
+        });
+        const panels = $$(".fluent-TabView__body,[data-tab-panel]", root);
+        panels.forEach((panel, i) => panel.hidden = i !== index);
+        emit(root, "change", { index, tab });
+    }
+
+    function selectNavigation(item) {
+        const root = item.closest(".fluent-NavigationView");
+        if (!root) return;
+        $$(".fluent-NavigationView__item", root).forEach(node => {
+            const selected = node === item;
+            node.dataset.selected = String(selected);
+            node.setAttribute("aria-current", selected ? "page" : "false");
+        });
+        emit(root, "navigate", { item, value: item.dataset.value || item.textContent.trim() });
+    }
+
+    function activateFlip(container, index) {
+        const stage = $(".fluent-FlipView__stage", container);
+        const dots = $$(".fluent-FlipView__dot", container);
+        const items = container._fluentItems || [];
+        if (!stage || !items.length) return;
+        const next = (index + items.length) % items.length;
+        container.dataset.index = String(next);
+        stage.replaceChildren();
+        const item = items[next];
+        if (item instanceof Node) stage.append(item.cloneNode(true));
+        else if (typeof item === "string") stage.textContent = item;
+        else if (item && item.nodeType) stage.append(item);
+        dots.forEach((dot, i) => dot.dataset.active = String(i === next));
+        emit(container, "change", { index: next, item });
+    }
+
+    function onClick(event) {
+        const target = event.target;
+        if (!isElement(target)) return;
+
+        const dialogClose = target.closest("[data-dialog-close]");
+        if (dialogClose && state.dialog) { state.dialog.remove(); state.dialog = null; return; }
+
+        const toggle = target.closest(".fluent-ToggleSwitch,.fluent-ToggleButton,.fluent-PillButton,[data-fluent-toggle]");
+        if (toggle && !isDisabled(toggle)) {
+            event.preventDefault();
+            toggleState(toggle, toggle.dataset.checked !== "true");
             return;
         }
 
-        // 已经有容器 不重复包装
-        if (element.parentElement?.classList.contains(TEXT_BOX_WRAP)) {
+        const checkbox = target.closest(".fluent-CheckBox");
+        if (checkbox && !isDisabled(checkbox)) {
+            const next = checkbox.dataset.checked !== "true";
+            checkbox.dataset.checked = String(next);
+            checkbox.setAttribute("aria-checked", String(next));
+            emit(checkbox, "change", { checked: next });
             return;
         }
 
-        const wrapper = document.createElement("div");
-        wrapper.className = TEXT_BOX_WRAP;
+        const radio = target.closest(".fluent-RadioButton");
+        if (radio && !isDisabled(radio)) {
+            const group = radio.dataset.group || radio.getAttribute("name") || "";
+            const root = radio.parentElement || document;
+            $$(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === group).forEach(item => {
+                item.dataset.checked = String(item === radio);
+                item.setAttribute("aria-checked", String(item === radio));
+            });
+            emit(radio, "change", { checked: true, value: radio.dataset.value || radio.textContent.trim() });
+            return;
+        }
 
-        element.parentNode.insertBefore(wrapper, element);
-        wrapper.appendChild(element);
+        const combo = target.closest(".fluent-ComboBox");
+        if (combo && !target.closest("input")) { openCombo(combo); return; }
+
+        const dateField = target.closest(".fluent-CalendarDatePicker__field");
+        if (dateField) { showCalendar(dateField); return; }
+
+        const spinButton = target.closest(".fluent-SpinBox__btn");
+        if (spinButton) {
+            const root = spinButton.closest(".fluent-SpinBox");
+            const input = $("input", root);
+            if (!input || input.disabled) return;
+            const step = Number(input.step) || 1;
+            const min = input.min === "" ? -Infinity : Number(input.min);
+            const max = input.max === "" ? Infinity : Number(input.max);
+            input.value = String(clamp((Number(input.value) || 0) + (Number(spinButton.dataset.value || spinButton.dataset.spin) || 0) * step, min, max));
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            return;
+        }
+
+        const password = target.closest(".fluent-TextBox__toggle");
+        if (password) {
+            const wrapper = password.closest(".fluent-TextBox-wrap--password");
+            const input = $("input", wrapper);
+            if (input) {
+                input.type = input.type === "password" ? "text" : "password";
+                password.setAttribute("aria-label", input.type === "password" ? "显示密码" : "隐藏密码");
+            }
+            return;
+        }
+
+        const pivotItem = target.closest(".fluent-Pivot__item");
+        if (pivotItem) {
+            const root = pivotItem.closest(".fluent-Pivot");
+            $$(".fluent-Pivot__item", root).forEach(item => item.dataset.selected = String(item === pivotItem));
+            const indicator = $(".fluent-Pivot__indicator", root);
+            if (indicator) {
+                indicator.style.width = pivotItem.offsetWidth + "px";
+                indicator.style.transform = "translateX(" + pivotItem.offsetLeft + "px)";
+            }
+            emit(root, "change", { value: pivotItem.dataset.value || pivotItem.textContent.trim(), item: pivotItem });
+            return;
+        }
+
+        const segment = target.closest(".fluent-SegmentedControl__item");
+        if (segment) {
+            const root = segment.closest(".fluent-SegmentedControl");
+            const items = $$(".fluent-SegmentedControl__item", root);
+            items.forEach(item => item.dataset.selected = String(item === segment));
+            const pill = $(".fluent-SegmentedControl__pill", root);
+            if (pill) {
+                pill.style.width = segment.offsetWidth + "px";
+                pill.style.transform = "translateX(" + segment.offsetLeft + "px)";
+            }
+            emit(root, "change", { index: items.indexOf(segment), value: segment.dataset.value || segment.textContent.trim() });
+            return;
+        }
+
+        const tab = target.closest(".fluent-TabView__tab");
+        if (tab) { activateTab(tab); return; }
+
+        const breadcrumb = target.closest(".fluent-Breadcrumb__item");
+        if (breadcrumb) {
+            const root = breadcrumb.closest(".fluent-Breadcrumb");
+            $$(".fluent-Breadcrumb__item", root).forEach(item => {
+                item.dataset.last = String(item === breadcrumb);
+                if (item === breadcrumb) item.setAttribute("aria-current", "page");
+                else item.removeAttribute("aria-current");
+            });
+            emit(root, "navigate", { item: breadcrumb, index: $$(".fluent-Breadcrumb__item", root).indexOf(breadcrumb) });
+            return;
+        }
+
+        const treeItem = target.closest(".fluent-TreeView__item");
+        if (treeItem) {
+            const caret = $(".fluent-TreeView__caret", treeItem);
+            const childGroup = treeItem.nextElementSibling;
+            if (caret && childGroup) {
+                childGroup.hidden = !childGroup.hidden;
+                caret.dataset.open = String(!childGroup.hidden);
+                treeItem.setAttribute("aria-expanded", String(!childGroup.hidden));
+            }
+            const root = treeItem.closest(".fluent-TreeView");
+            $$(".fluent-TreeView__item", root).forEach(item => item.dataset.selected = String(item === treeItem));
+            emit(root, "select", { item: treeItem, value: treeItem.dataset.value || treeItem.textContent.trim() });
+            return;
+        }
+
+        const flipNav = target.closest(".fluent-FlipView__nav,.fluent-FlipView__dot");
+        if (flipNav) {
+            const root = flipNav.closest(".fluent-FlipView");
+            const current = Number(root.dataset.index || 0);
+            if (flipNav.classList.contains("fluent-FlipView__dot")) activateFlip(root, Number(flipNav.dataset.index || Array.from(flipNav.parentElement.children).indexOf(flipNav)));
+            else activateFlip(root, current + (flipNav.classList.contains("fluent-FlipView__nav--next") ? 1 : -1));
+            return;
+        }
+
+        const navItem = target.closest(".fluent-NavigationView__item");
+        if (navItem) { selectNavigation(navItem); return; }
+
+        const menuItem = target.closest(".fluent-MenuFlyout__item");
+        if (menuItem && state.menu && state.menu.contains(menuItem)) return;
+
+        const infoClose = target.closest(".fluent-InfoBar__close");
+        if (infoClose) {
+            const bar = infoClose.closest(".fluent-InfoBar");
+            bar.classList.add("fluent-InfoBar--leave");
+            window.setTimeout(() => bar.remove(), 220);
+            return;
+        }
+
+        const dropdown = target.closest(".fluent-DropDownButton,.fluent-SplitButton-caret");
+        if (dropdown) {
+            const root = dropdown.closest(".fluent-DropDownButton,.fluent-SplitButton") || dropdown;
+            const values = (root.dataset.items || "").split("|").filter(Boolean);
+            MenuFlyout.Show(root, values.map(value => ({ text: value, value, onClick: item => emit(root, "select", item) })));
+            return;
+        }
+
+        if (state.menu && !state.menu.contains(target) && !target.closest(".fluent-ComboBox")) closeFloating("menu");
+        if (state.flyout && !state.flyout.contains(target) && target !== state.flyout._anchor) closeFloating("flyout");
+        if (state.tip && !state.tip.contains(target) && target !== state.tip._anchor) closeFloating("tip");
+        if (state.calendar && !state.calendar.contains(target) && !target.closest(".fluent-CalendarDatePicker")) closeCalendar();
     }
 
-    // 处理单个元素及其后代
-    function processElement(element) {
-        if (!(element instanceof HTMLElement)) return;
-
-        processPrimaryButton(element);
-        processTextBox(element);
-
-        element.querySelectorAll(`.${PRIMARY_BUTTON}`).forEach(
-            processPrimaryButton
-        );
-
-        element.querySelectorAll(`.${TEXT_BOX}`).forEach(
-            processTextBox
-        );
+    function onKeyDown(event) {
+        const target = event.target;
+        if (event.key === "Escape") {
+            closeFloating("menu"); closeFloating("flyout"); closeFloating("tip"); closeCalendar();
+        }
+        if (target.matches?.(".fluent-ToggleSwitch[tabindex],.fluent-ToggleButton[tabindex],.fluent-PillButton[tabindex]") && (event.key === " " || event.key === "Enter")) {
+            event.preventDefault();
+            target.click();
+        }
+        if (target.matches?.(".fluent-TabView__tab") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+            const tabs = $$(".fluent-TabView__tab", target.closest(".fluent-TabView"));
+            const index = tabs.indexOf(target);
+            const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+            next.focus(); activateTab(next);
+        }
     }
 
-    function initialize() {
-        // 初始化现有控件
-        processElement(document.body);
+    function onInput(event) {
+        const input = event.target;
+        if (input.matches(".fluent-Slider input[type='range']")) {
+            const root = input.closest(".fluent-Slider");
+            const min = Number(input.min || 0), max = Number(input.max || 100);
+            const value = Number(input.value);
+            const percent = max === min ? 0 : (value - min) / (max - min) * 100;
+            const passed = $(".fluent-Slider__passed", root);
+            const handle = $(".fluent-Slider__handle", root);
+            if (passed) passed.style.width = percent + "%";
+            if (handle) handle.style.left = percent + "%";
+            root.setAttribute("aria-valuenow", String(value));
+            emit(root, "fluent-input", { value });
+        }
+        if (input.matches(".fluent-SpinBox input")) emit(input.closest(".fluent-SpinBox"), "input", { value: input.value });
+    }
 
-        // 监听动态添加的控件和class变化
-        const observer = new MutationObserver(mutations => {
-            for (const mutation of mutations) {
-                if (mutation.type === "childList") {
-                    mutation.addedNodes.forEach(processElement);
-                }
-
-                if (
-                    mutation.type === "attributes" &&
-                    mutation.target instanceof HTMLElement
-                ) {
-                    processElement(mutation.target);
-                }
+    function init(root = document) {
+        if (root instanceof Element) process(root);
+        $$(".fluent-Slider", root).forEach(slider => {
+            const input = $("input[type='range']", slider);
+            if (input) input.dispatchEvent(new Event("input", { bubbles: false }));
+        });
+        $$(".fluent-TabView", root).forEach(view => {
+            const tabs = $$(".fluent-TabView__tab", view);
+            if (tabs.length && !tabs.some(tab => tab.dataset.active === "true")) activateTab(tabs[0]);
+        });
+        $$(".fluent-FlipView", root).forEach(view => {
+            const dots = $$(".fluent-FlipView__dot", view);
+            if (dots.length) {
+                view.dataset.index = view.dataset.index || "0";
+                dots.forEach((dot, index) => dot.dataset.index = String(index));
             }
         });
+        $$(".fluent-ToolTip", root).forEach(tip => {
+            const anchor = tip.parentElement;
+            if (anchor && !anchor.classList.contains("fluent-ToolTip-anchor")) anchor.classList.add("fluent-ToolTip-anchor");
+        });
+    }
 
-        observer.observe(document.body, {
+    const API = Object.freeze({
+        version: "1.0.0",
+        Initialize: init,
+        ContentDialog,
+        Flyout,
+        MenuFlyout,
+        TeachingTip,
+        InfoBar,
+        ToolTip,
+        ClosePopups() {
+            closeFloating("menu"); closeFloating("flyout"); closeFloating("tip"); closeCalendar();
+        },
+        SetProgress(element, value) {
+            if (!isElement(element)) throw new TypeError("SetProgress requires an element.");
+            const number = clamp(Number(value) || 0, 0, 100);
+            const bar = $(".fluent-ProgressBar__bar", element);
+            if (bar) bar.style.width = number + "%";
+            element.dataset.value = String(number);
+            element.setAttribute("aria-valuenow", String(number));
+        },
+        SetChecked(element, checked) {
+            if (!isElement(element)) throw new TypeError("SetChecked requires an element.");
+            toggleState(element, !!checked);
+        },
+        SetValue(element, value) {
+            if (!isElement(element)) throw new TypeError("SetValue requires an element.");
+            if ("value" in element) element.value = value;
+            else element.dataset.value = String(value);
+            emit(element, "change", { value });
+        }
+    });
+
+    Object.assign(window, {
+        MsintXUI: API,
+        ContentDialog,
+        Flyout,
+        MenuFlyout,
+        TeachingTip,
+        InfoBar,
+        ToolTip,
+        OK, OKCancel, YesNo, YesNoCancel
+    });
+
+    function initialize() {
+        if (state.initialized || !document.body) return;
+        state.initialized = true;
+        init(document.body);
+        document.addEventListener("click", onClick);
+        document.addEventListener("keydown", onKeyDown);
+        document.addEventListener("input", onInput);
+        document.addEventListener("change", event => {
+            if (event.target.matches(".fluent-Slider input[type='range'],.fluent-SpinBox input,.fluent-TextBox,.fluent-TextArea")) {
+                emit(event.target, "fluent-change", { value: event.target.value });
+            }
+        });
+        state.observer = new MutationObserver(records => {
+            for (const record of records) {
+                record.addedNodes.forEach(node => {
+                    if (node instanceof Element) init(node);
+                });
+                if (record.type === "attributes" && record.target instanceof Element) process(record.target);
+            }
+        });
+        state.observer.observe(document.body, {
             childList: true,
             subtree: true,
             attributes: true,
@@ -211,11 +753,8 @@
         });
     }
 
-    // 兼容在head中引入
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initialize, {
-            once: true
-        });
+        document.addEventListener("DOMContentLoaded", initialize, { once: true });
     } else {
         initialize();
     }
