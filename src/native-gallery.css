@@ -1,8 +1,8 @@
 /* Native Gallery shell and layout helpers. Fluent control visuals are inherited from react-fluent. */
 #app { height: 100%; min-height: 0; }
 [hidden] { display: none !important; }
-.f-titlebar__icon { flex: none; }
-.f-nav__menu-btn { cursor: default; }
+.gallery-titlebar__icon { flex: none; }
+.gallery-nav__menu-btn { cursor: default; }
 .dx-nav-top, .dx-nav-bottom { display: flex; flex-direction: column; gap: 4px; }
 .dx-nav-bottom { padding-top: 4px; }
 .g-page { height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 22px 28px 20px; }
@@ -23,29 +23,29 @@
 .dx-flip-panel { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28px; background: linear-gradient(135deg,#009faa,#5ec8d0); }
 .dx-flip-panel--two { background: linear-gradient(135deg,#8b5cf6,#c4b5fd); }
 .dx-flip-panel--three { background: linear-gradient(135deg,#f59e0b,#fcd34d); }
-.f-checkbox { cursor: default; user-select: none; }
-.f-checkbox__dash { width: 9px; height: 2px; background: #fff; display: block; }
-.f-radio { cursor: default; }
-.f-switch { cursor: default; user-select: none; }
-.f-slider { max-width: 100%; }
-.f-slider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 24px; opacity: 0; margin: 0; cursor: pointer; }
-.f-slider__handle { pointer-events: none; }
-.f-hyperlink-label { color: var(--theme-primary); text-decoration: none; cursor: pointer; }
-.f-hyperlink-label:hover { text-decoration: underline; }
-.f-spinbox { display: flex; align-items: stretch; width: 150px; }
-.f-spinbox > .f-lineedit { min-width: 0; flex: 1; }
-.f-spinbox__btns { display: flex; flex-direction: column; }
-.f-spinbox__btn { width: 24px; flex: 1; border: 1px solid var(--f-border); border-left: 0; background: var(--f-surface); color: var(--f-text); font-size: 9px; cursor: default; }
-.f-spinbox__btn:hover { background: var(--f-hover); }
-.f-menu--split { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; min-width: 170px; padding: 4px; background: var(--f-surface-2); border: 1px solid var(--f-border); border-radius: 1px; box-shadow: 0 4px 16px #0002; }
+.fluent-CheckBox { cursor: default; user-select: none; }
+.fluent-CheckBox__dash { width: 9px; height: 2px; background: #fff; display: block; }
+.fluent-RadioButton { cursor: default; }
+.fluent-ToggleSwitch { cursor: default; user-select: none; }
+.fluent-Slider { max-width: 100%; }
+.fluent-Slider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 24px; opacity: 0; margin: 0; cursor: pointer; }
+.fluent-Slider__handle { pointer-events: none; }
+.fluent-HyperlinkLabel { color: var(--theme-primary); text-decoration: none; cursor: pointer; }
+.fluent-HyperlinkLabel:hover { text-decoration: underline; }
+.fluent-SpinBox { display: flex; align-items: stretch; width: 150px; }
+.fluent-SpinBox > .fluent-TextBox { min-width: 0; flex: 1; }
+.fluent-SpinBox__btns { display: flex; flex-direction: column; }
+.fluent-SpinBox__btn { width: 24px; flex: 1; border: 1px solid var(--f-border); border-left: 0; background: var(--f-surface); color: var(--f-text); font-size: 9px; cursor: default; }
+.fluent-SpinBox__btn:hover { background: var(--f-hover); }
+.fluent-MenuFlyout--split { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; min-width: 170px; padding: 4px; background: var(--f-surface-2); border: 1px solid var(--f-border); border-radius: 1px; box-shadow: 0 4px 16px #0002; }
 .dx-floating-menu { z-index: 1200; }
-.f-flyout, .f-teachingtip { z-index: 1200; }
-.f-listview__item { cursor: default; }
-.f-tree__item { cursor: default; }
-.f-tree__item:hover, .f-listview__item:hover { background: var(--f-hover); }
-.f-breadcrumb__item { cursor: default; }
-.f-breadcrumb__item:not([data-last="true"]):hover { color: var(--theme-primary); }
-.f-tabview__tab, .f-pivot__item, .f-segmented__item { cursor: default; }
+.fluent-Flyout, .fluent-TeachingTip { z-index: 1200; }
+.fluent-ListView__item { cursor: default; }
+.fluent-TreeView__item { cursor: default; }
+.fluent-TreeView__item:hover, .fluent-ListView__item:hover { background: var(--f-hover); }
+.fluent-Breadcrumb__item { cursor: default; }
+.fluent-Breadcrumb__item:not([data-last="true"]):hover { color: var(--theme-primary); }
+.fluent-TabView__tab, .fluent-Pivot__item, .fluent-SegmentedControl__item { cursor: default; }
 .iconview { display: flex; min-height: 0; height: 100%; }
 .iconview__main { min-width: 0; flex: 1; overflow: auto; padding-right: 14px; }
 .iconview__search { position: relative; width: min(360px, 100%); margin-bottom: 16px; }
@@ -95,7 +95,7 @@
 
 
 /* Restore DesignX navigation header layout removed by the upstream CSS replacement. */
-.f-nav__menu-btn {
+.gallery-nav__menu-btn {
   position: relative;
   width: 100%;
   height: 36px;
@@ -108,8 +108,8 @@
   padding: 0;
   transition: background-color 120ms var(--ease-outcubic);
 }
-.f-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
-.f-nav__menu-icon {
+.gallery-nav__menu-btn:hover { background: rgba(0, 0, 0, 0.039); }
+.gallery-nav__menu-icon {
   position: absolute;
   left: 11.5px;
   top: 10px;
@@ -118,13 +118,13 @@
   display: block;
   pointer-events: none;
 }
-.f-nav__menu-icon img {
+.gallery-nav__menu-icon img {
   display: block;
   width: 16px;
   height: 16px;
   object-fit: contain;
 }
-.f-nav__menu-text {
+.gallery-nav__menu-text {
   position: absolute;
   left: 44px;
   top: 0;
@@ -135,26 +135,26 @@
   white-space: nowrap;
   font: 14px var(--font-families);
 }
-.f-nav[data-collapsed="true"] .f-nav__menu-text { display: none; }
+.gallery-nav[data-collapsed="true"] .gallery-nav__menu-text { display: none; }
 
 /* Keep the navigation panel's original width transition while its labels stay instant. */
-.f-nav { transition: width 150ms var(--ease-outquad); }
+.gallery-nav { transition: width 150ms var(--ease-outquad); }
 
 /* Navigation text changes instantly; only the navigation panel itself animates. */
-.f-nav .f-nav__item-text,
-.f-nav .f-nav__menu-text,
-.f-nav > .dx-nav-top span,
-.f-nav > .dx-nav-bottom span {
+.gallery-nav .gallery-nav__item-text,
+.gallery-nav .gallery-nav__menu-text,
+.gallery-nav > .dx-nav-top span,
+.gallery-nav > .dx-nav-bottom span {
   transition: none !important;
   animation: none !important;
 }
-.f-nav[data-collapsed="true"] .f-nav__item-text,
-.f-nav[data-collapsed="true"] .f-nav__menu-text {
+.gallery-nav[data-collapsed="true"] .gallery-nav__item-text,
+.gallery-nav[data-collapsed="true"] .gallery-nav__menu-text {
   display: none !important;
 }
 
 /* Source-code dialog content and lightweight syntax highlighting. */
-.f-example__source {
+.gallery-example__source {
   display: flex;
   justify-content: flex-end;
   margin-top: 8px;
@@ -187,17 +187,17 @@
 
 
 /* Re-trigger the page entrance animation whenever the active navigation item changes. */
-.f-window__stack > .f-window__page.f-page-enter {
-  animation: f-page-in 320ms var(--ease-scale-b);
+.gallery-window__stack > .gallery-window__page.gallery-page-enter {
+  animation: gallery-page-in 320ms var(--ease-scale-b);
 }
 
 /* The Mica setting controls the acrylic surface treatment. */
-html[data-mica="true"] .f-window__stack {
+html[data-mica="true"] .gallery-window__stack {
   background: rgba(255, 255, 255, 0.48);
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
   backdrop-filter: blur(18px) saturate(1.25);
 }
-html[data-mica="false"] .f-window__stack {
+html[data-mica="false"] .gallery-window__stack {
   background: #f3f3f3;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -205,19 +205,19 @@ html[data-mica="false"] .f-window__stack {
 
 
 /* ContentDialog motion override. The mask follows the original black overlay color. */
-.f-dialog-mask {
+.fluent-DialogMask {
   background-color: transparent;
   transition: background-color 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-.f-dialog-mask--enter,
-.f-dialog-mask--leave,
-.f-dialog--enter,
-.f-dialog--leave {
+.fluent-DialogMask--enter,
+.fluent-DialogMask--leave,
+.fluent-Dialog--enter,
+.fluent-Dialog--leave {
   animation: none !important;
 }
-.f-dialog-mask--enter { background-color: rgba(0, 0, 0, 0.30); }
-.f-dialog-mask--leave { background-color: transparent; }
-.f-dialog {
+.fluent-DialogMask--enter { background-color: rgba(0, 0, 0, 0.30); }
+.fluent-DialogMask--leave { background-color: transparent; }
+.fluent-Dialog {
   transform: scale(1.08);
   opacity: 0;
   transition:
@@ -225,22 +225,22 @@ html[data-mica="false"] .f-window__stack {
     opacity 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   pointer-events: none;
 }
-.f-dialog--enter { transform: scale(1); opacity: 1; pointer-events: auto; }
-.f-dialog--leave { transform: scale(1.08); opacity: 0; pointer-events: none; }
+.fluent-Dialog--enter { transform: scale(1); opacity: 1; pointer-events: auto; }
+.fluent-Dialog--leave { transform: scale(1.08); opacity: 0; pointer-events: none; }
 
 /* Local Fluent glyphs are stored in their black variant and inverted for dark surfaces. */
-[data-theme="dark"] .f-nav__item-icon img,
-[data-theme="dark"] .f-nav__menu-icon img,
+[data-theme="dark"] .gallery-nav__item-icon img,
+[data-theme="dark"] .gallery-nav__menu-icon img,
 [data-theme="dark"] .iconcard__icon,
 [data-theme="dark"] .iconinfo__big { filter: invert(1); }
 
 
 
 /* Keep the ListView magnifier optically centered inside its icon slot. */
-.f-listview__icon {
+.fluent-ListView__icon {
   line-height: 0;
 }
-.f-listview__icon svg {
+.fluent-ListView__icon svg {
   display: block;
   width: 16px;
   height: 16px;
