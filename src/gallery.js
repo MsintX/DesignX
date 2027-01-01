@@ -82,7 +82,7 @@ function textPage() {
       example('A single-line plain text field', '<span class="f-lineedit-wrap"><input class="f-lineedit" placeholder="PlaceHolder"></span>', '<LineEdit placeholder="PlaceHolder" />'),
       example('A control for entering passwords', '<span class="f-lineedit-wrap f-lineedit-wrap--password" data-password><input class="f-lineedit" type="password" placeholder="Enter password"><button type="button" class="f-lineedit__toggle" data-password-toggle aria-label="Show password">◉</button></span>', '<PasswordLineEdit placeholder="Enter password" />')
     ]) +
-    section('TextEdit', [example('A rich text editing control', '<textarea class="f-textedit" rows="4">TextLine1\\nTextLine2\\nTextLine3</textarea>', '<TextEdit defaultValue={"React-Fluent\\nA fluent design component library for the web."} />')]) +
+    section('TextEdit', [example('A rich text editing control', '<textarea class="f-textedit" rows="4">TextLine1\\nTextLine2\\nTextLine3</textarea>', '<TextEdit defaultValue={"TextLine1\\nTextLine2\\nTextLine3"} />')]) +
     section('SpinBox', [example('A text control used for numeric input', '<div class="f-spinbox"><input class="f-lineedit" type="number" value="3" min="-9999" max="9999"><div class="f-spinbox__btns"><button class="f-spinbox__btn" data-spin="1">▲</button><button class="f-spinbox__btn" data-spin="-1">▼</button></div></div>', '<SpinBox defaultValue={3} />')]) +
     section('HyperlinkLabel', [example('A hyperlink to an external URI', '<a class="f-hyperlink-label" href="https://github.com/MsintX" target="_blank" rel="noreferrer">MsintX&#39;s Github</a>', '<HyperlinkLabel url="https://github.com/MsintX">MsintX&apos;s Github</HyperlinkLabel>')])
   );
