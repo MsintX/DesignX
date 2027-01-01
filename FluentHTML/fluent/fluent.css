@@ -167,6 +167,9 @@ body {
 .fluent-HyperlinkButton:disabled { color: rgba(0, 0, 0, 0.43); background: transparent; border: none; }
 
 /* PillPushButton（button.py：胶囊，radius = height/2） */
+.fluent-HyperlinkLabel { color: var(--theme-primary); text-decoration: none; cursor: default; }
+.fluent-HyperlinkLabel:hover { text-decoration: underline; }
+
 .fluent-PillButton { border-radius: 16.5px; }
 .fluent-PillButton[data-checked="true"] {
   color: white;
