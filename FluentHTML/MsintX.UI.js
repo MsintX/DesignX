@@ -139,12 +139,16 @@
         }
     });
 
-    function closeFloating(which) {
+    function closeFloating(which, restoreFocus = false) {
         const current = state[which];
         if (!current) return;
+        const anchor = current._anchor;
         current.remove();
         state[which] = null;
-        if (current._anchor) current._anchor.setAttribute("aria-expanded", "false");
+        if (anchor) {
+            anchor.setAttribute("aria-expanded", "false");
+            if (restoreFocus && anchor.isConnected) anchor.focus();
+        }
     }
 
     function positionPopup(popup, anchor, preferred = "bottom") {
@@ -194,12 +198,12 @@
             const actions = make("div", "fluent-TeachingTip__actions");
             const close = make("button", "fluent-Button fluent-PrimaryButton", options.buttonText || "知道了");
             close.type = "button";
-            close.addEventListener("click", () => closeFloating("tip"));
+            close.addEventListener("click", () => closeFloating("tip", true));
             actions.append(close);
             if (options.dismissText) {
                 const dismiss = make("button", "fluent-Button", options.dismissText);
                 dismiss.type = "button";
-                dismiss.addEventListener("click", () => closeFloating("tip"));
+                dismiss.addEventListener("click", () => closeFloating("tip", true));
                 actions.append(dismiss);
             }
             node.append(actions);
@@ -507,11 +511,15 @@
         requestAnimationFrame(() => menu.dataset.show = "true");
     }
 
-    function closeCalendar() {
+    function closeCalendar(restoreFocus = false) {
         const popup = state.calendar;
         if (!popup) return;
+        const anchor = popup._anchor;
         popup.remove();
-        if (popup._anchor) popup._anchor.dataset.open = "false";
+        if (anchor) {
+            anchor.dataset.open = "false";
+            if (restoreFocus && anchor.isConnected) anchor.focus();
+        }
         state.calendar = null;
     }
 
@@ -556,7 +564,7 @@
                     const label = $(".fluent-CalendarDatePicker__text", wrapper);
                     if (label) label.textContent = formatDate(date);
                     emit(wrapper, "change", { value: date, text: formatDate(date) });
-                    closeCalendar();
+                    closeCalendar(true);
                 });
                 grid.append(button);
             }
@@ -814,7 +822,10 @@
     function onKeyDown(event) {
         const target = event.target;
         if (event.key === "Escape") {
-            closeFloating("menu"); closeFloating("flyout"); closeFloating("tip"); closeCalendar();
+            closeFloating("menu", true);
+            closeFloating("flyout", true);
+            closeFloating("tip", true);
+            closeCalendar(true);
         }
         if (target.matches?.(".fluent-ToggleSwitch[tabindex],.fluent-ToggleButton[tabindex],.fluent-PillButton[tabindex]") && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
