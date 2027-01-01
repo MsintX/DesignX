@@ -737,7 +737,11 @@
         }
 
         const combo = target.closest(".fluent-ComboBox");
-        if (combo && !target.closest("input")) { openCombo(combo); return; }
+        if (combo && !target.closest("input")) {
+            if (state.menu?._anchor === combo) closeFloating("menu");
+            else openCombo(combo);
+            return;
+        }
 
         const dateField = target.closest(".fluent-CalendarDatePicker__field");
         if (dateField) {
