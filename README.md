@@ -15,12 +15,13 @@
 - 图标：Fluent Icons 图标库
 
 ## 截图预览
-=
-<div align="center">![basic input](/src/readme/basicinput.png)  
-<b>基础输入</b></div>  
+![basic input](/src/readme/basicinput.png)  
+<div align="center"><b>基础输入</b></div>  
   
-<div align="center">![content dialog](/src/readme/contentdialog.png)  
-<b>打开Content Dialog</b></div>
+<hr>
+  
+![content dialog](/src/readme/contentdialog.png)  
+<div align="center"><b>打开Content Dialog</b></div>
   
 ## 本地预览
 方式1：
