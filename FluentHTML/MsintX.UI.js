@@ -339,17 +339,35 @@
         }
     }
 
+    function updateProgressRing(arc, value) {
+        const radius = Number(arc.getAttribute("r"));
+        if (!Number.isFinite(radius) || radius <= 0) return;
+        const number = clamp(Number(value) || 0, 0, 100);
+        const circumference = 2 * Math.PI * radius;
+        arc.style.strokeDasharray = (circumference * number / 100) + " " + circumference;
+        arc.setAttribute("role", "progressbar");
+        arc.setAttribute("aria-valuemin", "0");
+        arc.setAttribute("aria-valuemax", "100");
+        arc.setAttribute("aria-valuenow", String(number));
+    }
+
     function initProgress(root) {
         const bars = collect(root, ".fluent-ProgressBar");
         for (const bar of bars) {
             const value = Number(bar.dataset.value);
             if (Number.isFinite(value)) {
+                const number = clamp(value, 0, 100);
                 const fill = $(".fluent-ProgressBar__bar", bar);
-                if (fill) fill.style.width = clamp(value, 0, 100) + "%";
+                if (fill) fill.style.width = number + "%";
                 bar.setAttribute("role", "progressbar");
-                bar.setAttribute("aria-valuenow", String(clamp(value, 0, 100)));
+                bar.setAttribute("aria-valuemin", "0");
+                bar.setAttribute("aria-valuemax", "100");
+                bar.setAttribute("aria-valuenow", String(number));
             }
         }
+        collect(root, ".fluent-ProgressRing__arc").forEach(arc => {
+            if (arc.dataset.value !== undefined) updateProgressRing(arc, arc.dataset.value);
+        });
     }
 
     function process(root) {
@@ -984,9 +1002,14 @@
         SetProgress(element, value) {
             if (!isElement(element)) throw new TypeError("SetProgress requires an element.");
             const number = clamp(Number(value) || 0, 0, 100);
-            const bar = $(".fluent-ProgressBar__bar", element);
+            const bar = element.matches(".fluent-ProgressBar") ? $(".fluent-ProgressBar__bar", element) : $(".fluent-ProgressBar__bar", element);
+            const arc = element.matches(".fluent-ProgressRing__arc") ? element : $(".fluent-ProgressRing__arc", element);
             if (bar) bar.style.width = number + "%";
+            if (arc) updateProgressRing(arc, number);
             element.dataset.value = String(number);
+            element.setAttribute("role", "progressbar");
+            element.setAttribute("aria-valuemin", "0");
+            element.setAttribute("aria-valuemax", "100");
             element.setAttribute("aria-valuenow", String(number));
         },
         SetChecked(element, checked) {
