@@ -233,3 +233,15 @@ html[data-mica="false"] .f-window__stack {
 [data-theme="dark"] .iconcard__icon,
 [data-theme="dark"] .iconinfo__big { filter: invert(1); }
 
+
+
+/* Keep the ListView magnifier optically centered inside its icon slot. */
+.f-listview__icon {
+  line-height: 0;
+}
+.f-listview__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
