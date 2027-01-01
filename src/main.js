@@ -652,7 +652,6 @@ app.addEventListener('click', event => {
 });
 
 app.addEventListener('input', event => {
-  if (event.target.matches('[data-icon-search]')) filterIcons(event.target.value);
   if (event.target.matches('.f-slider input[type="range"]')) {
     const slider = event.target.closest('.f-slider');
     const value = Number(event.target.value);
@@ -665,6 +664,13 @@ app.addEventListener('input', event => {
     const custom = event.target.closest('.setcard__color--custom');
     if (custom) custom.style.background = event.target.value;
   }
+});
+
+app.addEventListener('submit', event => {
+  const form = event.target.closest('[data-icon-search-form]');
+  if (!form) return;
+  event.preventDefault();
+  filterIcons(form.querySelector('[data-icon-search]')?.value || '');
 });
 
 app.addEventListener('keydown', event => {
