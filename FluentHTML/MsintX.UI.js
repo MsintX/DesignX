@@ -715,7 +715,14 @@
             node.tabIndex = selected ? 0 : -1;
         });
         positionNavigationIndicator(root, item);
-        if (root.dataset.narrow === "true") root.dataset.open = "false";
+        if (root.dataset.narrow === "true") {
+            root.dataset.open = "false";
+            const fab = $(".fluent-NavigationView__fab", root);
+            if (fab) {
+                fab.setAttribute("aria-expanded", "false");
+                fab.focus();
+            }
+        }
         emit(root, "navigate", { item, value: item.dataset.value || item.textContent.trim() });
     }
 
@@ -975,6 +982,15 @@
             closeFloating("flyout", true);
             closeFloating("tip", true);
             closeCalendar(true);
+            const navigation = document.querySelector(".fluent-NavigationView[data-narrow='true'][data-open='true']");
+            if (navigation) {
+                navigation.dataset.open = "false";
+                const fab = $(".fluent-NavigationView__fab", navigation);
+                if (fab) {
+                    fab.setAttribute("aria-expanded", "false");
+                    fab.focus();
+                }
+            }
         }
         if (target.matches?.(".fluent-ToggleSwitch[tabindex],.fluent-ToggleButton[tabindex],.fluent-PillButton[tabindex]") && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
