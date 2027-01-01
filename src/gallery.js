@@ -167,21 +167,21 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
   const labels = isEnglish ? {
     title:'Settings', group:'Personalization', mica:'Mica effect', micaDesc:'Apply a translucent effect to windows and surfaces',
     color:'Theme color', colorDesc:'Change the application accent color', language:'Language', languageDesc:'Choose the display language',
-    about:'About', help:'Help', helpDesc:'Discover features and learn useful tips about DesignX', aboutDesc:'Based on React-Fluent · Apache License 2.0', open:'Open'
+    about:'Fluent Web repository', help:'About Fluent Design System', helpDesc:'Learn about the Fluent Design System', aboutDesc:'View the Fluent Web source code on GitHub', open:'Open'
   } : {
     title:'设置', group:'个性化', mica:'云母效果', micaDesc:'为窗口和界面应用半透明效果',
     color:'主题颜色', colorDesc:'更改应用程序的主题颜色', language:'语言', languageDesc:'选择应用程序的显示语言',
-    about:'关于', help:'帮助', helpDesc:'了解 DesignX 的新功能和使用技巧', aboutDesc:'基于 React-Fluent · Apache License 2.0', open:'打开'
+    about:'Fluent Web 存储库', help:'关于Fluent Design System', helpDesc:'了解 Fluent Design System 设计体系', aboutDesc:'在 GitHub 上查看 Fluent Web 源代码', open:'打开'
   };
   const micaSwitch = '<div class="f-switch" data-switch data-setting="mica" data-checked="' + micaEnabled + '" role="switch" aria-checked="' + micaEnabled + '" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>';
-  return page(labels.title, 'DesignX Gallery',
+  return page(labels.title, 'Fluent Web Gallery',
     '<div class="setgroup"><div class="setgroup__title">' + labels.group + '</div><div class="setgroup__body">' +
     settingCard('◩',labels.mica,labels.micaDesc,micaSwitch) +
     settingCard('◉',labels.color,labels.colorDesc,colorCombo) +
     settingCard('文',labels.language,labels.languageDesc,languageCombo) +
     '</div></div><div class="setgroup"><div class="setgroup__title">' + labels.about + '</div><div class="setgroup__body">' +
-    settingCard('ⓘ',labels.help,labels.helpDesc,button('',labels.open,'data-open-url="https://qfluentwidgets.com"')) +
-    settingCard('ⓘ',labels.about,labels.aboutDesc,button('',labels.open,'data-open-url="https://github.com/zhouchentao666/react-fluent"')) +
+    settingCard('ⓘ',labels.help,labels.helpDesc,button('',labels.open,'data-open-url="https://developer.microsoft.com/en-us/fluentui#/"')) +
+    settingCard('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>',labels.about,labels.aboutDesc,button('',labels.open,'data-open-url="https://github.com/MsintX/FluentWeb"')) +
     '</div></div>'
   );
 }
