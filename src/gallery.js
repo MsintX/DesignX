@@ -95,7 +95,7 @@ function statusPage() {
       example('An indeterminate progress bar', '<div class="fluent-ProgressBar fluent-ProgressBar--indeterminate" style="width:200px"><div class="fluent-ProgressBar__short"></div><div class="fluent-ProgressBar__long"></div></div>', '<IndeterminateProgressBar />')
     ]) +
     section('ProgressRing', [
-      example('A circular progress indicator', '<div class="dx-ring-wrap"><svg width="100" height="100" viewBox="0 0 100 100" style="transform:rotate(-90deg)"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="6"/><circle cx="50" cy="50" r="47" fill="none" stroke="var(--theme-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="207 295"/></svg><span>70%</span></div>', '<ProgressRing value={70} showText />'),
+      example('A circular progress indicator', '<div class="dx-ring-wrap"><svg width="100" height="100" viewBox="0 0 100 100" style="transform:rotate(-90deg)"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="6"/><circle class="fluent-ProgressRing__arc" data-value="70" cx="50" cy="50" r="47" fill="none" stroke="var(--theme-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="207 295"/></svg><span>70%</span></div>', '<ProgressRing value={70} showText />'),
       example('An indeterminate progress ring', '<svg width="80" height="80" viewBox="0 0 80 80" class="dx-indeterminate-ring"><circle cx="40" cy="40" r="35" fill="none" stroke="var(--theme-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="95 220"/></svg>', '<IndeterminateProgressRing />')
     ]) +
     section('InfoBar', [
