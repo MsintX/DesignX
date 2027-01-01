@@ -331,7 +331,7 @@
         if (root.matches?.(".fluent-TextBox")) inputs.push(root);
         inputs.push(...$$(".fluent-TextBox", root));
         for (const input of inputs) {
-            if (input.parentElement?.classList.contains("fluent-TextBox-wrap") || input.classList.contains("fluent-ComboBox__input")) continue;
+            if (input.parentElement?.classList.contains("fluent-TextBox-wrap") || input.classList.contains("fluent-ComboBox__input") || input.closest(".fluent-SpinBox")) continue;
             if (!input.parentNode) continue;
             const wrapper = make("div", "fluent-TextBox-wrap");
             input.parentNode.insertBefore(wrapper, input);
@@ -753,20 +753,24 @@
         }
     }
 
+    function updateSlider(input, notify = false) {
+        const root = input.closest(".fluent-Slider");
+        if (!root) return;
+        const min = input.min === "" ? 0 : Number(input.min);
+        const max = input.max === "" ? 100 : Number(input.max);
+        const value = Number(input.value);
+        const percent = max === min ? 0 : clamp((value - min) / (max - min) * 100, 0, 100);
+        const passed = $(".fluent-Slider__passed", root);
+        const handle = $(".fluent-Slider__handle", root);
+        if (passed) passed.style.width = percent + "%";
+        if (handle) handle.style.left = percent + "%";
+        root.setAttribute("aria-valuenow", String(value));
+        if (notify) emit(root, "fluent-input", { value });
+    }
+
     function onInput(event) {
         const input = event.target;
-        if (input.matches(".fluent-Slider input[type='range']")) {
-            const root = input.closest(".fluent-Slider");
-            const min = Number(input.min || 0), max = Number(input.max || 100);
-            const value = Number(input.value);
-            const percent = max === min ? 0 : (value - min) / (max - min) * 100;
-            const passed = $(".fluent-Slider__passed", root);
-            const handle = $(".fluent-Slider__handle", root);
-            if (passed) passed.style.width = percent + "%";
-            if (handle) handle.style.left = percent + "%";
-            root.setAttribute("aria-valuenow", String(value));
-            emit(root, "fluent-input", { value });
-        }
+        if (input.matches(".fluent-Slider input[type='range']")) updateSlider(input, true);
         if (input.matches(".fluent-SpinBox input")) emit(input.closest(".fluent-SpinBox"), "input", { value: input.value });
     }
 
@@ -774,7 +778,7 @@
         if (root instanceof Element) process(root);
         collect(root, ".fluent-Slider").forEach(slider => {
             const input = $("input[type='range']", slider);
-            if (input) input.dispatchEvent(new Event("input", { bubbles: false }));
+            if (input) updateSlider(input);
         });
         collect(root, ".fluent-TabView").forEach(view => {
             const tabs = $$(".fluent-TabView__tab", view);
