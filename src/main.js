@@ -305,7 +305,7 @@ function openFlyout(anchor, isTip) {
   const node = document.createElement('div');
   if (isTip) {
     node.className = 'f-teachingtip';
-    node.innerHTML = '<button class="f-teachingtip__close" aria-label="Close">×</button><div class="f-teachingtip__title">Title</div><div class="f-teachingtip__content">This is a teaching tip that guides the user.</div><div class="f-teachingtip__actions"><button class="f-btn f-btn--primary" data-floating-close>Got it</button></div>';
+    node.innerHTML = '<div class="f-teachingtip__title">Title</div><div class="f-teachingtip__content">This is a teaching tip that guides the user.</div><div class="f-teachingtip__actions"><button class="f-btn f-btn--primary" data-floating-close>Got it</button><button class="f-btn" data-floating-close>Close</button></div>';
     node.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
     node.style.top = Math.min(r.bottom + 8, innerHeight - 160) + 'px';
     tipNode = node;
