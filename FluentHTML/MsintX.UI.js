@@ -314,110 +314,6 @@
     });
 
 
-    // Map the Gallery's historical f-* markup to the public FluentHTML control classes.
-    const legacyClassMap = Object.freeze({
-        "f-btn": "fluent-Button",
-        "f-btn--primary": "fluent-PrimaryButton",
-        "f-btn--transparent": "fluent-TransparentButton",
-        "f-btn--hyperlink": "fluent-HyperlinkButton",
-        "f-btn--tool": "fluent-ToolButton",
-        "f-btn--toggle": "fluent-ToggleButton",
-        "f-btn--pill": "fluent-PillButton",
-        "f-combo": "fluent-ComboBox",
-        "f-combo__chevron": "fluent-ComboBox__chevron",
-        "f-combo__input": "fluent-ComboBox__input",
-        "f-checkbox": "fluent-CheckBox",
-        "f-checkbox__box": "fluent-CheckBox__box",
-        "f-checkbox__dash": "fluent-CheckBox__dash",
-        "f-radio": "fluent-RadioButton",
-        "f-radio__indicator": "fluent-RadioButton__indicator",
-        "f-slider": "fluent-Slider",
-        "f-slider__groove": "fluent-Slider__groove",
-        "f-slider__passed": "fluent-Slider__passed",
-        "f-slider__handle": "fluent-Slider__handle",
-        "f-switch": "fluent-ToggleSwitch",
-        "f-switch__indicator": "fluent-ToggleSwitch__indicator",
-        "f-switch__slider": "fluent-ToggleSwitch__slider",
-        "f-datepicker": "fluent-CalendarDatePicker",
-        "f-datepicker__field": "fluent-CalendarDatePicker__field",
-        "f-datepicker__text": "fluent-CalendarDatePicker__text",
-        "f-lineedit-wrap": "fluent-TextBox-wrap",
-        "f-lineedit-wrap--password": "fluent-TextBox-wrap--password",
-        "f-lineedit": "fluent-TextBox",
-        "f-lineedit__toggle": "fluent-TextBox__toggle",
-        "f-combo__input": "fluent-ComboBox__input",
-        "f-textedit": "fluent-TextArea",
-        "f-spinbox": "fluent-SpinBox",
-        "f-spinbox__btn": "fluent-SpinBox__btn",
-        "f-pivot": "fluent-Pivot",
-        "f-pivot__indicator": "fluent-Pivot__indicator",
-        "f-pivot__item": "fluent-Pivot__item",
-        "f-segmented": "fluent-SegmentedControl",
-        "f-segmented__pill": "fluent-SegmentedControl__pill",
-        "f-segmented__item": "fluent-SegmentedControl__item",
-        "f-breadcrumb": "fluent-Breadcrumb",
-        "f-breadcrumb__item": "fluent-Breadcrumb__item",
-        "f-breadcrumb__sep": "fluent-Breadcrumb__sep",
-        "f-tabview": "fluent-TabView",
-        "f-tabview__tabs": "fluent-TabView__tabs",
-        "f-tabview__tab": "fluent-TabView__tab",
-        "f-tabview__body": "fluent-TabView__body",
-        "f-card": "fluent-Card",
-        "f-card--clickable": "fluent-Card--clickable",
-        "f-card--elevated": "fluent-Card--elevated",
-        "f-card__header": "fluent-Card__header",
-        "f-card__body": "fluent-Card__body",
-        "f-listview": "fluent-ListView",
-        "f-listview__item": "fluent-ListView__item",
-        "f-listview__icon": "fluent-ListView__icon",
-        "f-listview__text": "fluent-ListView__text",
-        "f-listview__title": "fluent-ListView__title",
-        "f-listview__sub": "fluent-ListView__sub",
-        "f-tableview": "fluent-TableView",
-        "f-tree": "fluent-TreeView",
-        "f-tree__item": "fluent-TreeView__item",
-        "f-tree__caret": "fluent-TreeView__caret",
-        "f-tree__title": "fluent-TreeView__title",
-        "f-flipview": "fluent-FlipView",
-        "f-flipview__stage": "fluent-FlipView__stage",
-        "f-flipview__nav": "fluent-FlipView__nav",
-        "f-flipview__nav--prev": "fluent-FlipView__nav--prev",
-        "f-flipview__nav--next": "fluent-FlipView__nav--next",
-        "f-flipview__dots": "fluent-FlipView__dots",
-        "f-flipview__dot": "fluent-FlipView__dot",
-        "f-imagelabel": "fluent-ImageLabel",
-        "f-imagelabel__ph": "fluent-ImageLabel__ph",
-        "f-infobar": "fluent-InfoBar",
-        "f-infobar__title": "fluent-InfoBar__title",
-        "f-infobar__content": "fluent-InfoBar__content",
-        "f-infobar__close": "fluent-InfoBar__close",
-        "f-tooltip-anchor": "fluent-ToolTip-anchor",
-        "f-tooltip": "fluent-ToolTip",
-        "f-progress": "fluent-ProgressBar",
-        "f-progress__track": "fluent-ProgressBar__track",
-        "f-progress__bar": "fluent-ProgressBar__bar",
-        "f-progress--indeterminate": "fluent-ProgressBar--indeterminate",
-        "f-progress__short": "fluent-ProgressBar__short",
-        "f-progress__long": "fluent-ProgressBar__long",
-        "f-spinbox__btns": "fluent-SpinBox__btns",
-        "f-infobar--enter": "fluent-InfoBar--enter",
-        "f-infobar__icon": "fluent-InfoBar__icon",
-        "f-badge": "fluent-InfoBadge",
-        "f-badge--dot": "fluent-InfoBadge--dot",
-        "f-hyperlink-label": "fluent-HyperlinkLabel"
-    });
-
-    function normalizeLegacyMarkup(root) {
-        const elements = [];
-        if (root instanceof Element) elements.push(root);
-        if (root && root.querySelectorAll) elements.push(...root.querySelectorAll("[class]"));
-        for (const element of elements) {
-            for (const [legacy, canonical] of Object.entries(legacyClassMap)) {
-                if (element.classList.contains(legacy)) element.classList.add(canonical);
-            }
-        }
-    }
-
     const collect = (root, selector) => {
         const result = [];
         if (root instanceof Element && root.matches(selector)) result.push(root);
@@ -458,7 +354,6 @@
 
     function process(root) {
         if (!isElement(root)) return;
-        normalizeLegacyMarkup(root);
         ensureButtonInheritance(root);
         ensureTextBox(root);
         initProgress(root);
