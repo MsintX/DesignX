@@ -617,7 +617,7 @@
         if (!isElement(target)) return;
 
         const dialogClose = target.closest("[data-dialog-close]");
-        if (dialogClose && state.dialog) { state.dialog.remove(); state.dialog = null; return; }
+        if (dialogClose && state.dialogFinish) { state.dialogFinish(null); return; }
 
         const toggle = target.closest(".fluent-ToggleSwitch,.fluent-ToggleButton,.fluent-PillButton,[data-fluent-toggle]");
         if (toggle && !isDisabled(toggle)) {
