@@ -396,8 +396,15 @@
         "f-progress": "fluent-ProgressBar",
         "f-progress__track": "fluent-ProgressBar__track",
         "f-progress__bar": "fluent-ProgressBar__bar",
-        "f-hyperlink-label": "fluent-HyperlinkLabel",
-        "f-badge": "fluent-InfoBadge"
+        "f-progress--indeterminate": "fluent-ProgressBar--indeterminate",
+        "f-progress__short": "fluent-ProgressBar__short",
+        "f-progress__long": "fluent-ProgressBar__long",
+        "f-spinbox__btns": "fluent-SpinBox__btns",
+        "f-infobar--enter": "fluent-InfoBar--enter",
+        "f-infobar__icon": "fluent-InfoBar__icon",
+        "f-badge": "fluent-InfoBadge",
+        "f-badge--dot": "fluent-InfoBadge--dot",
+        "f-hyperlink-label": "fluent-HyperlinkLabel"
     });
 
     function normalizeLegacyMarkup(root) {
