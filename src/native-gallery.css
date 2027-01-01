@@ -236,17 +236,15 @@ html[data-mica="false"] .f-window__stack {
 [data-theme="dark"] .iconcard__icon,
 [data-theme="dark"] .iconinfo__big { filter: invert(1); }
 
-/* ComboBox items: remove the accent-colored selected marker and native focus ring. */
-.dx-combo-menu .f-menu__item,
-.dx-combo-menu .f-menu__item:focus,
-.dx-combo-menu .f-menu__item:focus-visible,
-.dx-combo-menu .f-menu__item[data-selected="true"] {
-  appearance: none;
-  border: 0;
-  outline: none;
-  box-shadow: none;
-}
-.dx-combo-menu .f-menu__item[data-selected="true"]::before {
-  content: none;
-  display: none;
+/* ComboBox items: remove the pink native focus frame while preserving the selected marker. */
+.dx-combo-menu button.f-menu__item,
+.dx-combo-menu button.f-menu__item:hover,
+.dx-combo-menu button.f-menu__item:active,
+.dx-combo-menu button.f-menu__item:focus,
+.dx-combo-menu button.f-menu__item:focus-visible {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
 }
