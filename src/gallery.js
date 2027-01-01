@@ -174,7 +174,7 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
     about:'Fluent Web 存储库', help:'关于Fluent Design System', helpDesc:'了解 Fluent Design System 设计体系', aboutDesc:'在 GitHub 上查看 Fluent Web 源代码', open:'打开'
   };
   const micaSwitch = '<div class="f-switch" data-switch data-setting="mica" data-checked="' + micaEnabled + '" role="switch" aria-checked="' + micaEnabled + '" tabindex="0"><span class="f-switch__indicator"><span class="f-switch__slider"></span></span></div>';
-  return page(labels.title, 'Fluent Web Gallery',
+  return page('Fluent Web Gallery', labels.title,
     '<div class="setgroup"><div class="setgroup__title">' + labels.group + '</div><div class="setgroup__body">' +
     settingCard('◩',labels.mica,labels.micaDesc,micaSwitch) +
     settingCard('◉',labels.color,labels.colorDesc,colorCombo) +
