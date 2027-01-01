@@ -287,10 +287,6 @@
             const close = make("button", "fluent-InfoBar__close", "×");
             close.type = "button";
             close.setAttribute("aria-label", options.closeLabel || "关闭");
-            close.addEventListener("click", () => {
-                bar.classList.add("fluent-InfoBar--leave");
-                window.setTimeout(() => bar.remove(), 220);
-            });
             bar.append(close);
             (options.parent || document.body || document.documentElement).append(bar);
             if (Number(options.duration) > 0) window.setTimeout(() => {
