@@ -380,7 +380,7 @@ app.addEventListener('submit', event => {
   filterIcons(form.querySelector('[data-icon-search]')?.value || '');
 });
 
-app.addEventListener('keydown', event => {
+document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     closeDialog(document.querySelector('[data-dialog-mask]'));
     hideFloating();
