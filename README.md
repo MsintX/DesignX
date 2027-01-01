@@ -17,7 +17,7 @@
 ## 截图预览
 ![basic input](/src/readme/basicinput.png)  
 <div align="center">基础输入</div>
-<hr>
+<hr>  
 ![content dialog](/src/readme/contentdialog.png)  
 <div align="center">打开Content Dialog</div>
   
