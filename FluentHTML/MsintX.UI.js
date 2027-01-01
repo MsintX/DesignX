@@ -258,6 +258,8 @@
         Show(message, type = "info", options = {}) {
             const bar = make("div", "fluent-InfoBar fluent-InfoBar--enter");
             bar.dataset.type = type;
+            bar.setAttribute("role", type === "error" ? "alert" : "status");
+            bar.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
             if (options.title) bar.append(make("b", "fluent-InfoBar__title", options.title));
             bar.append(make("span", "fluent-InfoBar__content", message ?? ""));
             const close = make("button", "fluent-InfoBar__close", "×");
@@ -464,6 +466,11 @@
                     panels[index].setAttribute("aria-labelledby", tab.id || (tab.id = "fluent-tab-" + (++state.ids)));
                 }
             });
+        });
+        collect(root, ".fluent-InfoBar").forEach(bar => {
+            const error = bar.dataset.type === "error";
+            bar.setAttribute("role", error ? "alert" : "status");
+            bar.setAttribute("aria-live", error ? "assertive" : "polite");
         });
         collect(root, ".fluent-Card--clickable").forEach(card => {
             card.setAttribute("role", "button");
