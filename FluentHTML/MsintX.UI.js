@@ -425,8 +425,13 @@
         });
         collect(root, ".fluent-TreeView").forEach(tree => {
             tree.setAttribute("role", "tree");
-            $$(".fluent-TreeView__item", tree).forEach(item => {
+            const items = $(".fluent-TreeView__item", tree);
+            const selectedExists = items.some(item => item.dataset.selected === "true");
+            items.forEach((item, index) => {
                 item.setAttribute("role", "treeitem");
+                const selected = item.dataset.selected === "true";
+                item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected || (!selectedExists && index === 0) ? 0 : -1;
                 const caret = $(".fluent-TreeView__caret", item);
                 const group = item.nextElementSibling;
                 if (caret && group && group.matches("[role='group'],.fluent-TreeView__children,.dx-tree-children")) {
@@ -737,7 +742,12 @@
                 treeItem.setAttribute("aria-expanded", String(!childGroup.hidden));
             }
             const root = treeItem.closest(".fluent-TreeView");
-            $$(".fluent-TreeView__item", root).forEach(item => item.dataset.selected = String(item === treeItem));
+            $(".fluent-TreeView__item", root).forEach(item => {
+                const selected = item === treeItem;
+                item.dataset.selected = String(selected);
+                item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+            });
             emit(root, "select", { item: treeItem, value: treeItem.dataset.value || treeItem.textContent.trim() });
             return;
         }
@@ -819,6 +829,43 @@
                 const next = radios[(index + direction + radios.length) % radios.length];
                 next.focus();
                 next.click();
+            }
+        }
+        if (target.matches?.(".fluent-TreeView__item")) {
+            const tree = target.closest(".fluent-TreeView");
+            const caret = $(".fluent-TreeView__caret", target);
+            const group = target.nextElementSibling;
+            if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                target.click();
+            } else if (event.key === "ArrowRight" && caret && group && group.matches("[role='group'],.fluent-TreeView__children,.dx-tree-children")) {
+                event.preventDefault();
+                if (group.hidden) {
+                    group.hidden = false;
+                    caret.dataset.open = "true";
+                    target.setAttribute("aria-expanded", "true");
+                } else {
+                    group.querySelector(".fluent-TreeView__item")?.focus();
+                }
+            } else if (event.key === "ArrowLeft") {
+                const parentGroup = target.parentElement?.closest("[role='group'],.fluent-TreeView__children,.dx-tree-children");
+                if (caret && group && group.matches("[role='group'],.fluent-TreeView__children,.dx-tree-children") && !group.hidden) {
+                    event.preventDefault();
+                    group.hidden = true;
+                    caret.dataset.open = "false";
+                    target.setAttribute("aria-expanded", "false");
+                } else if (parentGroup?.previousElementSibling?.matches(".fluent-TreeView__item")) {
+                    event.preventDefault();
+                    parentGroup.previousElementSibling.focus();
+                }
+            } else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
+                const visibleItems = $(".fluent-TreeView__item", tree).filter(item => !item.closest("[hidden]"));
+                const index = visibleItems.indexOf(target);
+                const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? visibleItems.length - 1 : Math.max(0, Math.min(visibleItems.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
+                if (visibleItems[nextIndex]) {
+                    event.preventDefault();
+                    visibleItems[nextIndex].focus();
+                }
             }
         }
         if (target.matches?.(".fluent-ListView__item") && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
