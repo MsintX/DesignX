@@ -212,9 +212,8 @@
 
         menu.style.left = clamp(rect.left, viewportPadding, Math.max(viewportPadding, innerWidth - width - viewportPadding)) + "px";
         menu.style.top = top + "px";
-        menu.dataset.placement = targetTop < rect.top ? "top" : "bottom";
-        if (selectedItem && selectedItem !== menu.firstElementChild) menu.dataset.ani = "pullup";
-        else menu.removeAttribute("data-ani");
+        menu.dataset.comboMenu = "true";
+        menu.style.setProperty("--combo-origin-y", visibleSelectedCenter + "px");
     }
 
     const Flyout = Object.freeze({
