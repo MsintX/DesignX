@@ -1090,7 +1090,7 @@
             const root = target.closest(pivot ? ".fluent-Pivot" : ".fluent-SegmentedControl");
             if (!root) return;
             const selector = pivot ? ".fluent-Pivot__item" : ".fluent-SegmentedControl__item";
-            const items = $(selector, root).filter(item => !isDisabled(item));
+            const items = $$(selector, root).filter(item => !isDisabled(item));
             const index = items.indexOf(target);
             const next = items[(index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length];
             if (next) {
