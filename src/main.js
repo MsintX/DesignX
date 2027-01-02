@@ -308,9 +308,9 @@ app.addEventListener('input', event => {
 app.addEventListener('change', event => {
   const target = event.target;
   const combo = target.closest?.('[data-combo]');
-  if (combo) {
-    const value = event.detail?.value ?? combo.querySelector('input')?.value ?? combo.querySelector('span:not(.fluent-ComboBox__chevron)')?.textContent ?? '';
-    const index = Number(event.detail?.index ?? combo.dataset.selectedIndex ?? 0);
+  if (combo && event.detail?.value !== undefined) {
+    const value = event.detail.value;
+    const index = Number(event.detail.index ?? combo.dataset.selectedIndex ?? 0);
     if (combo.hasAttribute('data-theme-color')) {
       const colors = (combo.dataset.colors || '').split('|');
       if (colors[index]) applyThemeColor(colors[index]);
