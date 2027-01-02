@@ -213,7 +213,8 @@
         menu.style.left = clamp(rect.left, viewportPadding, Math.max(viewportPadding, innerWidth - width - viewportPadding)) + "px";
         menu.style.top = top + "px";
         menu.dataset.placement = targetTop < rect.top ? "top" : "bottom";
-        menu.dataset.ani = menu.dataset.placement === "top" ? "pullup" : "dropdown";
+        if (selectedItem && selectedItem !== menu.firstElementChild) menu.dataset.ani = "pullup";
+        else menu.removeAttribute("data-ani");
     }
 
     const Flyout = Object.freeze({
