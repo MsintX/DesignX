@@ -352,14 +352,14 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
   const labels = isEnglish ? {
     title:'Settings', group:'Personalization', mica:'Mica effect', micaDesc:'Apply a translucent effect to windows and surfaces',
     color:'Theme color', colorDesc:'Change the application accent color', language:'Language', languageDesc:'Choose the display language',
-    about:'Fluent Web repository', help:'About Fluent Design System', helpDesc:'Learn about the Fluent Design System', aboutDesc:'View the Fluent Web source code on GitHub', open:'Open'
+    about:'About', help:'About Fluent Design System', helpDesc:'Learn about the Fluent Design System', aboutDesc:'View the Fluent Web source code on GitHub', open:'Open'
   } : {
     title:'设置', group:'个性化', mica:'云母效果', micaDesc:'为窗口和界面应用半透明效果',
     color:'主题颜色', colorDesc:'更改应用程序的主题颜色', language:'语言', languageDesc:'选择应用程序的显示语言',
-    about:'Fluent Web 存储库', help:'关于Fluent Design System', helpDesc:'了解 Fluent Design System 设计体系', aboutDesc:'在 GitHub 上查看 Fluent Web 源代码', open:'打开'
+    about:'关于', help:'关于Fluent Design System', helpDesc:'了解 Fluent Design System 设计体系', aboutDesc:'在 GitHub 上查看 Fluent Web 源代码', open:'打开'
   };
   const micaSwitch = '<div class="fluent-ToggleSwitch" data-switch data-setting="mica" data-checked="' + micaEnabled + '" role="switch" aria-checked="' + micaEnabled + '" tabindex="0"><span class="fluent-ToggleSwitch__indicator"><span class="fluent-ToggleSwitch__slider"></span></span></div>';
-  return page('Fluent Web Gallery', labels.title,
+  return page(labels.title, labels.title,
     '<div class="setgroup"><div class="setgroup__title">' + labels.group + '</div><div class="setgroup__body">' +
     settingCard('◩',labels.mica,labels.micaDesc,micaSwitch) +
     settingCard('◉',labels.color,labels.colorDesc,colorCombo) +
