@@ -48,9 +48,9 @@ function updateNavigationLabels() {
     if (text) text.textContent = label;
   });
   const menuText = document.querySelector('.gallery-nav__menu-text');
-  if (menuText) menuText.textContent = language === 'en-US' ? 'Menu' : '开始';
+  if (menuText) menuText.textContent = language === 'en-US' ? 'Start' : '开始';
   const menuButton = document.querySelector('.gallery-nav__menu-btn');
-  if (menuButton) menuButton.setAttribute('aria-label', language === 'en-US' ? 'Menu' : '开始');
+  if (menuButton) menuButton.setAttribute('aria-label', language === 'en-US' ? 'Start' : '开始');
 }
 
 function shell() {
@@ -59,7 +59,7 @@ function shell() {
       '<div class="gallery-window__main">' +
         '<div class="gallery-nav__scrim" data-nav-scrim hidden></div>' +
         '<nav class="gallery-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
-          '<button type="button" class="gallery-nav__menu-btn" data-nav-toggle aria-label="' + (language === 'en-US' ? 'Menu' : '开始') + '"><span class="gallery-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="gallery-nav__menu-text">' + (language === 'en-US' ? 'Menu' : '开始') + '</span></button>' +
+          '<button type="button" class="gallery-nav__menu-btn" data-nav-toggle aria-label="' + (language === 'en-US' ? 'Start' : '开始') + '"><span class="gallery-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="gallery-nav__menu-text">' + (language === 'en-US' ? 'Start' : '开始') + '</span></button>' +
           '<div class="gallery-nav__indicator"></div>' +
           '<div class="dx-nav-top">' + navItems.slice(0, 8).map(item => navButton(item)).join('') + '</div>' +
           '<div class="gallery-nav__stretch"></div><div class="gallery-nav__separator"></div>' +
