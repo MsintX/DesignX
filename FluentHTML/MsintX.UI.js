@@ -338,6 +338,8 @@
             if (!isElement(element)) throw new TypeError("ToolTip.Attach requires an element.");
             element.classList.add("fluent-ToolTip-anchor");
             element.dataset.tooltip = String(text ?? "");
+            const tip = $(".fluent-ToolTip", element);
+            if (tip) tip.textContent = element.dataset.tooltip;
             wireToolTip(element);
             return element;
         }
