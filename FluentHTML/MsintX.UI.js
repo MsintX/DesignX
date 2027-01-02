@@ -1113,11 +1113,10 @@
                 if (items[nextIndex]) {
                     event.preventDefault();
                     items[nextIndex].focus();
-                    selectNavigation(items[nextIndex]);
                 }
             }
         }
-        if (target.matches?.(".fluent-NavigationView__scrim") && event.key === "Enter") {
+        if (target.matches?.(".fluent-NavigationView__scrim") && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();
             target.click();
         }
