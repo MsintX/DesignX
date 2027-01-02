@@ -3,6 +3,8 @@ name: Deploy DesignX Gallery
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +25,7 @@ jobs:
 
       - name: Validate native JavaScript
         run: |
-          node --input-type=module --check < src/fluent-icons.js
+          node --input-type=module --check < FluentHTML/fluent-icons.js
           node --input-type=module --check < src/gallery.js
           node --input-type=module --check < src/main.js
           node --input-type=module --check < FluentHTML/MsintX.UI.js
@@ -41,6 +43,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
