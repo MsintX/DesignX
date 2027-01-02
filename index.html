@@ -2,6 +2,41 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      function report(title, detail) {
+        let panel = document.getElementById('fluentweb-diagnostic');
+        if (!panel) {
+          panel = document.createElement('pre');
+          panel.id = 'fluentweb-diagnostic';
+          panel.style.cssText = 'position:fixed;z-index:2147483647;inset:12px;padding:16px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#fff;color:#b00020;border:2px solid #b00020;font:13px/1.5 monospace;text-align:left';
+          document.addEventListener('DOMContentLoaded', () => document.body.append(panel), { once: true });
+          if (document.body) document.body.append(panel);
+        }
+        panel.textContent = 'Fluent Web 启动诊断\\n' + title + '\\n\\n' + String(detail || '无更多错误信息');
+      }
+      window.addEventListener('error', event => {
+        const target = event.target;
+        if (target && target !== window) {
+          report('资源加载失败', target.src || target.href || target.tagName);
+        } else {
+          report('JavaScript 运行错误', (event.message || '未知错误') + '\\n' + (event.filename || '') + ':' + (event.lineno || 0) + ':' + (event.colno || 0));
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', event => {
+        const reason = event.reason;
+        report('未处理的 Promise 异常', reason && (reason.stack || reason.message) || reason);
+      });
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const app = document.getElementById('app');
+          if (app && app.childElementCount === 0 && !document.getElementById('fluentweb-diagnostic')) {
+            report('页面脚本执行后仍未生成界面', 'index.html 已加载，但 #app 仍为空。请把此诊断画面截图发回。');
+          }
+        }, 2500);
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f3f3">
   <title>Fluent Web Gallery</title>
