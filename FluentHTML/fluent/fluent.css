@@ -189,8 +189,8 @@ body {
 /* 按下时箭头下沉 2px（TranslateYAnimation press 偏移 2） */
 .fluent-DropDownButton[data-pressed="true"] .fluent-Button__chevron { transform: translateY(calc(-50% + 2px)); }
 /* 释放回弹（500ms OutElastic 近似）→ 用一个弹性 keyframes 收尾 */
-.fluent-DropDownButton[data-bounce="true"] .fluent-Button__chevron { animation: f-chevron-bounce 500ms var(--ease-outquad); }
-@keyframes f-chevron-bounce {
+.fluent-DropDownButton[data-bounce="true"] .fluent-Button__chevron { animation: fluent-chevron-bounce 500ms var(--ease-outquad); }
+@keyframes fluent-chevron-bounce {
   0%   { transform: translateY(calc(-50% + 2px)); }
   60%  { transform: translateY(calc(-50% - 1px)); }
   100% { transform: translateY(-50%); }
@@ -234,9 +234,9 @@ body {
 /* 勾选图标出现：轻微缩放（FluentAnimation 出现感） */
 .fluent-CheckBox[data-checked="true"] .fluent-CheckBox__box svg {
   visibility: visible;
-  animation: f-check-pop 167ms var(--ease-outcubic);
+  animation: fluent-check-pop 167ms var(--ease-outcubic);
 }
-@keyframes f-check-pop {
+@keyframes fluent-check-pop {
   from { transform: scale(0.4); opacity: 0; }
   to   { transform: scale(1); opacity: 1; }
 }
@@ -483,7 +483,7 @@ body {
   transition: transform 150ms var(--ease-outquad); }
 /* 按下箭头下沉 2px（TranslateYAnimation press），松开回弹 */
 .fluent-ComboBox[data-pressed="true"] .fluent-ComboBox__chevron { transform: translateY(calc(-50% + 2px)); }
-.fluent-ComboBox[data-bounce="true"] .fluent-ComboBox__chevron { animation: f-chevron-bounce 500ms var(--ease-outquad); }
+.fluent-ComboBox[data-bounce="true"] .fluent-ComboBox__chevron { animation: fluent-chevron-bounce 500ms var(--ease-outquad); }
 
 /* RoundMenu 弹层（menu.qss MenuActionListWidget）
    出场动画：DropDown/PullUp 250ms OutQuad 自半高滑入（默认）；FadeIn 150ms */
@@ -499,25 +499,25 @@ body {
   padding: 4px 0;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);   /* menu.py 阴影 blur30 */
   transform-origin: top center;
-  animation: f-menu-drop 250ms var(--ease-outquad);   /* 默认 DROP_DOWN */
+  animation: fluent-menu-drop 250ms var(--ease-outquad);   /* 默认 DROP_DOWN */
 }
-.fluent-MenuFlyout[data-ani="pullup"] { transform-origin: bottom center; animation: f-menu-pullup 250ms var(--ease-outquad); }
-.fluent-MenuFlyout[data-ani="fade"]    { animation: f-menu-fade 150ms var(--ease-outquad); }
-@keyframes f-menu-drop {
+.fluent-MenuFlyout[data-ani="pullup"] { transform-origin: bottom center; animation: fluent-menu-pullup 250ms var(--ease-outquad); }
+.fluent-MenuFlyout[data-ani="fade"]    { animation: fluent-menu-fade 150ms var(--ease-outquad); }
+@keyframes fluent-menu-drop {
   from { opacity: 0; transform: translateY(-50%) scaleY(0.5); }
   to   { opacity: 1; transform: translateY(0) scaleY(1); }
 }
-@keyframes f-menu-pullup {
+@keyframes fluent-menu-pullup {
   from { opacity: 0; transform: translateY(50%) scaleY(0.5); }
   to   { opacity: 1; transform: translateY(0) scaleY(1); }
 }
-@keyframes f-menu-fade {
+@keyframes fluent-menu-fade {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 /* 退场动画 */
-.fluent-MenuFlyout--leave { animation: f-menu-leave 150ms var(--ease-outquad) forwards; }
-@keyframes f-menu-leave { to { opacity: 0; } }
+.fluent-MenuFlyout--leave { animation: fluent-menu-leave 150ms var(--ease-outquad) forwards; }
+@keyframes fluent-menu-leave { to { opacity: 0; } }
 
 .fluent-MenuFlyout__item {
   height: 28px;                            /* menu.py _itemHeight = 28 */
@@ -568,13 +568,13 @@ body {
   position: absolute; top: 0; height: 4px; border-radius: 2px;
   background: var(--theme-primary);
 }
-.fluent-ProgressBar__short { width: 40%; animation: f-ind-short 833ms linear infinite; }
-.fluent-ProgressBar__long  { width: 60%; animation: f-ind-long 1167ms var(--ease-outquad) infinite; animation-delay: 785ms; }
-@keyframes f-ind-short {           /* shortPos: 0→1.45 */
+.fluent-ProgressBar__short { width: 40%; animation: fluent-ind-short 833ms linear infinite; }
+.fluent-ProgressBar__long  { width: 60%; animation: fluent-ind-long 1167ms var(--ease-outquad) infinite; animation-delay: 785ms; }
+@keyframes fluent-ind-short {           /* shortPos: 0→1.45 */
   0%   { left: -40%; }
   100% { left: 105%; }            /* (1.45-0.4)*w = 105% */
 }
-@keyframes f-ind-long {            /* longPos: 0→1.75，OutQuad，延迟 785ms */
+@keyframes fluent-ind-long {            /* longPos: 0→1.75，OutQuad，延迟 785ms */
   0%   { left: -60%; }
   100% { left: 115%; }            /* (1.75-0.6)*w = 115% */
 }
@@ -613,13 +613,13 @@ body {
 .fluent-InfoBar__close:hover  { background: rgba(0, 0, 0, 0.035); }
 .fluent-InfoBar__close:active { background: rgba(0, 0, 0, 0.024); }
 
-.fluent-InfoBar--enter { animation: f-infobar-in 200ms var(--ease-outquad); }
-@keyframes f-infobar-in {
+.fluent-InfoBar--enter { animation: fluent-infobar-in 200ms var(--ease-outquad); }
+@keyframes fluent-infobar-in {
   from { opacity: 0; transform: translateY(-16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fluent-InfoBar--leave { animation: f-infobar-out 200ms var(--ease-outcubic) forwards; }
-@keyframes f-infobar-out { to { opacity: 0; } }
+.fluent-InfoBar--leave { animation: fluent-infobar-out 200ms var(--ease-outcubic) forwards; }
+@keyframes fluent-infobar-out { to { opacity: 0; } }
 
 /* ============================================================
  * InfoBadge（info_badge.py 状态色）出现动画 167ms OutCubic
@@ -632,9 +632,9 @@ body {
   font: 11px var(--font-families);
   color: white;
   background: var(--theme-primary);        /* attention = themeColor */
-  animation: f-badge-in 167ms var(--ease-outcubic);   /* FadeInOut/SoftDismiss 节奏 */
+  animation: fluent-badge-in 167ms var(--ease-outcubic);   /* FadeInOut/SoftDismiss 节奏 */
 }
-@keyframes f-badge-in {
+@keyframes fluent-badge-in {
   from { opacity: 0; transform: scale(0.6); }
   to   { opacity: 1; transform: scale(1); }
 }
@@ -763,10 +763,10 @@ body {
   background: rgba(0, 0, 0, 0.3);          /* MaskDialogBase QColor(0,0,0,76) */
   display: flex; align-items: center; justify-content: center;
 }
-.fluent-DialogMask--enter { animation: f-mask-in 200ms var(--ease-insine); }
-@keyframes f-mask-in { from { opacity: 0; } to { opacity: 1; } }
-.fluent-DialogMask--leave { animation: f-mask-out 100ms linear forwards; }
-@keyframes f-mask-out { to { opacity: 0; } }
+.fluent-DialogMask--enter { animation: fluent-mask-in 200ms var(--ease-insine); }
+@keyframes fluent-mask-in { from { opacity: 0; } to { opacity: 1; } }
+.fluent-DialogMask--leave { animation: fluent-mask-out 100ms linear forwards; }
+@keyframes fluent-mask-out { to { opacity: 0; } }
 
 .fluent-Dialog {
   width: 360px;
@@ -777,13 +777,13 @@ body {
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
   transform-origin: center;
 }
-.fluent-Dialog--enter { animation: f-dialog-in 200ms var(--ease-insine); }
-@keyframes f-dialog-in {
+.fluent-Dialog--enter { animation: fluent-dialog-in 200ms var(--ease-insine); }
+@keyframes fluent-dialog-in {
   from { opacity: 0; transform: scale(0.95); }
   to   { opacity: 1; transform: scale(1); }
 }
-.fluent-Dialog--leave { animation: f-dialog-out 100ms linear forwards; }
-@keyframes f-dialog-out {
+.fluent-Dialog--leave { animation: fluent-dialog-out 100ms linear forwards; }
+@keyframes fluent-dialog-out {
   from { opacity: 1; transform: scale(1); }
   to   { opacity: 0; transform: scale(0.95); }
 }
@@ -951,10 +951,10 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   pointer-events: none;
   opacity: 1;
   /* 出现/淡出动画 */
-  animation: f-nav-tip-in 150ms var(--ease-outcubic);
+  animation: fluent-nav-tip-in 150ms var(--ease-outcubic);
   transition: opacity 150ms var(--ease-outcubic);
 }
-@keyframes f-nav-tip-in {
+@keyframes fluent-nav-tip-in {
   from { opacity: 0; transform: translateY(-50%) scale(0.96); }
   to   { opacity: 1; transform: translateY(-50%) scale(1); }
 }
@@ -998,7 +998,7 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
   flex: 1; min-height: 0; display: flex; flex-direction: column;
   /* Navigation entrance animation is triggered by .fluent-Page-enter. */
 }
-@keyframes f-page-in {
+@keyframes fluent-page-in {
   from { opacity: 0; transform: translateY(56px); }
   to   { opacity: 1; transform: translateY(0); }
 }
