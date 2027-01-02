@@ -537,3 +537,51 @@ from
   from { opacity: 0; transform: translateY(56px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* Mobile Gallery navigation: keep the menu button in the page-title row. */
+.gallery-nav__fab { display: none; }
+html[data-narrow-window="true"] .g-page__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+html[data-narrow-window="true"] .gallery-nav__fab {
+  position: relative;
+  inset: auto;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  color: inherit;
+}
+html[data-narrow-window="true"] .gallery-nav__fab img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.gallery-nav[data-narrow="true"] {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), width 150ms var(--ease-outquad);
+  will-change: transform;
+}
+
+/* Touch layouts do not use hover-only visual states. */
+@media (hover: none), (pointer: coarse) {
+  .gallery-nav__menu-btn:hover,
+  .gallery-nav__fab:hover,
+  .gallery-nav__item:not([data-selected="true"]):hover,
+  .iconcard:not([data-selected="true"]):hover,
+  .setcard--btn:hover,
+  .setcard__option:not([data-selected="true"]):hover {
+    background: transparent !important;
+  }
+}
