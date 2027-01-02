@@ -36,9 +36,6 @@ function homePage(language = 'zh-CN') {
   const subtitle = en
     ? 'Fluent design, built for the open web.'
     : '为开放 Web 打造的 Fluent 设计体验。';
-  const description = en
-    ? 'Explore a collection of native web components inspired by Microsoft Fluent Design. Preview controls, try their interactions, and inspect usage examples.'
-    : '探索一套面向普通网页的 Fluent 风格原生控件。你可以预览控件、体验交互，并查看对应的使用示例。';
   const explore = en ? 'Explore Gallery' : '开始探索 Gallery';
   const github = en ? 'View on GitHub' : '在 GitHub 上查看';
   const features = en ? [
@@ -64,7 +61,7 @@ function homePage(language = 'zh-CN') {
       '<section class="g-home__features" aria-label="' + (en ? 'Features' : '项目特点') + '">' +
         features.map((item, index) => '<article class="fluent-Card g-home__feature"><div class="g-home__feature-index">0' + (index + 1) + '</div><h2>' + item[0] + '</h2><p>' + item[1] + '</p></article>').join('') +
       '</section>' +
-      '<section class="g-home__footer"><div><h2>' + (en ? 'Ready to explore?' : '准备好开始探索了吗？') + '</h2><p>' + (en ? 'Open the Gallery to discover the controls.' : '进入 Gallery，发现 FluentHTML 提供的控件。') + '</p></div><button type="button" class="fluent-Button fluent-PrimaryButton" data-page="basic">' + explore + '</button></section>' +
+      '<section class="g-home__footer"><div><h2>' + (en ? 'Buy some coke for MsintX!' : '请MsintX喝杯小甜水！') + '</h2><p>' + (en ? 'Go to afdian' : '转到爱发电，给MsintX买小甜水！') + '</p></div><button type="button" class="fluent-Button fluent-PrimaryButton" data-page="basic">' + explore + '</button></section>' +
     '</div>' +
   '</div>';
 }
