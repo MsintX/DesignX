@@ -176,12 +176,10 @@ function openSourceDialog(title, source) {
     codeView,
     title + (language === 'en-US' ? ' Source code' : ' 源代码'),
     [
-      { text: language === 'en-US' ? 'Copy source code' : '复制源代码', value: 'copy', primary: true },
+      { text: language === 'en-US' ? 'Copy source code' : '复制源代码', primary: true, onClick: () => copySource(source) },
       { text: language === 'en-US' ? 'Close' : '关闭', value: 'close' }
     ]
-  ).then(result => {
-    if (result === 'copy') copySource(source);
-  });
+  );
 }
 async function copySource(source, button = null) {
   try {
