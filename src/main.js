@@ -305,17 +305,17 @@ app.addEventListener('click', event => {
     return;
   }
   if (event.target.closest('[data-open-dialog]')) {
-    ContentDialog.Show('This is a message dialog with a mask overlay.', 'Title', OKCancel);
+    ContentDialog.Show(language === 'en-US' ? 'This is a message dialog with a mask overlay.' : '这是一个带遮罩层的消息对话框。', language === 'en-US' ? 'Title' : '标题', OKCancel);
     return;
   }
   const flyoutButton = event.target.closest('[data-open-flyout]');
   if (flyoutButton) {
-    Flyout.Show(flyoutButton, 'Flyout content');
+    Flyout.Show(flyoutButton, language === 'en-US' ? 'Flyout content' : '浮出控件内容');
     return;
   }
   const tipButton = event.target.closest('[data-open-tip]');
   if (tipButton) {
-    TeachingTip.Show(tipButton, 'Title', 'Helpful guidance message.');
+    TeachingTip.Show(tipButton, language === 'en-US' ? 'Title' : '标题', language === 'en-US' ? 'Helpful guidance message.' : '这是一条帮助提示信息。');
     return;
   }
 
