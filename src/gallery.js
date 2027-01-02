@@ -150,11 +150,44 @@ function localizePage(html, language) {
     ['Copy source code', '复制源代码'],
     ['Close', '关闭'],
     ['Copied', '已复制'],
-    ['Source code', '源代码']
+    ['Source code', '源代码'],
+    ['PushButton', '按钮'],
+    ['ToolButton', '工具按钮'],
+    ['Toggle / Pill', '切换按钮 / 胶囊按钮'],
+    ['ComboBox', '组合框'],
+    ['CheckBox', '复选框'],
+    ['RadioButton', '单选按钮'],
+    ['SwitchButton', '开关按钮'],
+    ['DatePicker', '日期选择器'],
+    ['LineEdit', '单行文本输入'],
+    ['TextEdit', '多行文本编辑'],
+    ['SpinBox', '数值输入框'],
+    ['HyperlinkLabel', '超链接文本'],
+    ['ProgressBar', '进度条'],
+    ['ProgressRing', '进度环'],
+    ['InfoBar', '信息栏'],
+    ['InfoBadge', '信息徽标'],
+    ['ToolTip', '工具提示'],
+    ['Segmented', '分段控件'],
+    ['BreadcrumbBar', '面包屑导航'],
+    ['TabView', '多页签'],
+    ['ListView', '列表视图'],
+    ['TableView', '表格视图'],
+    ['TreeView', '树视图'],
+    ['FlipView', '翻页视图'],
+    ['ImageLabel', '图片标签'],
+    ['MessageBox', '消息框'],
+    ['Flyout', '浮出控件'],
+    ['TeachingTip', '教学提示'],
+    ['Text', '文本'],
+    ['View', '视图'],
+    ['Item1', '项目 1'],
+    ['Item2', '项目 2'],
+    ['Slider', '滑块']
   ];
 
   html = translations.reduce((result, pair) => result.replaceAll(pair[0], pair[1]), html);
-  return html.replace(/__FLUENT_SOURCE_CODE_(\\d+)__/g, (_, index) => sourceCodeValues[Number(index)]);
+  return html.replace(/__FLUENT_SOURCE_CODE_(\d+)__/g, (_, index) => sourceCodeValues[Number(index)]);
 }
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
