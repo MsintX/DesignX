@@ -18,6 +18,9 @@ let language = savedSettings.language === 'en-US' ? 'en-US' : 'zh-CN';
 let micaEnabled = savedSettings.micaEnabled !== false;
 
 const app = document.querySelector('#app');
+function isNarrowLayout() {
+  return window.innerWidth < 640 || window.matchMedia('(pointer: coarse)').matches;
+}
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function saveSettings() {
@@ -53,7 +56,6 @@ function shell() {
   app.innerHTML =
     '<div class="gallery-window">' +
       '<div class="gallery-window__main">' +
-        '<button class="gallery-nav__fab" data-nav-toggle aria-label="Toggle navigation">☰</button>' +
         '<div class="gallery-nav__scrim" data-nav-scrim hidden></div>' +
         '<nav class="gallery-nav" data-collapsed="false" data-narrow="' + (window.innerWidth < 640) + '" data-open="false">' +
           '<button type="button" class="gallery-nav__menu-btn" data-nav-toggle aria-label="' + (language === 'en-US' ? 'Menu' : '开始') + '"><span class="gallery-nav__menu-icon"><img src="' + iconUrl('Menu') + '" alt="" draggable="false"></span><span class="gallery-nav__menu-text">' + (language === 'en-US' ? 'Menu' : '开始') + '</span></button>' +
@@ -65,7 +67,7 @@ function shell() {
         '<main class="gallery-window__stack"><div class="gallery-window__page" id="page-content"></div></main>' +
       '</div>' +
     '</div>';
-  document.documentElement.dataset.narrowWindow = window.innerWidth < 640 ? 'true' : 'false';
+  document.documentElement.dataset.narrowWindow = isNarrowLayout() ? 'true' : 'false';
   applyMica();
   renderCurrentPage();
 }
@@ -93,12 +95,48 @@ function renderCurrentPage() {
   if (!target) return;
   target.classList.remove('gallery-page-enter');
   target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);
+  const pageTitle = target.querySelector('.g-page__title');
+  if (pageTitle) {
+    const menuButton = document.createElement('button');
+    menuButton.type = 'button';
+    menuButton.className = 'gallery-nav__fab';
+    menuButton.dataset.navToggle = '';
+    menuButton.setAttribute('aria-label', language === 'en-US' ? 'Open navigation menu' : '打开导航菜单');
+    menuButton.setAttribute('aria-expanded', document.querySelector('.gallery-nav')?.dataset.open === 'true' ? 'true' : 'false');
+    const menuIcon = document.createElement('img');
+    menuIcon.src = iconUrl('Menu');
+    menuIcon.alt = '';
+    menuIcon.draggable = false;
+    menuButton.append(menuIcon);
+    pageTitle.prepend(menuButton);
+  }
   void target.offsetWidth;
   target.classList.add('gallery-page-enter');
   document.querySelectorAll('[data-page]').forEach(el => el.dataset.selected = String(el.dataset.page === currentPage));
   updateNavigationLabels();
+  document.querySelectorAll('[data-nav-toggle]').forEach(button => button.setAttribute('aria-expanded', document.querySelector('.gallery-nav')?.dataset.open === 'true' ? 'true' : 'false'));
   positionNavIndicator();
   if (currentPage === 'icons') filterIcons('');
+}
+
+function closeMobileNavigationAfterTransition() {
+  const nav = document.querySelector('.gallery-nav');
+  if (!nav || nav.dataset.narrow !== 'true') return;
+  const scrim = document.querySelector('[data-nav-scrim]');
+  const page = document.querySelector('#page-content .gallery-page-enter');
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    nav.dataset.open = 'false';
+    if (scrim) scrim.hidden = true;
+    document.querySelectorAll('[data-nav-toggle]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+  };
+  if (!page) { close(); return; }
+  page.addEventListener('animationend', event => {
+    if (event.target === page) close();
+  }, { once: true });
+  window.setTimeout(close, 360);
 }
 
 function hexToRgb(hex) {
@@ -228,16 +266,21 @@ app.addEventListener('click', event => {
     const nav = document.querySelector('.gallery-nav');
     nav.dataset.open = 'false';
     document.querySelector('[data-nav-scrim]').hidden = true;
+    document.querySelectorAll('[data-nav-toggle]').forEach(button => button.setAttribute('aria-expanded', 'false'));
     return;
   }
   const pageButton = event.target.closest('[data-page]');
   if (pageButton) {
     currentPage = pageButton.dataset.page;
     const nav = document.querySelector('.gallery-nav');
-    nav.dataset.open = 'false';
-    document.querySelector('[data-nav-scrim]').hidden = true;
     hideFloating();
     renderCurrentPage();
+    if (nav?.dataset.narrow === 'true' && nav.dataset.open === 'true') {
+      closeMobileNavigationAfterTransition();
+    } else {
+      nav.dataset.open = 'false';
+      document.querySelector('[data-nav-scrim]').hidden = true;
+    }
     return;
   }
 
@@ -246,6 +289,7 @@ app.addEventListener('click', event => {
     if (window.innerWidth < 640) {
       nav.dataset.open = nav.dataset.open !== 'true';
       document.querySelector('[data-nav-scrim]').hidden = nav.dataset.open !== 'true';
+      document.querySelectorAll('[data-nav-toggle]').forEach(button => button.setAttribute('aria-expanded', nav.dataset.open));
     } else {
       nav.dataset.collapsed = nav.dataset.collapsed !== 'true';
     }
@@ -342,7 +386,7 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('resize', () => {
-  const narrow = window.innerWidth < 640;
+  const narrow = isNarrowLayout();
   document.documentElement.dataset.narrowWindow = narrow ? 'true' : 'false';
   const nav = document.querySelector('.gallery-nav');
   if (nav) { nav.dataset.narrow = String(narrow); if (!narrow) { nav.dataset.open = 'false'; document.querySelector('[data-nav-scrim]').hidden = true; } }
