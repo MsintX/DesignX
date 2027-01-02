@@ -229,7 +229,8 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
 
 function renderPage(key, theme, themeColor, language, micaEnabled) {
   let html;
-  switch (key) {\n    case 'home': html = homePage(language); break;
+  switch (key) {
+    case 'home': html = homePage(language); break;
     case 'basic': html = basicPage(); break;
     case 'text': html = textPage(); break;
     case 'status': html = statusPage(); break;
