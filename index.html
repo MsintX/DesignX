@@ -56,6 +56,18 @@
   <script src="./FluentHTML/MsintX.UI.js?v=da972462"></script>
   <script src="./src/fluent-icons.js?v=da972462"></script>
   <script src="./src/gallery.js?v=da972462"></script>
+  <script>
+    window.positionNavIndicator = window.positionNavIndicator || function () {
+      const nav = document.querySelector('.gallery-nav');
+      const indicator = nav && nav.querySelector('.gallery-nav__indicator');
+      const selected = nav && nav.querySelector('.gallery-nav__item[data-selected="true"]');
+      if (!nav || !indicator || !selected) return;
+      const navRect = nav.getBoundingClientRect();
+      const itemRect = selected.getBoundingClientRect();
+      const top = itemRect.top - navRect.top + nav.scrollTop + (itemRect.height - 16) / 2;
+      indicator.style.transform = 'translateY(' + top + 'px)';
+    };
+  </script>
   <script src="./src/main.js?v=da972462"></script>
 </body>
 </html>
