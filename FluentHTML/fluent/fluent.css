@@ -489,8 +489,9 @@ body {
    出场动画：DropDown/PullUp 250ms OutQuad 自半高滑入（默认）；FadeIn 150ms */
 .fluent-MenuFlyout {
   position: absolute; left: 0; top: calc(100% + 4px); z-index: 100;
-  min-width: 100%;
+  min-width: 0;                /* 实际最小宽度由锚点控件决定，不能按 body/视口的 100% 计算 */
   width: max-content;          /* 展开后宽度按最宽一行文字自适应 */
+  max-width: calc(100vw - 8px);
   max-height: 280px;           /* 超出则内部滚动，配合上弹/下拉方向决策 */
   overflow-y: auto;
   background: rgb(249, 249, 249);
@@ -520,13 +521,26 @@ body {
 @keyframes fluent-menu-leave { to { opacity: 0; } }
 
 .fluent-MenuFlyout__item {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
   height: 28px;                            /* menu.py _itemHeight = 28 */
   margin: 0 6px 4px 6px;                   /* item margin-left/right 6px */
   padding: 0 10px;
+  border: 0;
   border-radius: 5px;
-  display: flex; align-items: center;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
   font: 14px var(--font-families);
   color: var(--f-text);
+  cursor: default;
   position: relative;
   white-space: nowrap;
 }
