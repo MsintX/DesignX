@@ -520,29 +520,40 @@ body {
 .fluent-MenuFlyout--leave { animation: fluent-menu-leave 150ms var(--ease-outquad) forwards; }
 @keyframes fluent-menu-leave { to { opacity: 0; } }
 
-.fluent-MenuFlyout__item {
+.fluent-MenuFlyout__item,
+button.fluent-MenuFlyout__item {
   appearance: none;
   -webkit-appearance: none;
   box-sizing: border-box;
   display: flex;
-  width: 100%;
+  width: calc(100% - 12px);
   min-width: 0;
-  height: 28px;                            /* menu.py _itemHeight = 28 */
-  margin: 0 6px 4px 6px;                   /* item margin-left/right 6px */
+  height: 28px;
+  margin: 0 6px 4px;
   padding: 0 10px;
   border: 0;
   border-radius: 5px;
   align-items: center;
   justify-content: flex-start;
   text-align: left;
+  text-decoration: none;
   background: transparent;
+  background-image: none;
   box-shadow: none;
   outline: none;
-  font: 14px var(--font-families);
+  font-family: var(--font-families);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
   color: var(--f-text);
   cursor: default;
   position: relative;
   white-space: nowrap;
+}
+button.fluent-MenuFlyout__item:focus,
+button.fluent-MenuFlyout__item:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 .fluent-MenuFlyout__separator { height: 1px; margin: 4px 8px; background: var(--f-border); }
 .fluent-MenuFlyout__item:last-child { margin-bottom: 0; }
