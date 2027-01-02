@@ -504,6 +504,15 @@ body {
 }
 .fluent-MenuFlyout[data-ani="pullup"] { transform-origin: bottom center; animation: fluent-menu-pullup 250ms var(--ease-outquad); }
 .fluent-MenuFlyout[data-ani="fade"]    { animation: fluent-menu-fade 150ms var(--ease-outquad); }
+/* ComboBox 菜单从当前选中项所在位置向上下同时展开 */
+.fluent-MenuFlyout[data-combo-menu="true"] {
+  transform-origin: center var(--combo-origin-y, 50%);
+  animation: fluent-combo-menu-open 250ms var(--ease-outquad);
+}
+@keyframes fluent-combo-menu-open {
+  from { opacity: 0; transform: scaleY(0.5); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
 @keyframes fluent-menu-drop {
   from { opacity: 0; transform: translateY(-50%) scaleY(0.5); }
   to   { opacity: 1; transform: translateY(0) scaleY(1); }
