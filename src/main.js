@@ -63,7 +63,7 @@ function shell() {
           '<div class="gallery-nav__indicator"></div>' +
           '<div class="dx-nav-top">' + navItems.slice(0, 8).map(item => navButton(item)).join('') + '</div>' +
           '<div class="gallery-nav__stretch"></div><div class="gallery-nav__separator"></div>' +
-          '<div class="dx-nav-bottom">' + navButton(navItems[7]) + '</div>' +
+          '<div class="dx-nav-bottom">' + navButton(navItems[8]) + '</div>' +
         '</nav>' +
         '<main class="gallery-window__stack"><div class="gallery-window__page" id="page-content"></div></main>' +
       '</div>' +
