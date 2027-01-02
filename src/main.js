@@ -19,7 +19,7 @@ let micaEnabled = savedSettings.micaEnabled !== false;
 
 const app = document.querySelector('#app');
 function isNarrowLayout() {
-  return window.innerWidth < 640 || window.matchMedia('(pointer: coarse)').matches;
+  return window.innerWidth < 640;
 }
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
