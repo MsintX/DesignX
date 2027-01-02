@@ -36,6 +36,9 @@ function homePage(language = 'zh-CN') {
   const subtitle = en
     ? 'Fluent design, built for the open web.'
     : '为开放 Web 打造的 Fluent 设计体验。';
+  const description = en
+    ? 'Explore a collection of native web components inspired by Microsoft Fluent Design. Preview controls, try their interactions, and inspect usage examples.'
+    : '探索一套面向普通网页的 Fluent 风格原生控件。你可以预览控件、体验交互，并查看对应的使用示例。';
   const explore = en ? 'Explore Gallery' : '开始探索 Gallery';
   const github = en ? 'View on GitHub' : '在 GitHub 上查看';
   const features = en ? [
