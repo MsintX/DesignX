@@ -26,12 +26,14 @@ jobs:
           node --input-type=module --check < src/fluent-icons.js
           node --input-type=module --check < src/gallery.js
           node --input-type=module --check < src/main.js
+          node --input-type=module --check < FluentHTML/MsintX.UI.js
 
       - name: Prepare static site
         run: |
           mkdir -p dist
           cp index.html dist/
           cp -R src dist/src
+          cp -R FluentHTML dist/FluentHTML
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
