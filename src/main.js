@@ -338,10 +338,7 @@ app.addEventListener('submit', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    closeDialog(document.querySelector('[data-dialog-mask]'));
-    hideFloating();
-  }
+  if (event.key === 'Escape') hideFloating();
 });
 
 window.addEventListener('resize', () => {
