@@ -498,3 +498,42 @@ from
 /* 窄屏展开时的点击遮罩：覆盖主区，点击侧栏以外区域即收起 */
 .gallery-nav__scrim { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.18); }
 [data-theme="dark"] .gallery-nav__fab:hover { background: rgba(255, 255, 255, 0.1); }
+
+
+/* Gallery shell layout: keep navigation beside the page stack. */
+.gallery-window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f3f3f3;
+}
+.gallery-window__main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  position: relative;
+}
+.gallery-window__stack {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.068);
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.gallery-window__stack > .gallery-window__page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+@keyframes gallery-page-in {
+  from { opacity: 0; transform: translateY(56px); }
+  to { opacity: 1; transform: translateY(0); }
+}
