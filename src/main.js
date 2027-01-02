@@ -166,27 +166,24 @@ function highlightSource(source) {
   return result + esc(source.slice(lastIndex));
 }
 function openSourceDialog(title, source) {
-  const content = document.createElement('div');
   const codeView = document.createElement('pre');
   codeView.className = 'dx-code-view';
   const code = document.createElement('code');
   code.innerHTML = highlightSource(source);
   codeView.append(code);
 
-  const copyButton = document.createElement('button');
-  copyButton.type = 'button';
-  copyButton.className = 'fluent-Button fluent-PrimaryButton';
-  copyButton.textContent = language === 'en-US' ? 'Copy source code' : '复制源代码';
-  copyButton.addEventListener('click', () => copySource(source, copyButton));
-
-  content.append(codeView, copyButton);
   ContentDialog.Show(
-    content,
+    codeView,
     title + (language === 'en-US' ? ' Source code' : ' 源代码'),
-    [{ text: language === 'en-US' ? 'Close' : '关闭', value: 'close' }]
-  );
+    [
+      { text: language === 'en-US' ? 'Copy source code' : '复制源代码', value: 'copy', primary: true },
+      { text: language === 'en-US' ? 'Close' : '关闭', value: 'close' }
+    ]
+  ).then(result => {
+    if (result === 'copy') copySource(source);
+  });
 }
-async function copySource(source, button) {
+async function copySource(source, button = null) {
   try {
     await navigator.clipboard.writeText(source);
   } catch {
@@ -198,9 +195,11 @@ async function copySource(source, button) {
     field.select();
     try { document.execCommand('copy'); } finally { field.remove(); }
   }
-  const previous = button.textContent;
-  button.textContent = language === 'en-US' ? 'Copied' : '已复制';
-  setTimeout(() => { if (button.isConnected) button.textContent = previous; }, 1200);
+  if (button) {
+    const previous = button.textContent;
+    button.textContent = language === 'en-US' ? 'Copied' : '已复制';
+    setTimeout(() => { if (button.isConnected) button.textContent = previous; }, 1200);
+  }
 }
 
 function filterIcons(query) {
