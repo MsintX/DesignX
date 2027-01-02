@@ -76,6 +76,18 @@ function navButton(item) {
     '<span class="gallery-nav__item-icon"><img src="' + iconUrl(item[2]) + '" alt="" draggable="false"></span><span class="gallery-nav__item-text">' + label + '</span></button>';
 }
 
+function positionNavIndicator() {
+  const nav = document.querySelector('.gallery-nav');
+  const indicator = nav?.querySelector('.gallery-nav__indicator');
+  const selected = nav?.querySelector('.gallery-nav__item[data-selected="true"]');
+  if (!nav || !indicator || !selected) return;
+
+  const navRect = nav.getBoundingClientRect();
+  const itemRect = selected.getBoundingClientRect();
+  const top = itemRect.top - navRect.top + nav.scrollTop + (itemRect.height - 16) / 2;
+  indicator.style.transform = 'translateY(' + top + 'px)';
+}
+
 function renderCurrentPage() {
   const target = document.querySelector('#page-content');
   if (!target) return;
