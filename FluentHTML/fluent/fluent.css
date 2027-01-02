@@ -1507,3 +1507,33 @@ html[data-narrow-window="true"] .fluent-Breadcrumb { font-size: 13px; }
 [data-theme="dark"] .fluent-TeachingTip__close { color: var(--f-text-2); }
 [data-theme="dark"] .fluent-Breadcrumb__sep { color: var(--f-text-3); }
 [data-theme="dark"] .fluent-Breadcrumb__item:not([data-last="true"]):hover { background: rgba(255, 255, 255, 0.08); }
+
+/* Gallery-required FluentHTML controls restored from the former Gallery stylesheet. */
+.fluent-PillButton { border-radius: 16.5px; }
+.fluent-PillButton[data-checked="true"] {
+  color: white;
+  background: var(--theme-primary);
+  border: 1px solid var(--theme-primary);
+}
+.fluent-PillButton[data-checked="true"]:hover { background: var(--theme-light-1); border-color: var(--theme-light-1); }
+.fluent-PillButton[data-checked="true"]:active { color: rgba(255,255,255,0.63); background: var(--theme-light-3); border-color: var(--theme-light-3); }
+
+html[data-narrow-window="true"] .fluent-Slider,
+html[data-narrow-window="true"] .fluent-ProgressBar,
+html[data-narrow-window="true"] .fluent-TextBox-wrap {
+  width: 100% !important; max-width: 100% !important;
+}
+html[data-narrow-window="true"] .fluent-ComboBox { max-width: 100%; }
+html[data-narrow-window="true"] .fluent-Dialog {
+  width: auto !important; max-width: calc(100vw - 32px) !important;
+}
+html[data-narrow-window="true"] .fluent-ListView,
+html[data-narrow-window="true"] .fluent-TreeView,
+html[data-narrow-window="true"] .fluent-TableView,
+html[data-narrow-window="true"] .fluent-TabView,
+html[data-narrow-window="true"] .fluent-FlipView { width: 100%; }
+
+[data-theme="dark"] .fluent-CheckBox[data-partial="true"] .fluent-CheckBox__box {
+  border-color: var(--theme-primary); background: var(--theme-primary);
+}
+[data-theme="dark"] .fluent-CheckBox__dash { background: white; }
