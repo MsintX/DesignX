@@ -1,5 +1,11 @@
 function localizePage(html, language) {
   const sourceCodeValues = [];
+  const classValues = [];
+  html = html.replace(/(class=")([^"]*)(")/g, (_, prefix, value, suffix) => {
+    const token = "__FLUENT_CLASS_VALUE_" + classValues.length + "__";
+    classValues.push(value);
+    return prefix + token + suffix;
+  });
   html = html.replace(/(data-source-code=")([^"]*)(")/g, (_, prefix, value, suffix) => {
     const token = "__FLUENT_SOURCE_CODE_" + sourceCodeValues.length + "__";
     sourceCodeValues.push(value);
@@ -194,6 +200,7 @@ function localizePage(html, language) {
   ];
 
   html = translations.reduce((result, pair) => result.replaceAll(pair[0], pair[1]), html);
+  html = html.replace(/__FLUENT_CLASS_VALUE_(\d+)__/g, (_, index) => classValues[Number(index)]);
   return html.replace(/__FLUENT_SOURCE_CODE_(\d+)__/g, (_, index) => sourceCodeValues[Number(index)]);
 }
 
