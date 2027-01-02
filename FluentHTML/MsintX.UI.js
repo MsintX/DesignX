@@ -639,10 +639,12 @@
         menu.setAttribute("role", "listbox");
         combo.setAttribute("aria-controls", menu.id);
         items.forEach((value, index) => {
-            const item = make("button", "fluent-MenuFlyout__item", value);
-            item.type = "button";
+            const selected = index === Number(combo.dataset.selectedIndex || 0);
+            const item = make("div", "fluent-MenuFlyout__item", value);
             item.setAttribute("role", "option");
-            item.setAttribute("aria-selected", String(index === Number(combo.dataset.selectedIndex || 0)));
+            item.setAttribute("aria-selected", String(selected));
+            item.dataset.selected = String(selected);
+            item.tabIndex = -1;
             item.addEventListener("click", () => {
                 if (input) input.value = value;
                 else {
@@ -650,6 +652,11 @@
                     if (label) label.textContent = value;
                 }
                 combo.dataset.selectedIndex = String(index);
+                menu.querySelectorAll(".fluent-MenuFlyout__item").forEach((option, optionIndex) => {
+                    const isSelected = optionIndex === index;
+                    option.dataset.selected = String(isSelected);
+                    option.setAttribute("aria-selected", String(isSelected));
+                });
                 closeFloating("menu", true);
                 if (input && input.isConnected) input.focus();
                 emit(combo, "change", { value, index });
