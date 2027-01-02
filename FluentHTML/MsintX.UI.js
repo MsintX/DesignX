@@ -182,6 +182,40 @@
         popup.dataset.placement = useAbove ? "top" : "bottom";
     }
 
+    function positionComboPopup(menu, combo, selectedItem) {
+        const rect = combo.getBoundingClientRect();
+        const width = menu.offsetWidth || rect.width;
+        const height = menu.offsetHeight || 120;
+        const viewportPadding = 4;
+        const selectedCenter = selectedItem
+            ? selectedItem.offsetTop + selectedItem.offsetHeight / 2
+            : 0;
+
+        // If the list is taller than its maximum visible height, keep the
+        // selected option in view and align it with the ComboBox center.
+        if (selectedItem && menu.scrollHeight > menu.clientHeight) {
+            menu.scrollTop = Math.max(0, selectedCenter - menu.clientHeight / 2);
+        }
+
+        const visibleSelectedCenter = selectedItem
+            ? selectedItem.offsetTop - menu.scrollTop + selectedItem.offsetHeight / 2
+            : 0;
+        const targetTop = rect.top + rect.height / 2 - visibleSelectedCenter;
+        const top = clamp(
+            targetTop,
+            viewportPadding,
+            Math.max(viewportPadding, innerHeight - height - viewportPadding)
+        );
+
+        menu.style.position = "fixed";
+        menu.style.minWidth = rect.width + "px";
+        menu.style.maxWidth = "calc(100vw - 8px)";
+        menu.style.left = clamp(rect.left, viewportPadding, Math.max(viewportPadding, innerWidth - width - viewportPadding)) + "px";
+        menu.style.top = top + "px";
+        menu.dataset.placement = targetTop < rect.top ? "top" : "bottom";
+        menu.dataset.ani = menu.dataset.placement === "top" ? "pullup" : "dropdown";
+    }
+
     const Flyout = Object.freeze({
         Show(anchor, content, options = {}) {
             if (!isElement(anchor)) throw new TypeError("Flyout.Show requires an anchor element.");
@@ -628,7 +662,8 @@
         combo.setAttribute("aria-expanded", "true");
         positionPopup(menu, combo, "bottom");
         const selectedItem = menu.children[Number(combo.dataset.selectedIndex || 0)] || menu.firstElementChild;
-        selectedItem?.focus();
+        selectedItem?.focus({ preventScroll: true });
+        positionComboPopup(menu, combo, selectedItem);
         requestAnimationFrame(() => menu.dataset.show = "true");
     }
 
