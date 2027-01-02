@@ -58,7 +58,7 @@
         if (!Array.isArray(buttons)) return OK;
         return buttons.map((item, index) => typeof item === "string"
             ? { text: item, value: item, primary: index === 0 }
-            : { text: String(item.text ?? item.label ?? item.value ?? ""), value: item.value ?? item.text, primary: !!item.primary, disabled: !!item.disabled });
+            : { text: String(item.text ?? item.label ?? item.value ?? ""), value: item.value ?? item.text, primary: !!item.primary, disabled: !!item.disabled, onClick: typeof item.onClick === "function" ? item.onClick : null });
     }
 
     const ContentDialog = Object.freeze({
@@ -118,7 +118,13 @@
                     const button = make("button", item.primary ? "fluent-Button fluent-PrimaryButton" : "fluent-Button", item.text);
                     button.type = "button";
                     button.disabled = item.disabled;
-                    button.addEventListener("click", () => finish(item.value));
+                    button.addEventListener("click", () => {
+                        if (item.onClick) {
+                            item.onClick();
+                            return;
+                        }
+                        finish(item.value);
+                    });
                     group.append(button);
                 }
                 dialog.append(body, group);
