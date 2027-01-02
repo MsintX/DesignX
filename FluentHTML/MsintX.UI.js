@@ -166,6 +166,10 @@
 
     function positionPopup(popup, anchor, preferred = "bottom") {
         const rect = anchor.getBoundingClientRect();
+        if (popup.classList.contains("fluent-MenuFlyout")) {
+            popup.style.minWidth = rect.width + "px";
+            popup.style.maxWidth = "calc(100vw - 8px)";
+        }
         const width = popup.offsetWidth || 240;
         const height = popup.offsetHeight || 120;
         const gap = 4;
