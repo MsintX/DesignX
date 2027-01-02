@@ -220,7 +220,7 @@ function refreshIconTheme() {
   });
 }
 function iconUrl(name, suffix = theme === 'dark' ? 'white' : 'black') {
-  return './src/icons/' + name + '_black.svg';
+  return './FluentHTML/icons/' + name + '_' + suffix + '.svg';
 }
 
 app.addEventListener('click', event => {
