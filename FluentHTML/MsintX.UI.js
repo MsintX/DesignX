@@ -184,6 +184,9 @@
 
     function positionComboPopup(menu, combo, selectedItem) {
         const rect = combo.getBoundingClientRect();
+        menu.style.position = "fixed";
+        menu.style.minWidth = rect.width + "px";
+        menu.style.maxWidth = "calc(100vw - 8px)";
         const width = menu.offsetWidth || rect.width;
         const height = menu.offsetHeight || 120;
         const viewportPadding = 4;
@@ -207,9 +210,6 @@
             Math.max(viewportPadding, innerHeight - height - viewportPadding)
         );
 
-        menu.style.position = "fixed";
-        menu.style.minWidth = rect.width + "px";
-        menu.style.maxWidth = "calc(100vw - 8px)";
         menu.style.left = clamp(rect.left, viewportPadding, Math.max(viewportPadding, innerWidth - width - viewportPadding)) + "px";
         menu.style.top = top + "px";
         menu.dataset.placement = targetTop < rect.top ? "top" : "bottom";
