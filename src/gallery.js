@@ -13,7 +13,7 @@ function localizePage(html, language) {
     ['基本信息', 'Basic information'],
     ['NeoOCR 是一款高效的 OCR 软件，支持数十种语言的文字识别。', 'NeoOCR is an efficient OCR tool that recognizes text in dozens of languages.'],
     ['FluentHTML — 对话框 / 浮层 / 引导提示', 'FluentHTML — Dialogs / Flyouts / Teaching Tips'],
-    ['FluentHTML — 图标', 'DesignX — Icons']
+    ['FluentHTML — 图标', 'FluentHTML — Icons']
   ];
   return translations.reduce((result, pair) => result.replaceAll(pair[0], pair[1]), html);
 }
