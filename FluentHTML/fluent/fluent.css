@@ -1661,3 +1661,73 @@ html[data-narrow-window="true"] .fluent-FlipView { width: 100%; }
   height: 16px;
   flex: none;
 }
+
+
+/* Touch devices: suppress hover-only styling while preserving pressed/selected states. */
+@media (hover: none), (pointer: coarse) {
+  .fluent-Button:hover:not(:active) { background: rgba(255, 255, 255, 0.7); }
+  .fluent-PrimaryButton:hover:not(:active),
+  .fluent-ToggleButton[data-checked="true"]:hover:not(:active) {
+    background: var(--theme-primary);
+    border-color: var(--theme-light-1);
+    border-bottom-color: var(--theme-dark-1);
+  }
+  .fluent-TransparentButton:hover:not(:active) { background: transparent; }
+  .fluent-HyperlinkButton:hover:not(:active) { color: var(--theme-primary); background: transparent; }
+  .fluent-HyperlinkLabel:hover { text-decoration: none; }
+  .fluent-CheckBox:not([data-checked="true"]):hover:not(:active) .fluent-CheckBox__box {
+    border-color: rgba(0, 0, 0, 0.478);
+    background: rgba(0, 0, 0, 0.024);
+  }
+  .fluent-CheckBox[data-checked="true"]:hover:not(:active) .fluent-CheckBox__box {
+    border-color: var(--theme-primary);
+    background: var(--theme-primary);
+  }
+  .fluent-RadioButton:hover:not(:active) .fluent-RadioButton__indicator { background: rgba(0, 0, 0, 0.02); }
+  .fluent-RadioButton[data-checked="true"]:hover:not(:active) .fluent-RadioButton__indicator { background: var(--theme-primary); }
+  .fluent-RadioButton[data-checked="true"]:hover:not(:active) .fluent-RadioButton__indicator::after { width: 12px; height: 12px; }
+  .fluent-Slider:hover .fluent-Slider__handle::after { width: 11px; height: 11px; }
+  .fluent-TextBox:hover,
+  .fluent-TextArea:hover,
+  .fluent-ComboBox:hover { background: rgba(255, 255, 255, 0.7); }
+  .fluent-SpinBox__btn:hover,
+  .fluent-MenuFlyout__item:hover,
+  .fluent-InfoBar__close:hover,
+  .fluent-TeachingTip__close:hover,
+  .fluent-TextBox__toggle:hover,
+  .fluent-Breadcrumb__item:hover,
+  .fluent-CalendarDatePicker__nav:hover,
+  .fluent-CalendarDatePicker__day:hover,
+  .fluent-ListView__item:not([data-selected="true"]):hover,
+  .fluent-TreeView__item:not([data-selected="true"]):hover,
+  .fluent-TableView tbody tr:hover {
+    background: transparent;
+  }
+  .fluent-Card--clickable:hover { background: rgba(255, 255, 255, 0.667); }
+  .fluent-Card--elevated:hover { box-shadow: none; transform: none; }
+  .fluent-Pivot__item:hover { color: var(--f-text); }
+  .fluent-SegmentedControl__item[data-selected="false"]:hover { background: transparent; }
+  [data-theme="dark"] .fluent-Button:hover:not(:active) { background: rgba(255, 255, 255, 0.06); }
+  [data-theme="dark"] .fluent-TextBox:hover,
+  [data-theme="dark"] .fluent-TextArea:hover,
+  [data-theme="dark"] .fluent-ComboBox:hover { background: rgba(255, 255, 255, 0.06); }
+  [data-theme="dark"] .fluent-CheckBox:not([data-checked="true"]):hover:not(:active) .fluent-CheckBox__box {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.067);
+  }
+  [data-theme="dark"] .fluent-CheckBox[data-checked="true"]:hover:not(:active) .fluent-CheckBox__box {
+    border-color: var(--theme-primary);
+    background: var(--theme-primary);
+  }
+}
+
+/* In portrait orientation, ContentDialog uses the full viewport width. */
+@media (orientation: portrait) {
+  .fluent-DialogMask { padding: 0; }
+  html[data-narrow-window="true"] .fluent-Dialog,
+  .fluent-Dialog {
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
