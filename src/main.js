@@ -286,7 +286,7 @@ app.addEventListener('click', event => {
 
   if (event.target.closest('[data-nav-toggle]')) {
     const nav = document.querySelector('.gallery-nav');
-    if (window.innerWidth < 640) {
+    if (nav.dataset.narrow === 'true') {
       nav.dataset.open = nav.dataset.open !== 'true';
       document.querySelector('[data-nav-scrim]').hidden = nav.dataset.open !== 'true';
       document.querySelectorAll('[data-nav-toggle]').forEach(button => button.setAttribute('aria-expanded', nav.dataset.open));
