@@ -147,18 +147,6 @@ function applyThemeColor(hex) {
 function hideFloating() {
   window.MsintXUI?.ClosePopups();
 }
-function closeDialog(mask) {
-  if (!mask || mask.dataset.closing === 'true') return;
-  mask.dataset.closing = 'true';
-  mask.classList.remove('fluent-DialogMask--enter');
-  mask.classList.add('fluent-DialogMask--leave');
-  const dialog = mask.querySelector('.fluent-Dialog');
-  if (dialog) {
-    dialog.classList.remove('fluent-Dialog--enter');
-    dialog.classList.add('fluent-Dialog--leave');
-  }
-  setTimeout(() => mask.remove(), 100);
-}
 function highlightSource(source) {
   const tokenPattern = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\`(?:\\.|[^\`\\])*\`|<\/?[A-Za-z][\w.-]*|\b(?:true|false|null|undefined|new|const|let|var|return|async|await|function|class|import|from|export|default)\b|\b\d+(?:\.\d+)?\b|\/?>)/g;
   let result = '';
@@ -177,40 +165,26 @@ function highlightSource(source) {
   }
   return result + esc(source.slice(lastIndex));
 }
-function openDialog(options = {}) {
-  if (document.querySelector('[data-dialog-mask]')) return;
-  const title = options.title || 'Title';
-  const content = options.content || 'This is a message dialog with a mask overlay.';
-  const buttons = options.buttons || '<button class="fluent-Button" data-close-dialog>Cancel</button><button class="fluent-Button fluent-PrimaryButton" data-close-dialog>OK</button>';
-  const mask = document.createElement('div');
-  mask.className = 'fluent-DialogMask';
-  mask.dataset.dialogMask = 'true';
-  if (options.source !== undefined) mask.dataset.sourceCode = options.source;
-  mask.innerHTML = '<div class="fluent-Dialog" role="dialog" aria-modal="true" aria-labelledby="dx-dialog-title"><div class="fluent-Dialog__body"><div class="fluent-Dialog__title" id="dx-dialog-title">' + esc(title) + '</div><div class="fluent-Dialog__content">' + content + '</div></div><div class="fluent-Dialog__buttons">' + buttons + '</div></div>';
-  mask.addEventListener('click', e => {
-    const copyButton = e.target.closest('[data-copy-source]');
-    if (copyButton) {
-      copySource(mask.dataset.sourceCode || '', copyButton);
-      return;
-    }
-    if (e.target === mask || e.target.closest('[data-close-dialog]')) closeDialog(mask);
-  });
-  document.body.append(mask);
-  const dialog = mask.querySelector('.fluent-Dialog');
-  requestAnimationFrame(() => {
-    if (mask.isConnected && mask.dataset.closing !== 'true') {
-      mask.classList.add('fluent-DialogMask--enter');
-      if (dialog) dialog.classList.add('fluent-Dialog--enter');
-    }
-  });
-}
 function openSourceDialog(title, source) {
-  openDialog({
-    title: title + (language === 'en-US' ? ' Source code' : ' 源代码'),
-    content: '<pre class="dx-code-view"><code>' + highlightSource(source) + '</code></pre>',
-    source,
-    buttons: '<button class="fluent-Button fluent-PrimaryButton" data-copy-source>' + (language === 'en-US' ? 'Copy source code' : '复制源代码') + '</button><button class="fluent-Button" data-close-dialog>' + (language === 'en-US' ? 'Close' : '关闭') + '</button>'
-  });
+  const content = document.createElement('div');
+  const codeView = document.createElement('pre');
+  codeView.className = 'dx-code-view';
+  const code = document.createElement('code');
+  code.innerHTML = highlightSource(source);
+  codeView.append(code);
+
+  const copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.className = 'fluent-Button fluent-PrimaryButton';
+  copyButton.textContent = language === 'en-US' ? 'Copy source code' : '复制源代码';
+  copyButton.addEventListener('click', () => copySource(source, copyButton));
+
+  content.append(codeView, copyButton);
+  ContentDialog.Show(
+    content,
+    title + (language === 'en-US' ? ' Source code' : ' 源代码'),
+    [{ text: language === 'en-US' ? 'Close' : '关闭', value: 'close' }]
+  );
 }
 async function copySource(source, button) {
   try {
@@ -228,6 +202,7 @@ async function copySource(source, button) {
   button.textContent = language === 'en-US' ? 'Copied' : '已复制';
   setTimeout(() => { if (button.isConnected) button.textContent = previous; }, 1200);
 }
+
 function filterIcons(query) {
   const grid = document.querySelector('[data-icon-grid]');
   if (!grid) return;
@@ -284,12 +259,6 @@ app.addEventListener('click', event => {
   const sourceButton = event.target.closest('[data-source-code]');
   if (sourceButton) {
     openSourceDialog(sourceButton.dataset.sourceTitle || '', sourceButton.dataset.sourceCode || '');
-    return;
-  }
-  const copyButton = event.target.closest('[data-copy-source]');
-  if (copyButton) {
-    const mask = copyButton.closest('[data-dialog-mask]');
-    copySource(mask?.dataset.sourceCode || '', copyButton);
     return;
   }
   if (event.target.closest('[data-open-dialog]')) {
