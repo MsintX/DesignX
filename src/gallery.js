@@ -156,7 +156,6 @@ function localizePage(html, language) {
     ['Source code', '源代码'],
     ['Item1', '项目 1'],
     ['Item2', '项目 2'],
-    ['Slider', '滑块']
   ];
 
   html = translations.reduce((result, pair) => result.replaceAll(pair[0], pair[1]), html);
