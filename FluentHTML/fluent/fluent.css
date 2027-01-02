@@ -1664,7 +1664,7 @@ html[data-narrow-window="true"] .fluent-FlipView { width: 100%; }
 
 
 /* Touch devices: suppress hover-only styling while preserving pressed/selected states. */
-@media (hover: none), (pointer: coarse) {
+@media (max-width: 639px) and (hover: none) {
   .fluent-Button:hover:not(:active) { background: rgba(255, 255, 255, 0.7); }
   .fluent-PrimaryButton:hover:not(:active),
   .fluent-ToggleButton[data-checked="true"]:hover:not(:active) {
@@ -1722,10 +1722,9 @@ html[data-narrow-window="true"] .fluent-FlipView { width: 100%; }
 }
 
 /* In portrait orientation, ContentDialog uses the full viewport width. */
-@media (orientation: portrait) {
+@media (orientation: portrait) and (max-width: 639px) {
   .fluent-DialogMask { padding: 0; }
-  html[data-narrow-window="true"] .fluent-Dialog,
-  .fluent-Dialog {
+  html[data-narrow-window="true"] .fluent-Dialog {
     box-sizing: border-box;
     width: 100vw !important;
     max-width: 100vw !important;
