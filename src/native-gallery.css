@@ -243,3 +243,203 @@ html[data-mica="false"] .gallery-window__stack {
   height: 16px;
   flex: none;
 }
+
+
+/* Migrated Gallery-only rules; Fluent controls remain in FluentHTML/fluent/fluent.css. */
+/* ============================================================
+ * Gallery 页面排版（examples/gallery GalleryInterface 风格）
+ * ============================================================ */
+.g-page
+{ flex: 1; min-height: 0; padding: 36px 0 36px 36px; display: flex; flex-direction: column; }
+/* TitleLabel */
+.g-page__caption
+{ font: 12px var(--font-families); color: rgba(0,0,0,0.6); margin-top: 4px; }
+/* CaptionLabel */
+.g-page__body
+{ flex: 1; min-height: 0; margin-top: 24px; padding-right: 36px; }
+/* SubtitleLabel */
+.g-section-title:first-child
+{ margin-top: 0; }
+/* ExampleCard：白卡容器 */
+.g-example
+{
+  background: rgba(255, 255, 255, 0.667);
+  border: 1px solid rgba(0, 0, 0, 0.095);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+}
+/* 常用布局工具（对应 QHBoxLayout / QVBoxLayout / QGridLayout） */
+.hbox
+{ display: flex; flex-direction: row; align-items: center; }
+.vbox
+{ display: flex; flex-direction: column; }
+.grid
+{ display: grid; }
+/* ============================================================
+ * Icons 图标库界面（icon_interface.py）
+ * ============================================================ */
+.iconview
+{ flex: 1; min-height: 0; display: flex; gap: 12px; }
+/* ============================================================
+ * Settings 设置界面（setting_interface.py）
+ * ============================================================ */
+.setgroup
+{ margin-bottom: 28px; }
+.setcard--btn
+{ cursor: default; transition: background-color 120ms var(--ease-outcubic); }
+.setcard--btn:hover
+{ background: rgba(0, 0, 0, 0.025); }
+.setcard__options
+{
+  display: inline-flex; background: rgba(0, 0, 0, 0.024);
+  border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 6px; padding: 2px;
+}
+.setcard__option
+{
+  border: none; background: transparent; border-radius: 4px;
+  padding: 4px 12px; font: 14px var(--font-families); color: rgba(0, 0, 0, 0.78);
+  transition: background-color 120ms var(--ease-outcubic), color 120ms var(--ease-outcubic);
+}
+.setcard__option:hover
+{ background: rgba(0, 0, 0, 0.04); }
+.setcard__option[data-selected="true"]
+{ background: white; color: var(--f-text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
+.setcard__color[data-selected="true"]
+{ box-shadow: 0 0 0 2px var(--theme-primary); }
+/* 设置按钮点击后迅速旋转 1 圈 */
+.setcard__icon.is-spin,
+.setcard__option.is-spin,
+.setcard__color.is-spin
+{ animation: fluent-spin 360ms var(--ease-outcubic); }
+from
+{ transform: rotate(0); }
+/* ============================================================
+ * 暗色主题（对齐 Fluent dark qss）
+ * ============================================================ */
+[data-theme="dark"]
+{
+  --f-text: #ffffff;
+  --f-text-2: rgba(255, 255, 255, 0.78);
+  --f-text-3: rgba(255, 255, 255, 0.6);
+  --f-surface: #2b2b2b;
+  --f-surface-2: #202020;
+  --f-border: rgba(255, 255, 255, 0.1);
+  --f-hover: rgba(255, 255, 255, 0.08);
+  --f-press: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] body
+{ background: #202020; color: var(--f-text); }
+[data-theme="dark"] .gallery-window
+{ background: #202020; }
+[data-theme="dark"] .gallery-window__stack
+{
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .gallery-titlebar__title
+{ color: var(--f-text); }
+[data-theme="dark"] .gallery-titlebar__btn
+{ color: var(--f-text); }
+[data-theme="dark"] .gallery-titlebar__btn:hover
+{ background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .gallery-titlebar__btn:active
+{ background: rgba(255, 255, 255, 0.2); }
+[data-theme="dark"] .gallery-nav__item
+{ color: var(--f-text); }
+[data-theme="dark"] .gallery-nav__item:hover
+{ background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .gallery-nav__item[data-selected="true"]
+{ background: rgba(255, 255, 255, 0.06); }
+[data-theme="dark"] .gallery-nav__separator
+{ background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .gallery-nav__menu-btn
+{ color: var(--f-text); }
+[data-theme="dark"] .gallery-nav__menu-btn:hover
+{ background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .g-page__title,
+[data-theme="dark"] .g-page__caption,
+[data-theme="dark"] .g-section-title
+{ color: var(--f-text); }
+[data-theme="dark"] .g-example,
+[data-theme="dark"] .setgroup__body
+{
+  background: var(--f-surface); border-color: var(--f-border);
+}
+[data-theme="dark"] .iconcard:hover
+{ background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .iconcard[data-selected="true"]
+{ background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .iconcard__name
+{ color: var(--f-text-3); }
+[data-theme="dark"] .iconinfo
+{ border-color: var(--f-border); }
+[data-theme="dark"] .iconinfo__name,
+[data-theme="dark"] .iconinfo__val
+{ color: var(--f-text); }
+[data-theme="dark"] .iconinfo__title
+{ color: var(--f-text-3); }
+[data-theme="dark"] .setgroup__title,
+[data-theme="dark"] .setcard__title
+{ color: var(--f-text); }
+[data-theme="dark"] .setcard__content
+{ color: var(--f-text-3); }
+[data-theme="dark"] .setcard--btn:hover
+{ background: rgba(255, 255, 255, 0.04); }
+[data-theme="dark"] .setcard__option
+{ color: var(--f-text-2); }
+[data-theme="dark"] .setcard__option:hover
+{ background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .setcard__option[data-selected="true"]
+{ background: #3a3a3a; color: var(--f-text); }
+[data-theme="dark"] .setcard__options
+{ background: rgba(255, 255, 255, 0.06); border-color: var(--f-border); }
+/* 暗色下禁用态文字（原为 rgba(0,
+0,
+0
+{ color: var(--f-text-3); }
+/* 暗色：CheckBox / Switch / SpinBox 按钮可见性修正（原 rgba(0
+{ border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.067); }
+/* ============================================================
+ * 示例卡片（对标 PyQt gallery ExampleCard：标题 + 演示 + 代码）
+ * ============================================================ */
+.g-section
+{ display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+.gallery-example
+{ border: 1px solid var(--f-border); border-radius: 8px; overflow: hidden; background: var(--f-surface); }
+.gallery-example__title
+{ padding: 14px 16px 0; font: 14px var(--font-families); font-weight: 600; color: var(--f-text); }
+.gallery-example__frame
+{
+  padding: 18px 16px; min-height: 56px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.gallery-example__code
+{ border-top: 1px solid var(--f-border); background: rgba(0, 0, 0, 0.03); }
+.gallery-example__code summary
+{
+  padding: 10px 16px; cursor: default; user-select: none; list-style: none;
+  font: 12px var(--font-families); color: var(--f-text-2);
+}
+.gallery-example__code summary::-webkit-details-marker
+{ display: none; }
+.gallery-example__code summary::before
+{ content: "›"; display: inline-block; margin-right: 6px; transition: transform 150ms var(--ease-outcubic); }
+.gallery-example__code[open] summary::before
+{ transform: rotate(90deg); }
+.gallery-example__code pre
+{ margin: 0; padding: 0 16px 16px; overflow: auto; }
+.gallery-example__code code
+{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.6; color: var(--f-text); white-space: pre; display: block;
+}
+/* ============================================================
+ * 暗色模式：新增组件
+ * ============================================================ */
+[data-theme="dark"] .gallery-example
+{ background: var(--f-surface); border-color: var(--f-border); }
+[data-theme="dark"] .gallery-example__code
+{ background: rgba(255, 255, 255, 0.04); }
+[data-theme="dark"] .gallery-example__code summary
+{ color: var(--f-text-2); }
