@@ -24,7 +24,7 @@
         const name = element.dataset.group || element.getAttribute("name") || "";
         if (!name) return [element];
         const root = element.parentElement || document;
-        return $(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name);
+        return $$(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name);
     };
     const focusable = root => $$("button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex='-1'])", root);
 
