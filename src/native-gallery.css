@@ -625,3 +625,207 @@ html[data-narrow-window="true"] .gallery-nav__fab img {
   .g-home__feature { padding:16px; }
   .g-home__footer { align-items:flex-start; flex-direction:column; }
 }
+
+
+/* Gallery content pages: consistent editorial grid without changing page content. */
+.g-page:not(:has(.setgroup)):not(.g-home) {
+  box-sizing: border-box;
+  padding: 30px clamp(20px, 3.2vw, 48px) 28px;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) > .g-page__title {
+  flex: none;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--f-border);
+  font-size: clamp(25px, 2.2vw, 30px);
+  letter-spacing: -0.025em;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) > .g-page__body {
+  margin-top: 26px;
+  padding-right: 10px;
+  scrollbar-gutter: stable;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .g-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin: 0 0 38px;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .g-section-title {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--theme-primary);
+  font-size: 18px;
+  line-height: 1.35;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .gallery-example {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--f-border);
+  border-radius: 4px;
+  background: var(--f-surface);
+  overflow: hidden;
+  transition: border-color 140ms var(--ease-outcubic), background-color 140ms var(--ease-outcubic);
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .gallery-example__title {
+  min-height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .gallery-example__frame {
+  flex: 1;
+  min-height: 104px;
+  box-sizing: border-box;
+  padding: 22px 18px;
+  align-content: center;
+  gap: 14px;
+  background: color-mix(in srgb, var(--f-surface) 94%, var(--theme-primary));
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .gallery-example__source {
+  justify-content: flex-end;
+  margin: auto 0 0;
+  padding: 9px 12px;
+  border-top: 1px solid var(--f-border);
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .gallery-example__source .fluent-Button {
+  min-height: 28px;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .dx-stack {
+  gap: 10px;
+}
+.g-page:not(:has(.setgroup)):not(.g-home) .dx-full {
+  width: 100%;
+}
+
+/* The icon library uses a browse-and-inspect split layout. */
+.g-page:has(.iconview) {
+  padding: 30px clamp(20px, 3.2vw, 48px) 24px;
+}
+.g-page:has(.iconview) > .g-page__title {
+  flex: none;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--f-border);
+  font-size: clamp(25px, 2.2vw, 30px);
+}
+.g-page:has(.iconview) .iconview {
+  flex: 1;
+  min-height: 0;
+  gap: 22px;
+  margin-top: 22px;
+}
+.g-page:has(.iconview) .iconview__main {
+  padding: 0 4px 0 0;
+}
+.g-page:has(.iconview) .iconview__search {
+  width: min(440px, 100%);
+  margin-bottom: 18px;
+}
+.g-page:has(.iconview) .iconview__grid {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.g-page:has(.iconview) .iconcard {
+  min-height: 104px;
+  padding: 10px 6px;
+  border-color: var(--f-border);
+  border-radius: 3px;
+  background: var(--f-surface);
+  transition: background-color 120ms var(--ease-outcubic), border-color 120ms var(--ease-outcubic);
+}
+.g-page:has(.iconview) .iconcard:hover,
+.g-page:has(.iconview) .iconcard[data-selected="true"] {
+  border-color: color-mix(in srgb, var(--theme-primary) 42%, var(--f-border));
+  background: color-mix(in srgb, var(--theme-primary) 8%, var(--f-surface));
+}
+.g-page:has(.iconview) .iconcard__icon {
+  width: 30px;
+  height: 30px;
+}
+.g-page:has(.iconview) .iconcard__name {
+  font-size: 11px;
+}
+.g-page:has(.iconview) .iconinfo {
+  width: 236px;
+  box-sizing: border-box;
+  align-self: flex-start;
+  min-height: 100%;
+  padding: 18px;
+  border: 1px solid var(--f-border);
+  border-radius: 4px;
+  background: var(--f-surface);
+}
+.g-page:has(.iconview) .iconinfo__big {
+  width: 72px;
+  height: 72px;
+  margin: 30px 0;
+}
+.g-page:has(.iconview) .iconinfo__title {
+  margin-top: 16px;
+}
+
+/* Compact screens keep the same content order and stack the layout. */
+@media (max-width: 760px) {
+  .g-page:not(:has(.setgroup)):not(.g-home) {
+    padding: 18px 14px 20px;
+  }
+  .g-page:not(:has(.setgroup)):not(.g-home) > .g-page__title {
+    font-size: 23px;
+    padding-bottom: 12px;
+  }
+  .g-page:not(:has(.setgroup)):not(.g-home) > .g-page__body {
+    margin-top: 18px;
+    padding-right: 2px;
+  }
+  .g-page:not(:has(.setgroup)):not(.g-home) .g-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .g-page:not(:has(.setgroup)):not(.g-home) .gallery-example__frame {
+    min-height: 88px;
+    padding: 18px 14px;
+  }
+  .g-page:has(.iconview) {
+    padding: 18px 14px 16px;
+  }
+  .g-page:has(.iconview) .iconview {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+    overflow: auto;
+  }
+  .g-page:has(.iconview) .iconview__main {
+    flex: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .g-page:has(.iconview) .iconview__grid {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 6px;
+  }
+  .g-page:has(.iconview) .iconcard {
+    min-height: 84px;
+  }
+  .g-page:has(.iconview) .iconcard__icon {
+    width: 26px;
+    height: 26px;
+  }
+  .g-page:has(.iconview) .iconinfo {
+    width: 100%;
+    min-height: 0;
+    border-radius: 4px;
+    padding: 14px;
+  }
+  .g-page:has(.iconview) .iconinfo__big {
+    margin: 18px 0;
+  }
+}
