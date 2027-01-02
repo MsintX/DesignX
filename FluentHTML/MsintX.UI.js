@@ -20,6 +20,12 @@
     }[c]));
     const isElement = value => value instanceof Element;
     const isDisabled = element => element.matches(":disabled,[aria-disabled='true'],[data-disabled='true']");
+    const radioGroup = element => {
+        const name = element.dataset.group || element.getAttribute("name") || "";
+        if (!name) return [element];
+        const root = element.parentElement || document;
+        return $(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name);
+    };
     const focusable = root => $$("button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex='-1'])", root);
 
     const OK = Object.freeze([{ text: "确定", value: "OK", primary: true }]);
@@ -416,8 +422,9 @@
             } else if (control.matches(".fluent-RadioButton")) {
                 control.setAttribute("role", "radio");
                 control.tabIndex = checked ? 0 : -1;
+                const groupName = control.dataset.group || control.getAttribute("name") || "";
                 const group = control.parentElement;
-                if (group && $$(".fluent-RadioButton", group).length > 1 && !group.hasAttribute("role")) group.setAttribute("role", "radiogroup");
+                if (groupName && radioGroup(control).length > 1 && group && !group.hasAttribute("role")) group.setAttribute("role", "radiogroup");
             }
             if (control.matches(".fluent-ToggleButton,.fluent-PillButton")) control.setAttribute("aria-pressed", String(checked));
         });
@@ -776,9 +783,7 @@
 
         const radio = target.closest(".fluent-RadioButton");
         if (radio && !isDisabled(radio)) {
-            const group = radio.dataset.group || radio.getAttribute("name") || "";
-            const root = radio.parentElement || document;
-            $$(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === group).forEach(item => {
+            radioGroup(radio).forEach(item => {
                 item.dataset.checked = String(item === radio);
                 item.setAttribute("aria-checked", String(item === radio));
                 item.tabIndex = item === radio ? 0 : -1;
@@ -1017,9 +1022,7 @@
             target.click();
         }
         if (target.matches?.(".fluent-RadioButton") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
-            const group = target.dataset.group || target.getAttribute("name") || "";
-            const root = target.parentElement || document;
-            const radios = $$(".fluent-RadioButton", root).filter(item => (item.dataset.group || item.getAttribute("name") || "") === group);
+            const radios = radioGroup(target);
             const index = radios.indexOf(target);
             if (radios.length) {
                 event.preventDefault();
@@ -1241,9 +1244,7 @@
             if (!isElement(element)) throw new TypeError("SetChecked requires an element.");
             const value = !!checked;
             if (element.matches(".fluent-RadioButton")) {
-                const group = element.parentElement || document;
-                const name = element.dataset.group || element.getAttribute("name") || "";
-                $$(".fluent-RadioButton", group).filter(item => (item.dataset.group || item.getAttribute("name") || "") === name).forEach(item => {
+                radioGroup(element).forEach(item => {
                     const selected = value && item === element;
                     item.dataset.checked = String(selected);
                     item.setAttribute("aria-checked", String(selected));
