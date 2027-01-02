@@ -29,6 +29,47 @@ const searchSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" a
 const sendSvg = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2 14 8 2 12.8 4.2 8 2 3.2Zm2.2 4.3h5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const checkSvg = '<svg width="13" height="13" viewBox="0 0 13 13"><path d="m2 6.5 3 3 6-6" fill="none" stroke="white" stroke-width="1.5"/></svg>';
 
+
+function homePage(language = 'zh-CN') {
+  const en = language === 'en-US';
+  const title = en ? 'Fluent Web Gallery' : 'Fluent Web Gallery';
+  const subtitle = en
+    ? 'Fluent design, built for the open web.'
+    : '为开放 Web 打造的 Fluent 设计体验。';
+  const description = en
+    ? 'Explore a collection of native web components inspired by Microsoft Fluent Design. Preview controls, try their interactions, and inspect usage examples.'
+    : '探索一套面向普通网页的 Fluent 风格原生控件。你可以预览控件、体验交互，并查看对应的使用示例。';
+  const explore = en ? 'Explore Gallery' : '开始探索 Gallery';
+  const github = en ? 'View on GitHub' : '在 GitHub 上查看';
+  const features = en ? [
+    ['Native web', 'Built with HTML, CSS and JavaScript. No framework required.'],
+    ['Interactive controls', 'Try inputs, navigation, dialogs and more directly in the Gallery.'],
+    ['Developer friendly', 'Browse examples and inspect the source code of each control.']
+  ] : [
+    ['原生 Web', '基于 HTML、CSS 和 JavaScript，不依赖前端框架。'],
+    ['交互控件', '直接体验输入、导航、对话框等 Fluent 控件。'],
+    ['面向开发者', '浏览控件示例，并查看每个控件对应的源代码。']
+  ];
+  return '<div class="g-page g-home">' +
+    '<div class="g-page__title">' + title + '</div>' +
+    '<div class="g-page__body fluent-ScrollViewer g-home__body">' +
+      '<section class="g-home__hero">' +
+        '<div class="g-home__eyebrow"><img src="./FluentHTML/icons/Home_black.svg" alt="" draggable="false">' + (en ? 'WELCOME TO FLUENT WEB' : 'WELCOME TO FLUENT WEB') + '</div>' +
+        '<h1>' + subtitle + '</h1>' +
+        '<p>' + description + '</p>' +
+        '<div class="g-home__actions">' +
+          '<button type="button" class="fluent-Button fluent-PrimaryButton" data-page="basic">' + explore + '</button>' +
+          '<button type="button" class="fluent-Button" data-open-url="https://github.com/MsintX/FluentWeb">' + github + '</button>' +
+        '</div>' +
+      '</section>' +
+      '<section class="g-home__features" aria-label="' + (en ? 'Features' : '项目特点') + '">' +
+        features.map((item, index) => '<article class="fluent-Card g-home__feature"><div class="g-home__feature-index">0' + (index + 1) + '</div><h2>' + item[0] + '</h2><p>' + item[1] + '</p></article>').join('') +
+      '</section>' +
+      '<section class="g-home__footer"><div><h2>' + (en ? 'Ready to explore?' : '准备好开始探索了吗？') + '</h2><p>' + (en ? 'Open the Gallery to discover the controls.' : '进入 Gallery，发现 FluentHTML 提供的控件。') + '</p></div><button type="button" class="fluent-Button fluent-PrimaryButton" data-page="basic">' + explore + '</button></section>' +
+    '</div>' +
+  '</div>';
+}
+
 function basicPage() {
   const buttons = section('PushButton', [
     example('A simple button with text content', button('', 'Standard push button')),
@@ -188,7 +229,7 @@ function settingsPage(themeColor, language = 'zh-CN', micaEnabled = true) {
 
 function renderPage(key, theme, themeColor, language, micaEnabled) {
   let html;
-  switch (key) {
+  switch (key) {\n    case 'home': html = homePage(language); break;
     case 'basic': html = basicPage(); break;
     case 'text': html = textPage(); break;
     case 'status': html = statusPage(); break;
