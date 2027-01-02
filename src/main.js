@@ -95,7 +95,8 @@ function renderCurrentPage() {
   const target = document.querySelector('#page-content');
   if (!target) return;
   target.classList.remove('gallery-page-enter');
-  target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);\n  window.MsintXUI?.Initialize(target);
+  target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);
+  window.MsintXUI?.Initialize(target);
   const pageTitle = target.querySelector('.g-page__title');
   if (pageTitle) {
     const menuButton = document.createElement('button');
