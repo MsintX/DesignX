@@ -23,7 +23,7 @@ jobs:
 
       - name: Validate native JavaScript
         run: |
-          node --input-type=module --check < src/fluent-icons.js
+          node --input-type=module --check < FluentHTML/fluent-icons.js
           node --input-type=module --check < src/gallery.js
           node --input-type=module --check < src/main.js
           node --input-type=module --check < FluentHTML/MsintX.UI.js
