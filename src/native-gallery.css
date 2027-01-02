@@ -443,3 +443,5 @@ from
 { background: rgba(255, 255, 255, 0.04); }
 [data-theme="dark"] .gallery-example__code summary
 { color: var(--f-text-2); }
+
+@keyframes fluent-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
