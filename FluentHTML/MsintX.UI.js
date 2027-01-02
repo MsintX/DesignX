@@ -398,7 +398,7 @@
     }
 
     function process(root) {
-        if (!isElement(root)) return;
+        if (!root || typeof root.querySelectorAll !== "function") return;
         ensureButtonInheritance(root);
         ensureTextBox(root);
         initProgress(root);
@@ -1168,7 +1168,7 @@
     }
 
     function init(root = document) {
-        if (root instanceof Element) process(root);
+        if (root && typeof root.querySelectorAll === "function") process(root);
         collect(root, ".fluent-Slider").forEach(slider => {
             const input = $("input[type='range']", slider);
             if (input) updateSlider(input);
