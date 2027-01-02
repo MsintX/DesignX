@@ -654,8 +654,7 @@ html[data-narrow-window="true"] .gallery-nav__fab img {
 .g-page:not(:has(.setgroup)):not(.g-home) .g-section-title {
   grid-column: 1 / -1;
   margin: 0 0 2px;
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid var(--theme-primary);
+  padding: 2px 0;
   font-size: 18px;
   line-height: 1.35;
 }
