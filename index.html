@@ -13,7 +13,7 @@
           document.addEventListener('DOMContentLoaded', () => document.body.append(panel), { once: true });
           if (document.body) document.body.append(panel);
         }
-        panel.textContent = 'Fluent Web 启动诊断\\n' + title + '\\n\\n' + String(detail || '无更多错误信息');
+        panel.textContent = 'Fluent Web 启动诊断\n' + title + '\n\n' + String(detail || '无更多错误信息');
       }
       window.addEventListener('error', event => {
         const target = event.target;
@@ -53,9 +53,9 @@
 </head>
 <body>
   <div id="app"></div>
-  <script src="./FluentHTML/MsintX.UI.js"></script>
-  <script src="./src/fluent-icons.js"></script>
-  <script src="./src/gallery.js"></script>
-  <script src="./src/main.js"></script>
+  <script src="./FluentHTML/MsintX.UI.js?v=da972462"></script>
+  <script src="./src/fluent-icons.js?v=da972462"></script>
+  <script src="./src/gallery.js?v=da972462"></script>
+  <script src="./src/main.js?v=da972462"></script>
 </body>
 </html>
