@@ -1,4 +1,5 @@
 const navItems = [
+  ['home', 'Home', 'Home'],
   ['basic', 'Basic input', 'Tiles'],
   ['text', 'Text', 'Document'],
   ['status', 'Status & info', 'Info'],
