@@ -5,22 +5,22 @@ function localizePage(html, language) {
     ['西宫硝子 😊', 'Shoko Nishimiya 😊'],
     ['西宫硝子', 'Shoko Nishimiya'],
     ['硝子酱 😘', 'Shoko-chan 😘'],
-    ['react-fluent — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', 'react-fluent — Buttons / CheckBoxes / ComboBoxes / Sliders / Switches'],
-    ['react-fluent — 单行 / 密码 / 多行 / 数字 输入', 'react-fluent — Single-line / Password / Multi-line / Number Inputs'],
-    ['react-fluent — 进度条 / 进度环 / 提示条 / 徽标 / 工具提示', 'react-fluent — Progress Bars / Progress Rings / Info Bars / Badges / ToolTips'],
-    ['react-fluent — 选项卡 / 分段 / 面包屑 / 多页签', 'react-fluent — Tabs / Segmented Controls / Breadcrumbs / Pivot'],
-    ['react-fluent — 卡片 / 列表 / 表格 / 树 / 翻页 / 图片', 'react-fluent — Cards / Lists / Tables / Trees / FlipView / Images'],
+    ['FluentHTML — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', 'FluentHTML — Buttons / CheckBoxes / ComboBoxes / Sliders / Switches'],
+    ['FluentHTML — 单行 / 密码 / 多行 / 数字 输入', 'FluentHTML — Single-line / Password / Multi-line / Number Inputs'],
+    ['FluentHTML — 进度条 / 进度环 / 提示条 / 徽标 / 工具提示', 'FluentHTML — Progress Bars / Progress Rings / Info Bars / Badges / ToolTips'],
+    ['FluentHTML — 选项卡 / 分段 / 面包屑 / 多页签', 'FluentHTML — Tabs / Segmented Controls / Breadcrumbs / Pivot'],
+    ['FluentHTML — 卡片 / 列表 / 表格 / 树 / 翻页 / 图片', 'FluentHTML — Cards / Lists / Tables / Trees / FlipView / Images'],
     ['基本信息', 'Basic information'],
     ['NeoOCR 是一款高效的 OCR 软件，支持数十种语言的文字识别。', 'NeoOCR is an efficient OCR tool that recognizes text in dozens of languages.'],
-    ['react-fluent — 对话框 / 浮层 / 引导提示', 'react-fluent — Dialogs / Flyouts / Teaching Tips'],
-    ['DesignX — 图标', 'DesignX — Icons']
+    ['FluentHTML — 对话框 / 浮层 / 引导提示', 'FluentHTML — Dialogs / Flyouts / Teaching Tips'],
+    ['FluentHTML — 图标', 'DesignX — Icons']
   ];
   return translations.reduce((result, pair) => result.replaceAll(pair[0], pair[1]), html);
 }
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const codeBlock = (title, value) => '<div class="gallery-example__source">' + '<button type="button" class="fluent-Button" data-source-code="' + escapeHtml(value) + '" data-source-title="' + escapeHtml(title) + '">源代码</button>' + '</div>';
-const example = (title, demo, code) => '<article class="gallery-example"><div class="gallery-example__title">' + title + '</div><div class="gallery-example__frame">' + demo + '</div>' + codeBlock(title, code) + '</article>';
+const example = (title, demo) => '<article class="gallery-example"><div class="gallery-example__title">' + title + '</div><div class="gallery-example__frame">' + demo + '</div>' + codeBlock(title, demo) + '</article>';
 const section = (title, cards) => '<section class="g-section"><div class="g-section-title">' + title + '</div>' + cards.join('') + '</section>';
 const page = (title, caption, body) => '<div class="g-page"><div class="g-page__title">' + title + '</div><div class="g-page__body fluent-ScrollViewer">' + body + '</div></div>';
 const chevron = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
@@ -73,11 +73,11 @@ function basicPage() {
   const date = section('DatePicker', [
     example('A calendar based date picker', '<div class="fluent-CalendarDatePicker" data-datepicker data-date="2026-07-30"><button type="button" class="fluent-CalendarDatePicker__field" data-open="false"><span class="fluent-CalendarDatePicker__text">2026-07-30</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 6.5h11M5.5 2v2M10.5 2v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div>', '<DatePicker defaultValue={new Date(2026, 6, 30)} />')
   ]);
-  return page('Basic input', 'react-fluent — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', buttons + tools + toggles + split + checks + combos + radios + slider + sw + date);
+  return page('Basic input', 'FluentHTML — 按钮 / 复选框 / 下拉框 / 滑块 / 开关', buttons + tools + toggles + split + checks + combos + radios + slider + sw + date);
 }
 
 function textPage() {
-  return page('Text', 'react-fluent — 单行 / 密码 / 多行 / 数字 输入',
+  return page('Text', 'FluentHTML — 单行 / 密码 / 多行 / 数字 输入',
     section('LineEdit', [
       example('A single-line plain text field', '<span class="fluent-TextBox-wrap"><input class="fluent-TextBox" placeholder="PlaceHolder"></span>', '<LineEdit placeholder="PlaceHolder" />'),
       example('A control for entering passwords', '<span class="fluent-TextBox-wrap fluent-TextBox-wrap--password" data-password><input class="fluent-TextBox" type="password" placeholder="Enter password"><button type="button" class="fluent-TextBox__toggle" data-password-toggle aria-label="Show password">◉</button></span>', '<PasswordLineEdit placeholder="Enter password" />')
@@ -89,7 +89,7 @@ function textPage() {
 }
 
 function statusPage() {
-  return page('Status & info', 'react-fluent — 进度条 / 进度环 / 提示条 / 徽标 / 工具提示',
+  return page('Status & info', 'FluentHTML — 进度条 / 进度环 / 提示条 / 徽标 / 工具提示',
     section('ProgressBar', [
       example('Shows the progress on a task', '<div class="fluent-ProgressBar" style="width:200px"><div class="fluent-ProgressBar__track"></div><div class="fluent-ProgressBar__bar" style="width:60%"></div></div>', '<ProgressBar value={60} />'),
       example('An indeterminate progress bar', '<div class="fluent-ProgressBar fluent-ProgressBar--indeterminate" style="width:200px"><div class="fluent-ProgressBar__short"></div><div class="fluent-ProgressBar__long"></div></div>', '<IndeterminateProgressBar />')
@@ -111,7 +111,7 @@ function statusPage() {
 }
 
 function navigationPage() {
-  return page('Navigation', 'react-fluent — 选项卡 / 分段 / 面包屑 / 多页签',
+  return page('Navigation', 'FluentHTML — 选项卡 / 分段 / 面包屑 / 多页签',
     section('Pivot', [example('Presents information from different sources in a tabbed view', '<div class="fluent-Pivot" data-pivot><span class="fluent-Pivot__indicator"></span><button class="fluent-Pivot__item" data-selected="true">Song</button><button class="fluent-Pivot__item">Album</button><button class="fluent-Pivot__item">Artist</button></div><div class="dx-current-label" data-pivot-value>Song</div>', '<Pivot items={["Song", "Album", "Artist"]} />')]) +
     section('Segmented', [example('A segmented control with a sliding indicator', '<div class="fluent-SegmentedControl" data-segmented><span class="fluent-SegmentedControl__pill"></span><button class="fluent-SegmentedControl__item" data-selected="true">Song</button><button class="fluent-SegmentedControl__item">Album</button><button class="fluent-SegmentedControl__item">Artist</button></div>', '<Segmented items={["Song", "Album", "Artist"]} />')]) +
     section('BreadcrumbBar', [example('Shows the trail of navigation taken to the current location', '<div class="fluent-Breadcrumb" data-breadcrumb><span class="fluent-Breadcrumb__item">Home</span><span class="fluent-Breadcrumb__sep">›</span><span class="fluent-Breadcrumb__item">Library</span><span class="fluent-Breadcrumb__sep">›</span><span class="fluent-Breadcrumb__item" data-last="true">Music</span></div>', '<BreadcrumbBar items={["Home", "Library", "Music"]} />')]) +
@@ -120,9 +120,9 @@ function navigationPage() {
 }
 
 function viewPage() {
-  return page('View', 'react-fluent — 卡片 / 列表 / 表格 / 树 / 翻页 / 图片',
+  return page('View', 'FluentHTML — 卡片 / 列表 / 表格 / 树 / 翻页 / 图片',
     section('Card', [
-      example('A clickable card', '<div class="fluent-Card fluent-Card--clickable" style="width:200px" tabindex="0"><div style="padding:16px"><b>Gallery</b><div class="dx-muted">react-fluent.com</div></div></div>', '<Card clickable>...</Card>'),
+      example('A clickable card', '<div class="fluent-Card fluent-Card--clickable" style="width:200px" tabindex="0"><div style="padding:16px"><b>Gallery</b><div class="dx-muted">FluentHTML.com</div></div></div>', '<Card clickable>...</Card>'),
       example('An elevated card', '<div class="fluent-Card fluent-Card--elevated" style="width:168px;height:176px"></div>', '<Card elevated style={{ width: 168, height: 176 }} />'),
       example('A header card', '<div class="fluent-Card" style="width:100%;max-width:600px"><div class="fluent-Card__header">基本信息</div><div class="fluent-Card__body">NeoOCR 是一款高效的 OCR 软件，支持数十种语言的文字识别。</div></div>', '<HeaderCard title="基本信息">...</HeaderCard>')
     ]) +
@@ -135,7 +135,7 @@ function viewPage() {
 }
 
 function dialogPage() {
-  return page('Dialogs', 'react-fluent — 对话框 / 浮层 / 引导提示',
+  return page('Dialogs', 'FluentHTML — 对话框 / 浮层 / 引导提示',
     section('MessageBox', [example('A message dialog with mask', '<button class="fluent-Button" data-open-dialog>Open dialog</button>', '<ContentDialog open={open} title="Title" content="This is a message dialog" />')]) +
     section('Flyout', [example('Shows contextual information and enables user interaction', '<span data-flyout-anchor><button class="fluent-Button" data-open-flyout>Show flyout</button></span>', '<Flyout open={show} type="dropdown">Flyout content</Flyout>')]) +
     section('TeachingTip', [example('A content-rich flyout for guiding users', '<span data-tip-anchor><button class="fluent-Button" data-open-tip>Show teaching tip</button></span>', '<TeachingTip title="Title" content="Helpful guidance message." />')])
