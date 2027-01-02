@@ -41,6 +41,7 @@ function homePage(language = 'zh-CN') {
     : '探索一套面向普通网页的 Fluent 风格原生控件。你可以预览控件、体验交互，并查看对应的使用示例。';
   const explore = en ? 'Explore Gallery' : '开始探索 Gallery';
   const github = en ? 'View on GitHub' : '在 GitHub 上查看';
+  const afdian = en ? 'Go to afdian' : '前往爱发电';
   const features = en ? [
     ['Native web', 'Built with HTML, CSS and JavaScript. No framework required.'],
     ['Interactive controls', 'Try inputs, navigation, dialogs and more directly in the Gallery.'],
@@ -64,7 +65,7 @@ function homePage(language = 'zh-CN') {
       '<section class="g-home__features" aria-label="' + (en ? 'Features' : '项目特点') + '">' +
         features.map((item, index) => '<article class="fluent-Card g-home__feature"><div class="g-home__feature-index">0' + (index + 1) + '</div><h2>' + item[0] + '</h2><p>' + item[1] + '</p></article>').join('') +
       '</section>' +
-      '<section class="g-home__footer"><div><h2>' + (en ? 'Buy some coke for MsintX!' : '请MsintX喝杯小甜水！') + '</h2><p>' + (en ? 'Go to afdian' : '转到爱发电，给MsintX买小甜水！') + '</p></div><button type="button" class="fluent-Button fluent-PrimaryButton" data-page="basic">' + explore + '</button></section>' +
+      '<section class="g-home__footer"><div><h2>' + (en ? 'Buy some coke for MsintX!' : '请MsintX喝杯小甜水！') + '</h2><p>' + (en ? 'Go to afdian' : '转到爱发电，给MsintX买小甜水！') + '</p></div><button type="button" class="fluent-Button fluent-PrimaryButton" data-open-url="https://afdian.com/a/MsintQwQ">' + afdian + '</button></section>' +
     '</div>' +
   '</div>';
 }
