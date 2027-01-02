@@ -575,7 +575,7 @@ html[data-narrow-window="true"] .gallery-nav__fab img {
 }
 
 /* Touch layouts do not use hover-only visual states. */
-@media (hover: none), (pointer: coarse) {
+@media (max-width: 639px) and (hover: none) {
   .gallery-nav__menu-btn:hover,
   .gallery-nav__fab:hover,
   .gallery-nav__item:not([data-selected="true"]):hover,
