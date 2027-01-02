@@ -832,7 +832,7 @@
         }
 
         const pivotItem = target.closest(".fluent-Pivot__item");
-        if (pivotItem) {
+        if (pivotItem && !isDisabled(pivotItem)) {
             const root = pivotItem.closest(".fluent-Pivot");
             if (!root) return;
             $$(".fluent-Pivot__item", root).forEach(item => {
@@ -847,7 +847,7 @@
         }
 
         const segment = target.closest(".fluent-SegmentedControl__item");
-        if (segment) {
+        if (segment && !isDisabled(segment)) {
             const root = segment.closest(".fluent-SegmentedControl");
             if (!root) return;
             const items = $$(".fluent-SegmentedControl__item", root);
@@ -895,7 +895,7 @@
         }
 
         const treeItem = target.closest(".fluent-TreeView__item");
-        if (treeItem) {
+        if (treeItem && !isDisabled(treeItem)) {
             const caret = $(".fluent-TreeView__caret", treeItem);
             const childGroup = treeItem.nextElementSibling;
             if (caret && childGroup && (childGroup.matches("[role='group'],.fluent-TreeView__children,.dx-tree-children"))) {
@@ -1032,7 +1032,7 @@
                 next.click();
             }
         }
-        if (target.matches?.(".fluent-TreeView__item")) {
+        if (target.matches?.(".fluent-TreeView__item") && !isDisabled(target)) {
             const tree = target.closest(".fluent-TreeView");
             if (!tree) return;
             const caret = $(".fluent-TreeView__caret", target);
@@ -1070,7 +1070,7 @@
                 }
             }
         }
-        if (target.matches?.(".fluent-ListView__item") && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
+        if (target.matches?.(".fluent-ListView__item") && !isDisabled(target) && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
             const root = target.closest(".fluent-ListView");
             if (!root) return;
             const items = $$(".fluent-ListView__item", root).filter(item => !isDisabled(item));
@@ -1081,16 +1081,16 @@
                 items[nextIndex].focus();
             }
         }
-        if (target.matches?.(".fluent-ListView__item") && (event.key === " " || event.key === "Enter")) {
+        if (target.matches?.(".fluent-ListView__item") && !isDisabled(target) && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
             target.click();
         }
-        if (target.matches?.(".fluent-Pivot__item,.fluent-SegmentedControl__item") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+        if (target.matches?.(".fluent-Pivot__item,.fluent-SegmentedControl__item") && !isDisabled(target) && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
             const pivot = target.matches(".fluent-Pivot__item");
             const root = target.closest(pivot ? ".fluent-Pivot" : ".fluent-SegmentedControl");
             if (!root) return;
             const selector = pivot ? ".fluent-Pivot__item" : ".fluent-SegmentedControl__item";
-            const items = $$(selector, root);
+            const items = $(selector, root).filter(item => !isDisabled(item));
             const index = items.indexOf(target);
             const next = items[(index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length];
             if (next) {
