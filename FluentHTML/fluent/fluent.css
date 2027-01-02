@@ -1537,3 +1537,93 @@ html[data-narrow-window="true"] .fluent-FlipView { width: 100%; }
   border-color: var(--theme-primary); background: var(--theme-primary);
 }
 [data-theme="dark"] .fluent-CheckBox__dash { background: white; }
+
+
+/* Gallery compatibility overrides for Fluent controls; kept with the library, not the Gallery shell. */
+
+.fluent-CheckBox { cursor: default; user-select: none; }
+
+.fluent-CheckBox__dash { width: 9px; height: 2px; background: #fff; display: block; }
+
+.fluent-RadioButton { cursor: default; }
+
+.fluent-ToggleSwitch { cursor: default; user-select: none; }
+
+.fluent-Slider { max-width: 100%; }
+
+.fluent-Slider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 24px; opacity: 0; margin: 0; cursor: default; }
+
+.fluent-Slider__handle { pointer-events: none; }
+
+.fluent-SpinBox { display: flex; align-items: stretch; width: 150px; }
+
+.fluent-SpinBox > .fluent-TextBox { min-width: 0; flex: 1; }
+
+.fluent-SpinBox__btns { display: flex; flex-direction: column; }
+
+.fluent-SpinBox__btn { width: 24px; flex: 1; border: 1px solid var(--f-border); border-left: 0; background: var(--f-surface); color: var(--f-text); font-size: 9px; cursor: default; }
+
+.fluent-SpinBox__btn:hover { background: var(--f-hover); }
+
+.fluent-MenuFlyout--split { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; min-width: 170px; padding: 4px; background: var(--f-surface-2); border: 1px solid var(--f-border); border-radius: 1px; box-shadow: 0 4px 16px #0002; }
+
+.fluent-Flyout, .fluent-TeachingTip { z-index: 1200; }
+
+.fluent-ListView__item { cursor: default; }
+
+.fluent-TreeView__item { cursor: default; }
+
+.fluent-TreeView__item:hover, .fluent-ListView__item:hover { background: var(--f-hover); }
+
+.fluent-Breadcrumb__item { cursor: default; }
+
+.fluent-Breadcrumb__item:not([data-last="true"]):hover { color: var(--theme-primary); }
+
+.fluent-TabView__tab, .fluent-Pivot__item, .fluent-SegmentedControl__item { cursor: default; }
+
+
+
+/* ContentDialog motion override. The mask follows the original black overlay color. */
+.fluent-DialogMask {
+  background-color: transparent;
+  transition: background-color 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fluent-DialogMask--enter,
+.fluent-DialogMask--leave,
+.fluent-Dialog--enter,
+.fluent-Dialog--leave {
+  animation: none !important;
+}
+
+.fluent-DialogMask--enter { background-color: rgba(0, 0, 0, 0.30); }
+
+.fluent-DialogMask--leave { background-color: transparent; }
+
+.fluent-Dialog {
+  transform: scale(1.08);
+  opacity: 0;
+  transition:
+    transform 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+
+.fluent-Dialog--enter { transform: scale(1); opacity: 1; pointer-events: auto; }
+
+.fluent-Dialog--leave { transform: scale(1.08); opacity: 0; pointer-events: none; }
+
+
+
+
+/* Keep the ListView magnifier optically centered inside its icon slot. */
+.fluent-ListView__icon {
+  line-height: 0;
+}
+
+.fluent-ListView__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
