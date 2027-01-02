@@ -9,7 +9,7 @@ const navItems = [
   ['settings', 'Settings', 'Setting']
 ];
 
-let currentPage = 'basic';
+let currentPage = 'home';
 const theme = 'light';
 let savedSettings = {};
 try { savedSettings = JSON.parse(localStorage.getItem('designx.settings') || '{}') || {}; } catch { savedSettings = {}; }
@@ -33,8 +33,8 @@ function applyMica() {
 }
 function navLabel(item) {
   const labels = language === 'en-US'
-    ? { basic: 'Basic input', text: 'Text', status: 'Status & info', nav: 'Navigation', view: 'View', icons: 'Icons', dialog: 'Dialogs', settings: 'Settings' }
-    : { basic: '基本输入', text: '文本', status: '状态与信息', nav: '导航', view: '视图', icons: '图标', dialog: '对话框', settings: '设置' };
+    ? { home: 'Home', basic: 'Basic input', text: 'Text', status: 'Status & info', nav: 'Navigation', view: 'View', icons: 'Icons', dialog: 'Dialogs', settings: 'Settings' }
+    : { home: '主页', basic: '基本输入', text: '文本', status: '状态与信息', nav: '导航', view: '视图', icons: '图标', dialog: '对话框', settings: '设置' };
   return labels[item[0]] || item[1];
 }
 function updateNavigationLabels() {
@@ -94,7 +94,7 @@ function renderCurrentPage() {
   const target = document.querySelector('#page-content');
   if (!target) return;
   target.classList.remove('gallery-page-enter');
-  target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);
+  target.innerHTML = renderPage(currentPage, theme, themeColor, language, micaEnabled);\n  window.MsintXUI?.Initialize(target);
   const pageTitle = target.querySelector('.g-page__title');
   if (pageTitle) {
     const menuButton = document.createElement('button');
