@@ -54,7 +54,7 @@ function homePage(language = 'zh-CN') {
     '<div class="g-page__title">' + title + '</div>' +
     '<div class="g-page__body fluent-ScrollViewer g-home__body">' +
       '<section class="g-home__hero">' +
-        '<h1 class="g-home__headline">' + (en ? 'Design for native ' : '为') + '<span class="g-home__native">' + (en ? 'native' : '原生') + '</span> <span class="g-home__rotator" aria-label="HTML, CSS, JavaScript"><span>HTML</span><span>CSS</span><span>JavaScript</span></span>' + (en ? '' : ' 设计') + '</h1>' +
+        '<h1 class="g-home__headline">' + (en ? 'Designed for ' : '为') + '<em class="g-home__emphasis"><u>' + (en ? 'native HTML' : '原生HTML') + '</u></em>' + (en ? '' : '设计') + '</h1>' +
         '<p>' + description + '</p>' +
         '<div class="g-home__actions">' +
           '<button type="button" class="fluent-Button fluent-PrimaryButton" data-page="basic">' + explore + '</button>' +
