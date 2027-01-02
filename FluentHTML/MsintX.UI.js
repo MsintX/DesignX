@@ -1022,7 +1022,7 @@
             target.click();
         }
         if (target.matches?.(".fluent-RadioButton") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
-            const radios = radioGroup(target);
+            const radios = radioGroup(target).filter(item => !isDisabled(item));
             const index = radios.indexOf(target);
             if (radios.length) {
                 event.preventDefault();
